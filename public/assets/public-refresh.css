@@ -34,7 +34,7 @@ body.public-site :where(button,a) {
     -webkit-tap-highlight-color: transparent
 }
 
-body.public-site header {
+body.public-site > header {
     position: sticky;
     top: 0;
     z-index: 1000;

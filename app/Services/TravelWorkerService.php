@@ -146,6 +146,17 @@ final class TravelWorkerService
                 ->limit(20)
                 ->get()
                 ->map(static fn (object $row): array => (array) $row)->all() as $notice) {
+                $claimed = $this->connection->table('notification_outbox')
+                    ->where('id', $notice['id'])
+                    ->where('status', 'queued')
+                    ->where('attempts', '<', 5)
+                    ->update([
+                        'status' => 'sending',
+                        'attempts' => $this->connection->raw('attempts+1'),
+                    ]);
+                if ($claimed !== 1) {
+                    continue;
+                }
                 try {
                     $paidEvent = ! empty($notice['booking_id'])
                         && $notice['event_key'] === 'paid-'.$notice['booking_id'];
@@ -177,7 +188,6 @@ final class TravelWorkerService
                         ->where('id', $notice['id'])
                         ->update([
                             'status' => 'sent',
-                            'attempts' => $this->connection->raw('attempts+1'),
                             'last_error' => null,
                             'sent_at' => $this->connection->raw('NOW()'),
                         ]);
@@ -188,7 +198,7 @@ final class TravelWorkerService
                     $this->connection->table('notification_outbox')
                         ->where('id', $notice['id'])
                         ->update([
-                            'attempts' => $this->connection->raw('attempts+1'),
+                            'status' => 'queued',
                             'last_error' => mb_substr($e->getMessage(), 0, 300),
                         ]);
                 }

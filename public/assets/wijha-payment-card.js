@@ -126,6 +126,8 @@
     }
 
     function markMarkup(brand) {
+        if (brand === 'visa') return '<img src="/assets/payment-logos/visa.png" alt="">';
+        if (brand === 'mada') return '<img src="/assets/payment-logos/mada.svg" alt="">';
         if (brand === 'mastercard') return '<span class="wijha-mastercard-mark" aria-label="Mastercard"></span>';
         return labels[brand] || labels.unknown;
     }

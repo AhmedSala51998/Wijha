@@ -19,6 +19,7 @@ final class MoyasarPaymentService
         private readonly Request $request,
         private readonly SiteContextService $siteContextService,
         private readonly BookingLifecycleService $bookingLifecycleService,
+        private readonly BookingConfirmationDeliveryService $bookingConfirmationDeliveryService,
         private readonly FlightScheduleService $flightScheduleService,
         private readonly PaymentMethodCatalogService $paymentMethods,
     ) {}
@@ -36,6 +37,10 @@ final class MoyasarPaymentService
         $booking = $findBooking();
         if ($booking && $booking->status === 'pending_payment' && empty($booking->hold_expires_at)) {
             $this->bookingLifecycleService->registerBookingHold($bookingId);
+            $booking = $findBooking();
+        }
+        if ($booking && $booking->status === 'pending_payment') {
+            $this->normalizeLegacyPaymentHold($bookingId);
             $booking = $findBooking();
         }
         if (! $booking || $booking->status !== 'pending_payment'
@@ -113,8 +118,10 @@ final class MoyasarPaymentService
                 'idempotency_key' => (string) $response->json('id'),
                 'paid_at' => null,
             ]);
-            $this->connection->table('bookings')->where('id', $bookingId)->where('status', 'pending_payment')
-                ->update(['hold_expires_at' => $this->connection->raw('DATE_ADD(NOW(), INTERVAL 60 MINUTE)')]);
+            // Creating or retrying a Moyasar intent must never extend the booking hold.
+            $remaining = max(0, (int) $this->connection->table('bookings')->where('id', $bookingId)
+                ->selectRaw('GREATEST(COALESCE(TIMESTAMPDIFF(SECOND, NOW(), hold_expires_at), 0), 0) AS seconds_left')
+                ->value('seconds_left'));
 
             return response()->json([
                 'intent_id' => (string) $response->json('id'),
@@ -124,7 +131,7 @@ final class MoyasarPaymentService
                 'description' => 'Wijha booking '.$booking->reference_code,
                 'callback_url' => $callbackUrl,
                 'publishable_key' => (string) config('moyasar.publishable_key'),
-                'hold_seconds_remaining' => 3600,
+                'hold_seconds_remaining' => $remaining,
             ]);
         } catch (\Throwable $error) {
             logger()->error('Moyasar intent request failed', ['message' => $error->getMessage()]);
@@ -339,10 +346,32 @@ final class MoyasarPaymentService
             ]);
             $this->bookingLifecycleService->bookingPaidExtras($id);
             $this->connection->commit();
+            try {
+                $this->bookingConfirmationDeliveryService->deliver($id);
+            } catch (\Throwable $emailError) {
+                // Email problems must not turn an already-approved payment into a failed return.
+                logger()->error('Paid booking confirmation could not be delivered immediately.', [
+                    'booking_id' => $id,
+                    'message' => $emailError->getMessage(),
+                ]);
+            }
             return true;
         } catch (\Throwable $error) {
             $this->connection->rollBack();
             throw $error;
+        }
+    }
+
+    /** Correct old records extended by the former fixed 60-minute intent logic once. */
+    private function normalizeLegacyPaymentHold(int $bookingId): void
+    {
+        $minutes = max(5, min(120, (int) $this->bookingLifecycleService->serviceSetting('hold_minutes')));
+        $seconds = (int) $this->connection->table('bookings')->where('id', $bookingId)
+            ->selectRaw('GREATEST(COALESCE(TIMESTAMPDIFF(SECOND, NOW(), hold_expires_at), 0), 0) AS seconds_left')
+            ->value('seconds_left');
+        if ($seconds > $minutes * 60) {
+            $this->connection->table('bookings')->where('id', $bookingId)->where('status', 'pending_payment')
+                ->update(['hold_expires_at' => $this->connection->raw("DATE_ADD(NOW(), INTERVAL {$minutes} MINUTE)")]);
         }
     }
 

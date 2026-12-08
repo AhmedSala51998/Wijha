@@ -60,6 +60,9 @@
 .wijha-card-back-note { color: rgba(236,247,250,.75); font-size: 9px; line-height: 1.5; text-align: center; }
 .wijha-network-logo { min-width: 72px; min-height: 32px; display: inline-flex; align-items: center; justify-content: flex-end; color: #fff; font-style: italic; font-size: 22px; font-weight: 1000; letter-spacing: -.06em; text-shadow: 0 1px 1px rgba(0,0,0,.15); }
 .wijha-network-logo[data-brand="mada"] { font-size: 20px; letter-spacing: -.03em; }
+.wijha-network-logo img { display: block; width: 62px; max-width: 100%; max-height: 28px; object-fit: contain; }
+.wijha-network-logo[data-brand="visa"] img { width: 62px; }
+.wijha-network-logo[data-brand="mada"] img { width: 74px; max-height: 30px; padding: 3px 5px; border-radius: 5px; background: #fff; }
 .wijha-mastercard-mark { position: relative; display: inline-block; width: 48px; height: 30px; }
 .wijha-mastercard-mark::before, .wijha-mastercard-mark::after { content: ""; position: absolute; top: 3px; width: 25px; height: 25px; border-radius: 50%; background: #ee3438; }
 .wijha-mastercard-mark::before { left: 3px; }
@@ -89,6 +92,8 @@
 .wijha-card-number-input { padding-inline-start: 92px !important; direction: ltr; text-align: left; font: 700 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; letter-spacing: .045em; }
 .wijha-card-brand-field { position: absolute; z-index: 1; inset-inline-start: 10px; inset-block-start: 50%; min-width: 68px; height: 32px; display: grid; place-items: center; padding: 0 8px; transform: translateY(-50%); border: 1px solid var(--wp-line); border-radius: 8px; background: var(--wp-surface); color: var(--wp-accent); font-size: 12px; font-weight: 1000; }
 .wijha-card-brand-field .wijha-mastercard-mark { transform: scale(.7); transform-origin: center; }
+.wijha-card-brand-field img { width: 54px; max-height: 22px; object-fit: contain; }
+.wijha-card-brand-field[data-brand="mada"] img { width: 62px; max-height: 24px; }
 .wijha-card-fields-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .wijha-card-expiry-fields { display: grid; grid-template-columns: .72fr 1fr; gap: 8px; direction: ltr; }
 .wijha-card-expiry-fields input { text-align: center; direction: ltr; font: 700 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
