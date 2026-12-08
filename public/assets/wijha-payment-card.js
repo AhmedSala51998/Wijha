@@ -2,6 +2,40 @@
     const root = document.querySelector('[data-wijha-moyasar-checkout]');
     if (!root) return;
 
+    const holdTimer = document.querySelector('[data-payment-hold-timer]');
+    const holdCountdown = holdTimer?.querySelector('[data-payment-countdown]');
+    const holdExpiredUrl = holdTimer?.dataset.expiredUrl || '';
+    let holdDeadline = holdTimer
+        ? Date.now() + Math.max(0, Number(holdTimer.dataset.seconds) || 0) * 1000
+        : 0;
+    let holdRedirecting = false;
+
+    function updateHoldCountdown() {
+        if (!holdTimer || !holdCountdown) return;
+        const secondsLeft = Math.max(0, Math.ceil((holdDeadline - Date.now()) / 1000));
+        const hours = Math.floor(secondsLeft / 3600);
+        const minutes = Math.floor((secondsLeft % 3600) / 60);
+        const seconds = secondsLeft % 60;
+        holdCountdown.textContent = [hours, minutes, seconds]
+            .map((part) => String(part).padStart(2, '0')).join(':');
+        if (secondsLeft === 0 && !holdRedirecting && holdExpiredUrl) {
+            holdRedirecting = true;
+            window.location.replace(holdExpiredUrl);
+        }
+    }
+
+    function resetHoldCountdown(seconds) {
+        if (!holdTimer || !holdCountdown) return;
+        holdDeadline = Date.now() + Math.max(0, Number(seconds) || 0) * 1000;
+        holdRedirecting = false;
+        updateHoldCountdown();
+    }
+
+    if (holdTimer) {
+        updateHoldCountdown();
+        window.setInterval(updateHoldCountdown, 1000);
+    }
+
     const form = root.querySelector('[data-card-form]');
     const numberInput = root.querySelector('[data-card-number]');
     const nameInput = root.querySelector('[data-card-name]');
@@ -200,7 +234,11 @@
             credentials: 'same-origin',
         });
         const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.message || strings.setupFailure);
+        if (!response.ok) {
+            const error = new Error(data.message || strings.setupFailure);
+            error.status = response.status;
+            throw error;
+        }
         return data;
     }
 
@@ -287,6 +325,9 @@
                 booking_id: root.dataset.bookingId,
                 csrf: root.dataset.csrf,
             });
+            if (Number.isFinite(Number(intent.hold_seconds_remaining))) {
+                resetHoldCountdown(intent.hold_seconds_remaining);
+            }
             const payment = await submitToMoyasar(intent, card);
             numberInput.value = '';
             cvvInput.value = '';
@@ -316,6 +357,10 @@
             }
             throw new Error(strings.pending);
         } catch (error) {
+            if (error.status === 409 && holdExpiredUrl) {
+                window.location.replace(holdExpiredUrl);
+                return;
+            }
             cvvInput.value = '';
             scene.classList.remove('is-flipped');
             updateCardPreview();

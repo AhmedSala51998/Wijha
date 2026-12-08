@@ -59,6 +59,27 @@ final class BookingPaymentService
             && $this->flightSnapshotUnavailable($b)) {
             $this->cancelUnavailableFlightBooking($b);
         }
+        $paymentHoldSeconds = null;
+        if (($b['status'] ?? '') === 'pending_payment') {
+            if (empty($b['hold_expires_at'])) {
+                $this->bookingLifecycleService->registerBookingHold((int) $b['id']);
+            }
+            $paymentHoldSeconds = max(0, (int) $this->connection->table('bookings')
+                ->where('id', (int) $b['id'])
+                ->selectRaw('GREATEST(COALESCE(TIMESTAMPDIFF(SECOND, NOW(), hold_expires_at), 0), 0) AS seconds_left')
+                ->value('seconds_left'));
+
+            if (($b['kind'] ?? '') === 'flight' && $paymentHoldSeconds <= 0) {
+                $this->bookingLifecycleService->expireBookingHolds();
+                $this->siteContextService->flash(
+                    $this->siteContextService->currentLanguage() === 'en'
+                        ? 'The payment time expired. Choose the flight again.'
+                        : 'انتهت مهلة الدفع. اختر الرحلة من جديد.',
+                    'error'
+                );
+                $this->travelBookingService->redirect($this->flightSearchUrl($b));
+            }
+        }
         $moyasarEnabled = (bool) config('moyasar.enabled');
         $moyasarKeysPresent = (string) config('moyasar.publishable_key') !== ''
             && (string) config('moyasar.secret_key') !== '';
@@ -77,6 +98,10 @@ final class BookingPaymentService
             'language' => $this->siteContextService->currentLanguage(),
             'moyasarConfigured' => $moyasarConfigured,
             'moyasarSetupReason' => $moyasarSetupReason,
+            'paymentHoldSeconds' => $paymentHoldSeconds,
+            'paymentHoldExpiredUrl' => ($b['kind'] ?? '') === 'flight'
+                ? $this->flightSearchUrl($b)
+                : $this->siteContextService->url('/search'),
         ]);
 
         return $this->portalLayoutService->page('الدفع', $form);

@@ -28,12 +28,18 @@ final class MoyasarPaymentService
         $this->checkCsrf();
         $bookingId = (int) $this->request->input('booking_id', 0);
         $userId = (int) $this->session->get('portal.user_id', 0);
-        $booking = $this->connection->table('bookings as b')
+        $findBooking = fn () => $this->connection->table('bookings as b')
             ->join('offers as o', 'o.id', '=', 'b.offer_id')
             ->select('b.*', 'o.kind')
+            ->selectRaw('TIMESTAMPDIFF(SECOND, NOW(), b.hold_expires_at) AS hold_seconds_remaining')
             ->where('b.id', $bookingId)->where('b.user_id', $userId)->first();
+        $booking = $findBooking();
+        if ($booking && $booking->status === 'pending_payment' && empty($booking->hold_expires_at)) {
+            $this->bookingLifecycleService->registerBookingHold($bookingId);
+            $booking = $findBooking();
+        }
         if (! $booking || $booking->status !== 'pending_payment'
-            || strtotime((string) $booking->hold_expires_at) <= time()) {
+            || (int) ($booking->hold_seconds_remaining ?? 0) <= 0) {
             return response()->json(['message' => $this->message('الحجز انتهت مهلته. ارجع واختر العرض من جديد.',
                 'This booking has expired. Please select the offer again.')], 409);
         }
@@ -75,6 +81,7 @@ final class MoyasarPaymentService
                         'description' => 'Wijha booking '.$booking->reference_code,
                         'callback_url' => $callbackUrl,
                         'publishable_key' => (string) config('moyasar.publishable_key'),
+                        'hold_seconds_remaining' => max(0, (int) ($booking->hold_seconds_remaining ?? 0)),
                     ]);
                 }
             }
@@ -117,6 +124,7 @@ final class MoyasarPaymentService
                 'description' => 'Wijha booking '.$booking->reference_code,
                 'callback_url' => $callbackUrl,
                 'publishable_key' => (string) config('moyasar.publishable_key'),
+                'hold_seconds_remaining' => 3600,
             ]);
         } catch (\Throwable $error) {
             logger()->error('Moyasar intent request failed', ['message' => $error->getMessage()]);

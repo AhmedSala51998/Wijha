@@ -3,13 +3,29 @@
 @php($language = $language ?? $siteContextService->currentLanguage())
 @php($isEnglish = $language === 'en')
 @php($cardCheckoutActive = $booking['status'] === 'pending_payment' && $moyasarConfigured)
-<link rel="stylesheet" href="{{ asset('assets/wijha-payment-card.css') }}?v=20261208-mada-visa-mark-2">
+<link rel="stylesheet" href="{{ asset('assets/wijha-payment-card.css') }}?v=20261208-payment-hold-timer-1">
 
 <section class="shell wijha-payment-page" dir="{{ $isEnglish ? 'ltr' : 'rtl' }}">
     <div class="wijha-payment-head">
-        <span class="wijha-payment-kicker">{{ $isEnglish ? 'Secure checkout' : 'إتمام دفع آمن' }}</span>
-        <h1>{{ $isEnglish ? 'Pay for your booking' : 'ادفع قيمة حجزك' }}</h1>
-        <p>{{ $isEnglish ? 'Review the booking and enter your card details to continue.' : 'راجع تفاصيل الحجز وأدخل بيانات البطاقة للمتابعة.' }}</p>
+        <div class="wijha-payment-head-row">
+            <div class="wijha-payment-head-copy">
+                <span class="wijha-payment-kicker">{{ $isEnglish ? 'Secure checkout' : 'إتمام دفع آمن' }}</span>
+                <h1>{{ $isEnglish ? 'Pay for your booking' : 'ادفع قيمة حجزك' }}</h1>
+                <p>{{ $isEnglish ? 'Review the booking and enter your card details to continue.' : 'راجع تفاصيل الحجز وأدخل بيانات البطاقة للمتابعة.' }}</p>
+            </div>
+            @if(($booking['kind'] ?? '') === 'flight' && $booking['status'] === 'pending_payment' && isset($paymentHoldSeconds))
+                <div class="wijha-payment-hold-timer" data-payment-hold-timer
+                     data-seconds="{{ (int) $paymentHoldSeconds }}"
+                     data-expired-url="{{ $paymentHoldExpiredUrl }}"
+                     role="timer" aria-live="polite">
+                    <span class="wijha-payment-hold-label">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        {{ $isEnglish ? 'Time left to pay' : 'الوقت المتبقي لإتمام الدفع' }}
+                    </span>
+                    <strong data-payment-countdown dir="ltr">--:--:--</strong>
+                </div>
+            @endif
+        </div>
     </div>
 
     <div class="wijha-payment-layout" dir="ltr">
@@ -169,6 +185,6 @@
 </section>
 
 @if($cardCheckoutActive)
-    <script src="{{ asset('assets/wijha-payment-card.js') }}" defer></script>
+    <script src="{{ asset('assets/wijha-payment-card.js') }}?v=20261208-payment-hold-timer-1" defer></script>
 @endif
 
