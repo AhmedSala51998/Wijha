@@ -1,1 +1,0 @@
-<?php $catalog = app('App\Services\CatalogTranslations'); ?><div class="box meal-route"><h3><?php echo e($catalog->offer($o, 'title')); ?></h3><p><?php echo e($flightMealPolicy($fare)); ?></p><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/flight-meals/meal-checkout/box.blade.php ENDPATH**/ ?>

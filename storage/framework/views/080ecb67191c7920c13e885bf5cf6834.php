@@ -1,1 +1,0 @@
-<option value="<?php echo e($city); ?>"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-search/flights-search/option.blade.php ENDPATH**/ ?>

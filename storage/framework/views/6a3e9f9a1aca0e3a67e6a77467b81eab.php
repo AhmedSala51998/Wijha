@@ -1,1 +1,0 @@
-<label><?php echo $label; ?><input name="<?php echo $key; ?>" type="number" min="0" step="0.01"  value="<?php echo $key === "per_user_limit" ? 1 : 0; ?>" required></label><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/booking-services/admin-services-render/label-2.blade.php ENDPATH**/ ?>

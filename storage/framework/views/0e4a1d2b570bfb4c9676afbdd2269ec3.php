@@ -1,1 +1,0 @@
-<datalist id="flight-cities"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-search/flights-search/flight-cities.blade.php ENDPATH**/ ?>

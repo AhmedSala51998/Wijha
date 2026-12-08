@@ -1,1 +1,0 @@
-<article class="box admin-service-record"><?php echo e(implode(" · ", $r)); ?></article><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/booking-services/admin-services-render/box-2.blade.php ENDPATH**/ ?>

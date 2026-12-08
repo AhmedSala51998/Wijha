@@ -1,1 +1,0 @@
-<label><?php echo e($label); ?><input type="number" required name="<?php echo $key; ?>" min="<?php echo $key === "bag_weight" ? 1 : 0; ?>"  step="<?php echo in_array($key, ["bag_price", "kg_price"]) ? "0.01" : "1"; ?>" value="<?php echo e($r[$key]); ?>"></label><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/pricing/admin-pricing-render/label-2.blade.php ENDPATH**/ ?>

@@ -1,1 +1,0 @@
-<input type="hidden" name="csrf" value="<?php echo e($siteContextService->csrf()); ?>"><input type="hidden" name="action" value="<?php echo e($action); ?>"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/tools/admin-token-form/input.blade.php ENDPATH**/ ?>

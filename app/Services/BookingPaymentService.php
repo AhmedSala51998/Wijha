@@ -49,7 +49,9 @@ final class BookingPaymentService
 
             return $this->portalLayoutService->page(
                 'غير موجود',
-                $this->views->make('site.booking-payment.show-payment.shell')
+                $this->views->make('site.booking-payment.show-payment.shell', [
+                    'language' => $this->siteContextService->currentLanguage(),
+                ])
             );
         }
         if (($b['kind'] ?? '') === 'flight'

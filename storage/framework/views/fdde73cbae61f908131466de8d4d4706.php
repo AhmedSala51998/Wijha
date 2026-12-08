@@ -1,1 +1,0 @@
-</div><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/pricing/admin-pricing-render/content.blade.php ENDPATH**/ ?>

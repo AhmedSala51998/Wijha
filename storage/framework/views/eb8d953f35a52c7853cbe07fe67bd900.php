@@ -1,1 +1,0 @@
-</section><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/booking-services/admin-services-render/content-2.blade.php ENDPATH**/ ?>

@@ -1,1 +1,0 @@
-<h3><?php echo e($row["name"]); ?></h3><div class="form-grid"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/pricing/admin-pricing-render/form-grid.blade.php ENDPATH**/ ?>

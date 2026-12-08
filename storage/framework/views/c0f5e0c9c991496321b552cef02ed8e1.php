@@ -1,1 +1,0 @@
-<?php $catalog = app('App\Services\CatalogTranslations'); ?><option value="<?php echo e($o["id"]); ?>" <?php echo $id === (int) $o["id"] ? "selected" : ""; ?>><?php echo e($catalog->offer($o, 'title')); ?></option><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/pricing/admin-pricing-render/option.blade.php ENDPATH**/ ?>

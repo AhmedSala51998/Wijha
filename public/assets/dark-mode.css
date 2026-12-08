@@ -115,6 +115,22 @@
 :root[data-theme="dark"] .database-error-content p { color: #b9cdd6; }
 :root[data-theme="dark"] .database-error-actions .database-error-home { border-color: #426174; background: #18394b; color: #e6f0f4; }
 
+:root[data-theme="dark"] .order-missing-card {
+    border-color: #315366;
+    background: linear-gradient(145deg, #123448 0%, #0e293a 100%);
+    box-shadow: 0 18px 50px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.04);
+}
+:root[data-theme="dark"] .order-missing-icon {
+    border-color: #795d2e;
+    background: linear-gradient(145deg, #3e382c, #302e27);
+    color: #74cfdb;
+}
+:root[data-theme="dark"] .order-missing-eyebrow { color: #ffd17a; }
+:root[data-theme="dark"] .order-missing-card h1 { color: #f2f8fa; }
+:root[data-theme="dark"] .order-missing-copy,
+:root[data-theme="dark"] .order-missing-help { color: #b9cdd6; }
+:root[data-theme="dark"] .order-missing-help a { color: #79d5e3; }
+
 :root[data-theme="dark"] .visa-fields,:root[data-theme="dark"] .reset-resend,:root[data-theme="dark"]
     .reset-card .reset-digit,:root[data-theme="dark"] .booking-people>div,:root[data-theme="dark"]
     .form-grid input[readonly] {

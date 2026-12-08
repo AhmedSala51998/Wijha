@@ -1,1 +1,0 @@
-<span  class="flight-carrier-logos"><?php echo implode("", array_map($flightsService->flightLogo(...), array_values($carriers))); ?></span><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/flight-connections/flight-carrier-logos/flight-carrier-logos.blade.php ENDPATH**/ ?>
