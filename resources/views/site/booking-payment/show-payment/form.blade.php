@@ -3,7 +3,7 @@
 @php($language = $language ?? $siteContextService->currentLanguage())
 @php($isEnglish = $language === 'en')
 @php($cardCheckoutActive = $booking['status'] === 'pending_payment' && $moyasarConfigured)
-<link rel="stylesheet" href="{{ asset('assets/wijha-payment-card.css') }}?v=20261208-payment-brand-assets-2">
+<link rel="stylesheet" href="{{ asset('assets/wijha-payment-card.css') }}?v=20261208-payment-brand-gap-3">
 
 <section class="shell wijha-payment-page" dir="{{ $isEnglish ? 'ltr' : 'rtl' }}">
     <div class="wijha-payment-head">
@@ -185,6 +185,6 @@
 </section>
 
 @if($cardCheckoutActive)
-    <script src="{{ asset('assets/wijha-payment-card.js') }}?v=20261208-payment-brand-assets-2" defer></script>
+    <script src="{{ asset('assets/wijha-payment-card.js') }}?v=20261208-payment-brand-gap-3" defer></script>
 @endif
 

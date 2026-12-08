@@ -89,8 +89,9 @@
 .wijha-card-form input:focus { border-color: var(--wp-accent); background: var(--wp-surface); box-shadow: 0 0 0 4px color-mix(in srgb, var(--wp-accent) 14%, transparent); }
 .wijha-card-form input[aria-invalid="true"] { border-color: #d74f52; box-shadow: 0 0 0 3px rgba(215,79,82,.11); }
 .wijha-card-number-wrap { position: relative; }
-.wijha-card-number-input { padding-inline-start: 92px !important; direction: ltr; text-align: left; font: 700 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; letter-spacing: .045em; }
-.wijha-card-brand-field { position: absolute; z-index: 1; inset-inline-start: 10px; inset-block-start: 50%; min-width: 68px; height: 32px; display: grid; place-items: center; padding: 0 8px; transform: translateY(-50%); border: 1px solid var(--wp-line); border-radius: 8px; background: var(--wp-surface); color: var(--wp-accent); font-size: 12px; font-weight: 1000; }
+.wijha-card-number-input { padding-inline-start: 100px !important; padding-inline-end: 14px !important; direction: ltr; text-align: left; font: 700 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; letter-spacing: .045em; }
+.wijha-card-brand-field { position: absolute; z-index: 1; inset-inline-start: 10px; inset-block-start: 50%; box-sizing: border-box; width: 78px; min-width: 78px; max-width: 78px; height: 32px; display: grid; place-items: center; padding: 0 4px; transform: translateY(-50%); border: 1px solid var(--wp-line); border-radius: 8px; background: var(--wp-surface); color: var(--wp-accent); font-size: 12px; font-weight: 1000; }
+.wijha-payment-page[dir="rtl"] .wijha-card-number-input { padding-inline-start: 14px !important; padding-inline-end: 100px !important; }
 .wijha-card-brand-field .wijha-mastercard-mark { transform: scale(.7); transform-origin: center; }
 .wijha-card-brand-field img { width: 54px; max-height: 22px; object-fit: contain; }
 .wijha-card-brand-field[data-brand="mada"] img { width: 62px; max-height: 24px; }
