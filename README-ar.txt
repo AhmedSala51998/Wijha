@@ -1,17 +1,11 @@
-إصلاح عرض صفحة الخطأ 500 على Hostinger
+تحديث استقبال والتحقق من Webhook ميسر
 
-سبب الخطأ الظاهر في سجل PHP:
-View [errors.portal] not found
-
-ارفع الملفات الثلاثة الموجودة داخل مجلد resources/views/ إلى نفس المسارات في مشروعك على Hostinger:
-
-public_html/wijha/resources/views/errors/portal.blade.php
-public_html/wijha/resources/views/site/errors/request.blade.php
-public_html/wijha/resources/views/admin/errors/request.blade.php
+المشكلة: ميسر ترسل رمز التحقق داخل الحدث webhook_verification في data.verification_code. النسخة السابقة كانت ترد OK فقط ولا تستخدم الرمز، لذلك لم يكن هناك مكان يظهر فيه الرمز للمستخدم.
 
 طريقة التطبيق:
-1) من File Manager افتح public_html/wijha.
-2) ارفع محتويات الحزمة مع الحفاظ على مسارات المجلدات (Merge)، ولا تحذف أو تستبدل بقية ملفات المشروع.
-3) افتح الموقع مجددًا.
+1) ارفع app/Services/MoyasarPaymentService.php إلى نفس المسار في المشروع على الاستضافة واستبدل الملف.
+2) تأكد أن .env في جذر المشروع يحتوي على MOYASAR_SECRET_KEY الصحيح من نفس بيئة ميسر (Test مع sk_test أو Live مع sk_live)، وأن MOYASAR_WEBHOOK_SECRET يطابق Secret Token الذي أدخلته في صفحة ميسر.
+3) بعد الرفع، اضغط Resend code في ميسر. سيستقبل الموقع رمز التحقق ويرسله تلقائيًا إلى Moyasar API للتحقق؛ لن تحتاج لإدخال الرمز يدويًا.
+4) حدّث صفحة Webhooks في لوحة ميسر وتأكد من ظهور الحالة Verified.
 
-ملاحظة: هذا يصلح الملف الناقص الذي تسبب في فشل عرض صفحة الخطأ. قد يظهر بعده الخطأ الأصلي بصفحة خطأ واضحة أو يسجل في storage/logs/laravel.log؛ أرسل تفاصيله إذا استمر HTTP 500.
+لا تضع أي مفتاح أو Secret Token داخل ملفات الواجهة أو في GitHub، ولا ترسلها في المحادثة.

@@ -190,7 +190,41 @@ final class MoyasarPaymentService
             return response('Unauthorized', 401);
         }
         if (($payload['type'] ?? '') === 'webhook_verification') {
-            return response('OK', 200);
+            $webhookId = (string) ($payload['data']['webhook_id'] ?? '');
+            $verificationCode = (string) ($payload['data']['verification_code'] ?? '');
+            $secretKey = (string) config('moyasar.secret_key', '');
+
+            if (! preg_match('/^[a-f0-9-]{30,40}$/i', $webhookId)
+                || ! preg_match('/^[0-9]{6}$/', $verificationCode)
+                || $secretKey === '') {
+                return response('Invalid verification event', 422);
+            }
+
+            try {
+                $verification = Http::withBasicAuth($secretKey, '')
+                    ->acceptJson()->timeout(15)
+                    ->post('https://api.moyasar.com/v1/webhooks/'.rawurlencode($webhookId).'/verify', [
+                        'code' => $verificationCode,
+                    ]);
+
+                if (! $verification->successful()) {
+                    logger()->error('Moyasar webhook verification failed', [
+                        'status' => $verification->status(),
+                        'webhook_id' => $webhookId,
+                    ]);
+
+                    return response('Webhook verification failed', 502);
+                }
+
+                return response('OK', 200);
+            } catch (\Throwable $error) {
+                logger()->error('Moyasar webhook verification request failed', [
+                    'webhook_id' => $webhookId,
+                    'message' => $error->getMessage(),
+                ]);
+
+                return response('Retry', 502);
+            }
         }
         $eventId = (string) ($payload['id'] ?? '');
         $paymentId = (string) ($payload['data']['id'] ?? '');
