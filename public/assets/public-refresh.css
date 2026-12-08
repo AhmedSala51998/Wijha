@@ -8643,6 +8643,18 @@ body.public-site .customer-tax-invoice-qrbox .customer-tax-invoice-qr-caption {
     color: #bdd1d9;
 }
 
+/* Invoice pages should scroll as a normal document instead of sliding beneath the sticky site navbar. */
+body.public-site:has(.customer-tax-invoice-page) > header {
+    position: relative !important;
+    inset-block-start: auto !important;
+    z-index: auto !important;
+}
+body.public-site:has(.customer-tax-invoice-page) .customer-tax-invoice-head {
+    position: static !important;
+    inset-block-start: auto !important;
+    z-index: auto !important;
+}
+
 /* Give long input hints room and let form/filter fields wrap instead of compressing. */
 body.public-site .search-fields,
 body.public-site .filters {

@@ -19,7 +19,7 @@
         <link rel="stylesheet" href="/assets/travel-services.css">
         <link rel="stylesheet" href="/assets/account.css?v=20261203-loyalty-redesign">
         <link rel="stylesheet" href="/assets/flight-connections.css">
-        <link rel="stylesheet" href="/assets/public-refresh.css?v=20261208-invoice-header-sticky-scope&amp;rev=customer-invoice-scroll-fix">
+        <link rel="stylesheet" href="/assets/public-refresh.css?v=20261208-invoice-header-sticky-scope&amp;rev=customer-invoice-navbar-scroll-v2">
         <link rel="stylesheet" href="/assets/admin-time-picker.css?v=4">
         <style>html,body{overflow-x:hidden!important;max-width:100%!important}
             html:has(body.public-site),body.public-site,body.public-site>footer{overflow-x:clip!important;
