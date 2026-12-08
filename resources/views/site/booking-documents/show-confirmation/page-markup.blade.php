@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['shell'])
+    @include('site.booking-documents.booking-details.shell', $sections['shell'])
+@endisset()
+@foreach($sections['person-rows1'] ?? [] as $personSection1)
+    @include('site.booking-documents.booking-details.person-number', $personSection1)
+@endforeach()
+@isset($sections['box'])
+    @include('site.booking-documents.booking-details.box', $sections['box'])
+@endisset()

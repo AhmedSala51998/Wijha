@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['admin-stats'])
+    @include('admin.invoicing.accounting-commissions-render.admin-stats', $sections['admin-stats'])
+@endisset()
+@foreach($sections['r-rows1'] ?? [] as $rSection1)
+    @include('admin.invoicing.accounting-commissions-render.tr-2', $rSection1)
+@endforeach()
+@isset($sections['tr-3'])
+    @include('admin.invoicing.accounting-commissions-render.tr-3', $sections['tr-3'])
+@endisset()

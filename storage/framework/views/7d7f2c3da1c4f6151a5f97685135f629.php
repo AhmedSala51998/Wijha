@@ -1,0 +1,1 @@
+<input type="hidden" name="csrf" value="<?php echo e($siteContextService->csrf()); ?>"><input type="hidden" name="id" value="<?php echo $id; ?>"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/booking-services/admin-action-form.blade.php ENDPATH**/ ?>

@@ -1,0 +1,163 @@
+.wijha-loader {
+    font-family: Tajawal,Arial,sans-serif;
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: grid;
+    place-items: center;
+    background: rgb(247 250 252 / 94%);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .18s ease,visibility .18s ease
+}
+
+.wijha-loading .wijha-loader {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto
+}
+
+.wijha-loader-inner {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+    color: #173c52;
+    text-align: center;
+    padding: 28px
+}
+
+.wijha-loader-art {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    display: grid;
+    place-items: center
+}
+
+.wijha-loader-art::before,.wijha-loader-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid #c7dbe5
+}
+
+.wijha-loader-art::after {
+    inset: 8px;
+    border: 2px solid transparent;
+    border-top-color: #477e9b;
+    border-inline-end-color: #477e9b;
+    animation: wijha-loader-orbit 1.4s linear infinite
+}
+
+.wijha-loader-mark {
+    width: 70px;
+    height: 70px;
+    border-radius: 22px;
+    background: #123b52;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 10px 25px #163b5220;
+    animation: wijha-loader-float 1.8s ease-in-out infinite
+}
+
+.wijha-loader-mark svg {
+    width: 48px;
+    height: 48px;
+    fill: #ffbe55
+}
+
+.wijha-loader-inner strong {
+    font-size: 18px;
+    font-weight: 700
+}
+
+.wijha-loader-track {
+    width: 110px;
+    height: 3px;
+    overflow: hidden;
+    background: #d8e7ed;
+    border-radius: 4px
+}
+
+.wijha-loader-track::after {
+    content: "";
+    display: block;
+    width: 45%;
+    height: 100%;
+    background: #507e95;
+    border-radius: inherit;
+    animation: wijha-loader-track 1.15s ease-in-out infinite
+}
+
+[data-theme=dark] .wijha-loader {
+    background: rgb(11 29 42 / 95%)
+}
+
+[data-theme=dark] .wijha-loader-inner {
+    color: #dcebf3
+}
+
+[data-theme=dark] .wijha-loader-mark {
+    background: #1c3c50;
+    box-shadow: 0 12px 30px #0003
+}
+
+[data-theme=dark] .wijha-loader-mark svg {
+    fill: #d2e5ef
+}
+
+[data-theme=dark] .wijha-loader-art::before {
+    border-color: #29495d
+}
+
+[data-theme=dark] .wijha-loader-art::after {
+    border-top-color: #accddd;
+    border-inline-end-color: #accddd
+}
+
+[data-theme=dark] .wijha-loader-track {
+    background: #27485c
+}
+
+[data-theme=dark] .wijha-loader-track::after {
+    background: #accddd
+}
+
+@keyframes wijha-loader-orbit {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+@keyframes wijha-loader-float {
+    50% {
+        transform: translateY(-5px)
+    }
+}
+
+@keyframes wijha-loader-track {
+    0% {
+        transform: translateX(-110%)
+    }
+    100% {
+        transform: translateX(330%)
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .wijha-loader-mark,.wijha-loader-art::after,.wijha-loader-track::after {
+        animation: none
+    }
+    .wijha-loader {
+        transition: none
+    }
+}
+
+@media print {
+    .wijha-loader {
+        display: none!important
+    }
+}

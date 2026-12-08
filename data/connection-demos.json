@@ -1,0 +1,3922 @@
+[
+  {
+    "title": "جدة إلى لندن عبر القاهرة",
+    "city_from": "جدة",
+    "city_to": "لندن",
+    "description": "رحلة توقف تجريبية للتوضيح، ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 920,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-connect-1",
+      "airline": "MS",
+      "departure": "07:00",
+      "duration_minutes": 430,
+      "stops": 1,
+      "layover_minutes": 95,
+      "stop_airport": "CAI",
+      "flight_number": "MS410",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "LHR",
+        "مطار هيثرو",
+        "Europe/London"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "MS",
+          "flight_number": "MS410",
+          "duration_minutes": 130,
+          "layover_minutes": 95
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "LHR",
+            "مطار هيثرو",
+            "Europe/London"
+          ],
+          "airline": "MS",
+          "flight_number": "MS411",
+          "duration_minutes": 300,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى بانكوك عبر دبي",
+    "city_from": "الرياض",
+    "city_to": "بانكوك",
+    "description": "رحلة توقف تجريبية للتوضيح، ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 1250,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-connect-2",
+      "airline": "SV",
+      "departure": "07:00",
+      "duration_minutes": 470,
+      "stops": 1,
+      "layover_minutes": 150,
+      "stop_airport": "DXB",
+      "flight_number": "SV410",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "BKK",
+        "مطار سوفارنابومي",
+        "Asia/Bangkok"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "SV",
+          "flight_number": "SV410",
+          "duration_minutes": 110,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "BKK",
+            "مطار سوفارنابومي",
+            "Asia/Bangkok"
+          ],
+          "airline": "MS",
+          "flight_number": "MS411",
+          "duration_minutes": 360,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى لندن عبر الرياض والقاهرة",
+    "city_from": "جدة",
+    "city_to": "لندن",
+    "description": "رحلة توقف تجريبية للتوضيح، ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 860,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-connect-3",
+      "airline": "SV",
+      "departure": "07:00",
+      "duration_minutes": 560,
+      "stops": 2,
+      "layover_minutes": 195,
+      "stop_airport": "RUH",
+      "flight_number": "SV410",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "LHR",
+        "مطار هيثرو",
+        "Europe/London"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "airline": "SV",
+          "flight_number": "SV410",
+          "duration_minutes": 100,
+          "layover_minutes": 75
+        },
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "XY",
+          "flight_number": "XY411",
+          "duration_minutes": 160,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "LHR",
+            "مطار هيثرو",
+            "Europe/London"
+          ],
+          "airline": "MS",
+          "flight_number": "MS412",
+          "duration_minutes": 300,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى لندن مباشرة",
+    "city_from": "جدة",
+    "city_to": "لندن",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 350,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-1",
+      "airline": "SV",
+      "departure": "06:15",
+      "duration_minutes": 220,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "SV600",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "LHR",
+        "مطار هيثرو",
+        "Europe/London"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "LHR",
+            "مطار هيثرو",
+            "Europe/London"
+          ],
+          "airline": "SV",
+          "flight_number": "SV600",
+          "duration_minutes": 220,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى إسطنبول مباشرة",
+    "city_from": "الرياض",
+    "city_to": "إسطنبول",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 395,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-2",
+      "airline": "MS",
+      "departure": "07:15",
+      "duration_minutes": 245,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "MS603",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "IST",
+        "مطار إسطنبول",
+        "Europe/Istanbul"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "IST",
+            "مطار إسطنبول",
+            "Europe/Istanbul"
+          ],
+          "airline": "MS",
+          "flight_number": "MS603",
+          "duration_minutes": 245,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الدمام إلى بانكوك مباشرة",
+    "city_from": "الدمام",
+    "city_to": "بانكوك",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 440,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-3",
+      "airline": "EK",
+      "departure": "08:15",
+      "duration_minutes": 270,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "EK606",
+      "from_airport": [
+        "DMM",
+        "مطار الملك فهد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "BKK",
+        "مطار سوفارنابومي",
+        "Asia/Bangkok"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DMM",
+            "مطار الملك فهد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "BKK",
+            "مطار سوفارنابومي",
+            "Asia/Bangkok"
+          ],
+          "airline": "EK",
+          "flight_number": "EK606",
+          "duration_minutes": 270,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "القاهرة إلى باريس مباشرة",
+    "city_from": "القاهرة",
+    "city_to": "باريس",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 485,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-4",
+      "airline": "QR",
+      "departure": "09:15",
+      "duration_minutes": 295,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "QR609",
+      "from_airport": [
+        "CAI",
+        "مطار القاهرة الدولي",
+        "Africa/Cairo"
+      ],
+      "to_airport": [
+        "CDG",
+        "مطار شارل ديغول",
+        "Europe/Paris"
+      ],
+      "segments": [
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "CDG",
+            "مطار شارل ديغول",
+            "Europe/Paris"
+          ],
+          "airline": "QR",
+          "flight_number": "QR609",
+          "duration_minutes": 295,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "دبي إلى كوالالمبور مباشرة",
+    "city_from": "دبي",
+    "city_to": "كوالالمبور",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 530,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-5",
+      "airline": "EY",
+      "departure": "10:15",
+      "duration_minutes": 320,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "EY612",
+      "from_airport": [
+        "DXB",
+        "مطار دبي الدولي",
+        "Asia/Dubai"
+      ],
+      "to_airport": [
+        "KUL",
+        "مطار كوالالمبور الدولي",
+        "Asia/Kuala_Lumpur"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "KUL",
+            "مطار كوالالمبور الدولي",
+            "Asia/Kuala_Lumpur"
+          ],
+          "airline": "EY",
+          "flight_number": "EY612",
+          "duration_minutes": 320,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى سنغافورة مباشرة",
+    "city_from": "جدة",
+    "city_to": "سنغافورة",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 575,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-6",
+      "airline": "TK",
+      "departure": "11:15",
+      "duration_minutes": 345,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "TK615",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "SIN",
+        "مطار شانغي",
+        "Asia/Singapore"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "SIN",
+            "مطار شانغي",
+            "Asia/Singapore"
+          ],
+          "airline": "TK",
+          "flight_number": "TK615",
+          "duration_minutes": 345,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى طوكيو مباشرة",
+    "city_from": "الرياض",
+    "city_to": "طوكيو",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 620,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-7",
+      "airline": "BA",
+      "departure": "12:15",
+      "duration_minutes": 370,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "BA618",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "NRT",
+        "مطار ناريتا",
+        "Asia/Tokyo"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "NRT",
+            "مطار ناريتا",
+            "Asia/Tokyo"
+          ],
+          "airline": "BA",
+          "flight_number": "BA618",
+          "duration_minutes": 370,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الدمام إلى نيويورك مباشرة",
+    "city_from": "الدمام",
+    "city_to": "نيويورك",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 665,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-8",
+      "airline": "AF",
+      "departure": "13:15",
+      "duration_minutes": 220,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "AF621",
+      "from_airport": [
+        "DMM",
+        "مطار الملك فهد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "JFK",
+        "مطار جون إف كينيدي",
+        "America/New_York"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DMM",
+            "مطار الملك فهد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "JFK",
+            "مطار جون إف كينيدي",
+            "America/New_York"
+          ],
+          "airline": "AF",
+          "flight_number": "AF621",
+          "duration_minutes": 220,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "القاهرة إلى الدار البيضاء مباشرة",
+    "city_from": "القاهرة",
+    "city_to": "الدار البيضاء",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 710,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-9",
+      "airline": "KL",
+      "departure": "14:15",
+      "duration_minutes": 245,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "KL624",
+      "from_airport": [
+        "CAI",
+        "مطار القاهرة الدولي",
+        "Africa/Cairo"
+      ],
+      "to_airport": [
+        "CMN",
+        "مطار محمد الخامس",
+        "Africa/Casablanca"
+      ],
+      "segments": [
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "CMN",
+            "مطار محمد الخامس",
+            "Africa/Casablanca"
+          ],
+          "airline": "KL",
+          "flight_number": "KL624",
+          "duration_minutes": 245,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "دبي إلى أمستردام مباشرة",
+    "city_from": "دبي",
+    "city_to": "أمستردام",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 755,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-10",
+      "airline": "SQ",
+      "departure": "15:15",
+      "duration_minutes": 270,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "SQ627",
+      "from_airport": [
+        "DXB",
+        "مطار دبي الدولي",
+        "Asia/Dubai"
+      ],
+      "to_airport": [
+        "AMS",
+        "مطار سخيبول",
+        "Europe/Amsterdam"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "AMS",
+            "مطار سخيبول",
+            "Europe/Amsterdam"
+          ],
+          "airline": "SQ",
+          "flight_number": "SQ627",
+          "duration_minutes": 270,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى روما مباشرة",
+    "city_from": "جدة",
+    "city_to": "روما",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 800,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-11",
+      "airline": "ET",
+      "departure": "16:15",
+      "duration_minutes": 295,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "ET630",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "FCO",
+        "مطار ليوناردو دا فينشي",
+        "Europe/Rome"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "FCO",
+            "مطار ليوناردو دا فينشي",
+            "Europe/Rome"
+          ],
+          "airline": "ET",
+          "flight_number": "ET630",
+          "duration_minutes": 295,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى عمّان مباشرة",
+    "city_from": "الرياض",
+    "city_to": "عمّان",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 845,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-12",
+      "airline": "GF",
+      "departure": "17:15",
+      "duration_minutes": 320,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "GF633",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "AMM",
+        "مطار الملكة علياء الدولي",
+        "Asia/Amman"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "AMM",
+            "مطار الملكة علياء الدولي",
+            "Asia/Amman"
+          ],
+          "airline": "GF",
+          "flight_number": "GF633",
+          "duration_minutes": 320,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الدمام إلى لندن مباشرة",
+    "city_from": "الدمام",
+    "city_to": "لندن",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 350,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-13",
+      "airline": "WY",
+      "departure": "06:15",
+      "duration_minutes": 345,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "WY636",
+      "from_airport": [
+        "DMM",
+        "مطار الملك فهد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "LHR",
+        "مطار هيثرو",
+        "Europe/London"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DMM",
+            "مطار الملك فهد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "LHR",
+            "مطار هيثرو",
+            "Europe/London"
+          ],
+          "airline": "WY",
+          "flight_number": "WY636",
+          "duration_minutes": 345,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "القاهرة إلى إسطنبول مباشرة",
+    "city_from": "القاهرة",
+    "city_to": "إسطنبول",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 395,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-14",
+      "airline": "RJ",
+      "departure": "07:15",
+      "duration_minutes": 370,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "RJ639",
+      "from_airport": [
+        "CAI",
+        "مطار القاهرة الدولي",
+        "Africa/Cairo"
+      ],
+      "to_airport": [
+        "IST",
+        "مطار إسطنبول",
+        "Europe/Istanbul"
+      ],
+      "segments": [
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "IST",
+            "مطار إسطنبول",
+            "Europe/Istanbul"
+          ],
+          "airline": "RJ",
+          "flight_number": "RJ639",
+          "duration_minutes": 370,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "دبي إلى بانكوك مباشرة",
+    "city_from": "دبي",
+    "city_to": "بانكوك",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 440,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-15",
+      "airline": "XY",
+      "departure": "08:15",
+      "duration_minutes": 220,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "XY642",
+      "from_airport": [
+        "DXB",
+        "مطار دبي الدولي",
+        "Asia/Dubai"
+      ],
+      "to_airport": [
+        "BKK",
+        "مطار سوفارنابومي",
+        "Asia/Bangkok"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "BKK",
+            "مطار سوفارنابومي",
+            "Asia/Bangkok"
+          ],
+          "airline": "XY",
+          "flight_number": "XY642",
+          "duration_minutes": 220,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى باريس مباشرة",
+    "city_from": "جدة",
+    "city_to": "باريس",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 485,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-16",
+      "airline": "F3",
+      "departure": "09:15",
+      "duration_minutes": 245,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "F3645",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "CDG",
+        "مطار شارل ديغول",
+        "Europe/Paris"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CDG",
+            "مطار شارل ديغول",
+            "Europe/Paris"
+          ],
+          "airline": "F3",
+          "flight_number": "F3645",
+          "duration_minutes": 245,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى كوالالمبور مباشرة",
+    "city_from": "الرياض",
+    "city_to": "كوالالمبور",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 530,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-17",
+      "airline": "SV",
+      "departure": "10:15",
+      "duration_minutes": 270,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "SV648",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "KUL",
+        "مطار كوالالمبور الدولي",
+        "Asia/Kuala_Lumpur"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "KUL",
+            "مطار كوالالمبور الدولي",
+            "Asia/Kuala_Lumpur"
+          ],
+          "airline": "SV",
+          "flight_number": "SV648",
+          "duration_minutes": 270,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الدمام إلى سنغافورة مباشرة",
+    "city_from": "الدمام",
+    "city_to": "سنغافورة",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 575,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-18",
+      "airline": "MS",
+      "departure": "11:15",
+      "duration_minutes": 295,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "MS651",
+      "from_airport": [
+        "DMM",
+        "مطار الملك فهد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "SIN",
+        "مطار شانغي",
+        "Asia/Singapore"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DMM",
+            "مطار الملك فهد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "SIN",
+            "مطار شانغي",
+            "Asia/Singapore"
+          ],
+          "airline": "MS",
+          "flight_number": "MS651",
+          "duration_minutes": 295,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "القاهرة إلى طوكيو مباشرة",
+    "city_from": "القاهرة",
+    "city_to": "طوكيو",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 620,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-19",
+      "airline": "EK",
+      "departure": "12:15",
+      "duration_minutes": 320,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "EK654",
+      "from_airport": [
+        "CAI",
+        "مطار القاهرة الدولي",
+        "Africa/Cairo"
+      ],
+      "to_airport": [
+        "NRT",
+        "مطار ناريتا",
+        "Asia/Tokyo"
+      ],
+      "segments": [
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "NRT",
+            "مطار ناريتا",
+            "Asia/Tokyo"
+          ],
+          "airline": "EK",
+          "flight_number": "EK654",
+          "duration_minutes": 320,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "دبي إلى نيويورك مباشرة",
+    "city_from": "دبي",
+    "city_to": "نيويورك",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 665,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-20",
+      "airline": "QR",
+      "departure": "13:15",
+      "duration_minutes": 345,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "QR657",
+      "from_airport": [
+        "DXB",
+        "مطار دبي الدولي",
+        "Asia/Dubai"
+      ],
+      "to_airport": [
+        "JFK",
+        "مطار جون إف كينيدي",
+        "America/New_York"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "JFK",
+            "مطار جون إف كينيدي",
+            "America/New_York"
+          ],
+          "airline": "QR",
+          "flight_number": "QR657",
+          "duration_minutes": 345,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى الدار البيضاء مباشرة",
+    "city_from": "جدة",
+    "city_to": "الدار البيضاء",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 710,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-21",
+      "airline": "EY",
+      "departure": "14:15",
+      "duration_minutes": 370,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "EY660",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "CMN",
+        "مطار محمد الخامس",
+        "Africa/Casablanca"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CMN",
+            "مطار محمد الخامس",
+            "Africa/Casablanca"
+          ],
+          "airline": "EY",
+          "flight_number": "EY660",
+          "duration_minutes": 370,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى أمستردام مباشرة",
+    "city_from": "الرياض",
+    "city_to": "أمستردام",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 755,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-22",
+      "airline": "TK",
+      "departure": "15:15",
+      "duration_minutes": 220,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "TK663",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "AMS",
+        "مطار سخيبول",
+        "Europe/Amsterdam"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "AMS",
+            "مطار سخيبول",
+            "Europe/Amsterdam"
+          ],
+          "airline": "TK",
+          "flight_number": "TK663",
+          "duration_minutes": 220,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الدمام إلى روما مباشرة",
+    "city_from": "الدمام",
+    "city_to": "روما",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 800,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-23",
+      "airline": "BA",
+      "departure": "16:15",
+      "duration_minutes": 245,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "BA666",
+      "from_airport": [
+        "DMM",
+        "مطار الملك فهد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "FCO",
+        "مطار ليوناردو دا فينشي",
+        "Europe/Rome"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DMM",
+            "مطار الملك فهد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "FCO",
+            "مطار ليوناردو دا فينشي",
+            "Europe/Rome"
+          ],
+          "airline": "BA",
+          "flight_number": "BA666",
+          "duration_minutes": 245,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "القاهرة إلى عمّان مباشرة",
+    "city_from": "القاهرة",
+    "city_to": "عمّان",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 845,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-24",
+      "airline": "AF",
+      "departure": "17:15",
+      "duration_minutes": 270,
+      "stops": 0,
+      "layover_minutes": 0,
+      "stop_airport": "RUH",
+      "flight_number": "AF669",
+      "from_airport": [
+        "CAI",
+        "مطار القاهرة الدولي",
+        "Africa/Cairo"
+      ],
+      "to_airport": [
+        "AMM",
+        "مطار الملكة علياء الدولي",
+        "Asia/Amman"
+      ],
+      "segments": [
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "AMM",
+            "مطار الملكة علياء الدولي",
+            "Asia/Amman"
+          ],
+          "airline": "AF",
+          "flight_number": "AF669",
+          "duration_minutes": 270,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "دبي إلى لندن عبر الدوحة",
+    "city_from": "دبي",
+    "city_to": "لندن",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 460,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-25",
+      "airline": "KL",
+      "departure": "06:15",
+      "duration_minutes": 455,
+      "stops": 1,
+      "layover_minutes": 60,
+      "stop_airport": "DOH",
+      "flight_number": "KL672",
+      "from_airport": [
+        "DXB",
+        "مطار دبي الدولي",
+        "Asia/Dubai"
+      ],
+      "to_airport": [
+        "LHR",
+        "مطار هيثرو",
+        "Europe/London"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "KL",
+          "flight_number": "KL672",
+          "duration_minutes": 160,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "LHR",
+            "مطار هيثرو",
+            "Europe/London"
+          ],
+          "airline": "KL",
+          "flight_number": "KL673",
+          "duration_minutes": 295,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى إسطنبول عبر الدوحة",
+    "city_from": "جدة",
+    "city_to": "إسطنبول",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 505,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-26",
+      "airline": "SQ",
+      "departure": "07:15",
+      "duration_minutes": 420,
+      "stops": 1,
+      "layover_minutes": 90,
+      "stop_airport": "DOH",
+      "flight_number": "SQ675",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "IST",
+        "مطار إسطنبول",
+        "Europe/Istanbul"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "SQ",
+          "flight_number": "SQ675",
+          "duration_minutes": 100,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "IST",
+            "مطار إسطنبول",
+            "Europe/Istanbul"
+          ],
+          "airline": "ET",
+          "flight_number": "ET676",
+          "duration_minutes": 320,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى بانكوك عبر القاهرة",
+    "city_from": "الرياض",
+    "city_to": "بانكوك",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 550,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-27",
+      "airline": "ET",
+      "departure": "08:15",
+      "duration_minutes": 460,
+      "stops": 1,
+      "layover_minutes": 120,
+      "stop_airport": "CAI",
+      "flight_number": "ET678",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "BKK",
+        "مطار سوفارنابومي",
+        "Asia/Bangkok"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "ET",
+          "flight_number": "ET678",
+          "duration_minutes": 115,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "BKK",
+            "مطار سوفارنابومي",
+            "Asia/Bangkok"
+          ],
+          "airline": "GF",
+          "flight_number": "GF679",
+          "duration_minutes": 345,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الدمام إلى باريس عبر القاهرة",
+    "city_from": "الدمام",
+    "city_to": "باريس",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 595,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-28",
+      "airline": "GF",
+      "departure": "09:15",
+      "duration_minutes": 500,
+      "stops": 1,
+      "layover_minutes": 150,
+      "stop_airport": "CAI",
+      "flight_number": "GF681",
+      "from_airport": [
+        "DMM",
+        "مطار الملك فهد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "CDG",
+        "مطار شارل ديغول",
+        "Europe/Paris"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DMM",
+            "مطار الملك فهد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "GF",
+          "flight_number": "GF681",
+          "duration_minutes": 130,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "CDG",
+            "مطار شارل ديغول",
+            "Europe/Paris"
+          ],
+          "airline": "GF",
+          "flight_number": "GF682",
+          "duration_minutes": 370,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "القاهرة إلى كوالالمبور عبر الدوحة",
+    "city_from": "القاهرة",
+    "city_to": "كوالالمبور",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 640,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-29",
+      "airline": "WY",
+      "departure": "10:15",
+      "duration_minutes": 365,
+      "stops": 1,
+      "layover_minutes": 60,
+      "stop_airport": "DOH",
+      "flight_number": "WY684",
+      "from_airport": [
+        "CAI",
+        "مطار القاهرة الدولي",
+        "Africa/Cairo"
+      ],
+      "to_airport": [
+        "KUL",
+        "مطار كوالالمبور الدولي",
+        "Asia/Kuala_Lumpur"
+      ],
+      "segments": [
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "WY",
+          "flight_number": "WY684",
+          "duration_minutes": 145,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "KUL",
+            "مطار كوالالمبور الدولي",
+            "Asia/Kuala_Lumpur"
+          ],
+          "airline": "RJ",
+          "flight_number": "RJ685",
+          "duration_minutes": 220,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "دبي إلى سنغافورة عبر القاهرة",
+    "city_from": "دبي",
+    "city_to": "سنغافورة",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 685,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-30",
+      "airline": "RJ",
+      "departure": "11:15",
+      "duration_minutes": 405,
+      "stops": 1,
+      "layover_minutes": 90,
+      "stop_airport": "CAI",
+      "flight_number": "RJ687",
+      "from_airport": [
+        "DXB",
+        "مطار دبي الدولي",
+        "Asia/Dubai"
+      ],
+      "to_airport": [
+        "SIN",
+        "مطار شانغي",
+        "Asia/Singapore"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "RJ",
+          "flight_number": "RJ687",
+          "duration_minutes": 160,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "SIN",
+            "مطار شانغي",
+            "Asia/Singapore"
+          ],
+          "airline": "XY",
+          "flight_number": "XY688",
+          "duration_minutes": 245,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى طوكيو عبر الدوحة",
+    "city_from": "جدة",
+    "city_to": "طوكيو",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 730,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-31",
+      "airline": "XY",
+      "departure": "12:15",
+      "duration_minutes": 370,
+      "stops": 1,
+      "layover_minutes": 120,
+      "stop_airport": "DOH",
+      "flight_number": "XY690",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "NRT",
+        "مطار ناريتا",
+        "Asia/Tokyo"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "XY",
+          "flight_number": "XY690",
+          "duration_minutes": 100,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "NRT",
+            "مطار ناريتا",
+            "Asia/Tokyo"
+          ],
+          "airline": "XY",
+          "flight_number": "XY691",
+          "duration_minutes": 270,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى نيويورك عبر أبوظبي",
+    "city_from": "الرياض",
+    "city_to": "نيويورك",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 775,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-32",
+      "airline": "F3",
+      "departure": "13:15",
+      "duration_minutes": 410,
+      "stops": 1,
+      "layover_minutes": 150,
+      "stop_airport": "AUH",
+      "flight_number": "F3693",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "JFK",
+        "مطار جون إف كينيدي",
+        "America/New_York"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "F3",
+          "flight_number": "F3693",
+          "duration_minutes": 115,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "JFK",
+            "مطار جون إف كينيدي",
+            "America/New_York"
+          ],
+          "airline": "SV",
+          "flight_number": "SV694",
+          "duration_minutes": 295,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الدمام إلى الدار البيضاء عبر القاهرة",
+    "city_from": "الدمام",
+    "city_to": "الدار البيضاء",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 820,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-33",
+      "airline": "SV",
+      "departure": "14:15",
+      "duration_minutes": 450,
+      "stops": 1,
+      "layover_minutes": 60,
+      "stop_airport": "CAI",
+      "flight_number": "SV696",
+      "from_airport": [
+        "DMM",
+        "مطار الملك فهد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "CMN",
+        "مطار محمد الخامس",
+        "Africa/Casablanca"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DMM",
+            "مطار الملك فهد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "SV",
+          "flight_number": "SV696",
+          "duration_minutes": 130,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "CMN",
+            "مطار محمد الخامس",
+            "Africa/Casablanca"
+          ],
+          "airline": "MS",
+          "flight_number": "MS697",
+          "duration_minutes": 320,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "القاهرة إلى أمستردام عبر دبي",
+    "city_from": "القاهرة",
+    "city_to": "أمستردام",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 865,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-34",
+      "airline": "MS",
+      "departure": "15:15",
+      "duration_minutes": 490,
+      "stops": 1,
+      "layover_minutes": 90,
+      "stop_airport": "DXB",
+      "flight_number": "MS699",
+      "from_airport": [
+        "CAI",
+        "مطار القاهرة الدولي",
+        "Africa/Cairo"
+      ],
+      "to_airport": [
+        "AMS",
+        "مطار سخيبول",
+        "Europe/Amsterdam"
+      ],
+      "segments": [
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "MS",
+          "flight_number": "MS699",
+          "duration_minutes": 145,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "AMS",
+            "مطار سخيبول",
+            "Europe/Amsterdam"
+          ],
+          "airline": "MS",
+          "flight_number": "MS700",
+          "duration_minutes": 345,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "دبي إلى روما عبر أبوظبي",
+    "city_from": "دبي",
+    "city_to": "روما",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 910,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-35",
+      "airline": "EK",
+      "departure": "16:15",
+      "duration_minutes": 530,
+      "stops": 1,
+      "layover_minutes": 120,
+      "stop_airport": "AUH",
+      "flight_number": "EK702",
+      "from_airport": [
+        "DXB",
+        "مطار دبي الدولي",
+        "Asia/Dubai"
+      ],
+      "to_airport": [
+        "FCO",
+        "مطار ليوناردو دا فينشي",
+        "Europe/Rome"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "EK",
+          "flight_number": "EK702",
+          "duration_minutes": 160,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "FCO",
+            "مطار ليوناردو دا فينشي",
+            "Europe/Rome"
+          ],
+          "airline": "QR",
+          "flight_number": "QR703",
+          "duration_minutes": 370,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى عمّان عبر الدوحة",
+    "city_from": "جدة",
+    "city_to": "عمّان",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 955,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-36",
+      "airline": "QR",
+      "departure": "17:15",
+      "duration_minutes": 320,
+      "stops": 1,
+      "layover_minutes": 150,
+      "stop_airport": "DOH",
+      "flight_number": "QR705",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "AMM",
+        "مطار الملكة علياء الدولي",
+        "Asia/Amman"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "QR",
+          "flight_number": "QR705",
+          "duration_minutes": 100,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "AMM",
+            "مطار الملكة علياء الدولي",
+            "Asia/Amman"
+          ],
+          "airline": "EY",
+          "flight_number": "EY706",
+          "duration_minutes": 220,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى لندن عبر الدوحة",
+    "city_from": "الرياض",
+    "city_to": "لندن",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 460,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-37",
+      "airline": "EY",
+      "departure": "06:15",
+      "duration_minutes": 360,
+      "stops": 1,
+      "layover_minutes": 60,
+      "stop_airport": "DOH",
+      "flight_number": "EY708",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "LHR",
+        "مطار هيثرو",
+        "Europe/London"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "EY",
+          "flight_number": "EY708",
+          "duration_minutes": 115,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "LHR",
+            "مطار هيثرو",
+            "Europe/London"
+          ],
+          "airline": "EY",
+          "flight_number": "EY709",
+          "duration_minutes": 245,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الدمام إلى إسطنبول عبر القاهرة",
+    "city_from": "الدمام",
+    "city_to": "إسطنبول",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 505,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-38",
+      "airline": "TK",
+      "departure": "07:15",
+      "duration_minutes": 400,
+      "stops": 1,
+      "layover_minutes": 90,
+      "stop_airport": "CAI",
+      "flight_number": "TK711",
+      "from_airport": [
+        "DMM",
+        "مطار الملك فهد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "IST",
+        "مطار إسطنبول",
+        "Europe/Istanbul"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DMM",
+            "مطار الملك فهد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "TK",
+          "flight_number": "TK711",
+          "duration_minutes": 130,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "IST",
+            "مطار إسطنبول",
+            "Europe/Istanbul"
+          ],
+          "airline": "BA",
+          "flight_number": "BA712",
+          "duration_minutes": 270,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "القاهرة إلى بانكوك عبر أبوظبي",
+    "city_from": "القاهرة",
+    "city_to": "بانكوك",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 550,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-39",
+      "airline": "BA",
+      "departure": "08:15",
+      "duration_minutes": 440,
+      "stops": 1,
+      "layover_minutes": 120,
+      "stop_airport": "AUH",
+      "flight_number": "BA714",
+      "from_airport": [
+        "CAI",
+        "مطار القاهرة الدولي",
+        "Africa/Cairo"
+      ],
+      "to_airport": [
+        "BKK",
+        "مطار سوفارنابومي",
+        "Asia/Bangkok"
+      ],
+      "segments": [
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "BA",
+          "flight_number": "BA714",
+          "duration_minutes": 145,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "BKK",
+            "مطار سوفارنابومي",
+            "Asia/Bangkok"
+          ],
+          "airline": "AF",
+          "flight_number": "AF715",
+          "duration_minutes": 295,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "دبي إلى باريس عبر الرياض",
+    "city_from": "دبي",
+    "city_to": "باريس",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 595,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-40",
+      "airline": "AF",
+      "departure": "09:15",
+      "duration_minutes": 480,
+      "stops": 1,
+      "layover_minutes": 150,
+      "stop_airport": "RUH",
+      "flight_number": "AF717",
+      "from_airport": [
+        "DXB",
+        "مطار دبي الدولي",
+        "Asia/Dubai"
+      ],
+      "to_airport": [
+        "CDG",
+        "مطار شارل ديغول",
+        "Europe/Paris"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "airline": "AF",
+          "flight_number": "AF717",
+          "duration_minutes": 160,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CDG",
+            "مطار شارل ديغول",
+            "Europe/Paris"
+          ],
+          "airline": "AF",
+          "flight_number": "AF718",
+          "duration_minutes": 320,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى كوالالمبور عبر الدوحة",
+    "city_from": "جدة",
+    "city_to": "كوالالمبور",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 640,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-41",
+      "airline": "KL",
+      "departure": "10:15",
+      "duration_minutes": 445,
+      "stops": 1,
+      "layover_minutes": 60,
+      "stop_airport": "DOH",
+      "flight_number": "KL720",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "KUL",
+        "مطار كوالالمبور الدولي",
+        "Asia/Kuala_Lumpur"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "KL",
+          "flight_number": "KL720",
+          "duration_minutes": 100,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "KUL",
+            "مطار كوالالمبور الدولي",
+            "Asia/Kuala_Lumpur"
+          ],
+          "airline": "SQ",
+          "flight_number": "SQ721",
+          "duration_minutes": 345,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى سنغافورة عبر دبي",
+    "city_from": "الرياض",
+    "city_to": "سنغافورة",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 685,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-42",
+      "airline": "SQ",
+      "departure": "11:15",
+      "duration_minutes": 485,
+      "stops": 1,
+      "layover_minutes": 90,
+      "stop_airport": "DXB",
+      "flight_number": "SQ723",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "SIN",
+        "مطار شانغي",
+        "Asia/Singapore"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "SQ",
+          "flight_number": "SQ723",
+          "duration_minutes": 115,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "SIN",
+            "مطار شانغي",
+            "Asia/Singapore"
+          ],
+          "airline": "ET",
+          "flight_number": "ET724",
+          "duration_minutes": 370,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الدمام إلى طوكيو عبر القاهرة",
+    "city_from": "الدمام",
+    "city_to": "طوكيو",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 730,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-43",
+      "airline": "ET",
+      "departure": "12:15",
+      "duration_minutes": 350,
+      "stops": 1,
+      "layover_minutes": 120,
+      "stop_airport": "CAI",
+      "flight_number": "ET726",
+      "from_airport": [
+        "DMM",
+        "مطار الملك فهد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "NRT",
+        "مطار ناريتا",
+        "Asia/Tokyo"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DMM",
+            "مطار الملك فهد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "ET",
+          "flight_number": "ET726",
+          "duration_minutes": 130,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "NRT",
+            "مطار ناريتا",
+            "Asia/Tokyo"
+          ],
+          "airline": "ET",
+          "flight_number": "ET727",
+          "duration_minutes": 220,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "القاهرة إلى نيويورك عبر الرياض",
+    "city_from": "القاهرة",
+    "city_to": "نيويورك",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 775,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-44",
+      "airline": "GF",
+      "departure": "13:15",
+      "duration_minutes": 390,
+      "stops": 1,
+      "layover_minutes": 150,
+      "stop_airport": "RUH",
+      "flight_number": "GF729",
+      "from_airport": [
+        "CAI",
+        "مطار القاهرة الدولي",
+        "Africa/Cairo"
+      ],
+      "to_airport": [
+        "JFK",
+        "مطار جون إف كينيدي",
+        "America/New_York"
+      ],
+      "segments": [
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "airline": "GF",
+          "flight_number": "GF729",
+          "duration_minutes": 145,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "JFK",
+            "مطار جون إف كينيدي",
+            "America/New_York"
+          ],
+          "airline": "WY",
+          "flight_number": "WY730",
+          "duration_minutes": 245,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "دبي إلى الدار البيضاء عبر الدوحة والقاهرة",
+    "city_from": "دبي",
+    "city_to": "الدار البيضاء",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 930,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-45",
+      "airline": "WY",
+      "departure": "14:15",
+      "duration_minutes": 590,
+      "stops": 2,
+      "layover_minutes": 120,
+      "stop_airport": "DOH",
+      "flight_number": "WY732",
+      "from_airport": [
+        "DXB",
+        "مطار دبي الدولي",
+        "Asia/Dubai"
+      ],
+      "to_airport": [
+        "CMN",
+        "مطار محمد الخامس",
+        "Africa/Casablanca"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "WY",
+          "flight_number": "WY732",
+          "duration_minutes": 160,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "RJ",
+          "flight_number": "RJ733",
+          "duration_minutes": 160,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "CMN",
+            "مطار محمد الخامس",
+            "Africa/Casablanca"
+          ],
+          "airline": "XY",
+          "flight_number": "XY734",
+          "duration_minutes": 270,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى أمستردام عبر الدوحة ودبي",
+    "city_from": "جدة",
+    "city_to": "أمستردام",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 975,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-46",
+      "airline": "RJ",
+      "departure": "15:15",
+      "duration_minutes": 495,
+      "stops": 2,
+      "layover_minutes": 180,
+      "stop_airport": "DOH",
+      "flight_number": "RJ735",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "AMS",
+        "مطار سخيبول",
+        "Europe/Amsterdam"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "RJ",
+          "flight_number": "RJ735",
+          "duration_minutes": 100,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "RJ",
+          "flight_number": "RJ736",
+          "duration_minutes": 100,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "AMS",
+            "مطار سخيبول",
+            "Europe/Amsterdam"
+          ],
+          "airline": "RJ",
+          "flight_number": "RJ737",
+          "duration_minutes": 295,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى روما عبر القاهرة وأبوظبي",
+    "city_from": "الرياض",
+    "city_to": "روما",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 1020,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-47",
+      "airline": "XY",
+      "departure": "16:15",
+      "duration_minutes": 550,
+      "stops": 2,
+      "layover_minutes": 240,
+      "stop_airport": "CAI",
+      "flight_number": "XY738",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "FCO",
+        "مطار ليوناردو دا فينشي",
+        "Europe/Rome"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "XY",
+          "flight_number": "XY738",
+          "duration_minutes": 115,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "F3",
+          "flight_number": "F3739",
+          "duration_minutes": 115,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "FCO",
+            "مطار ليوناردو دا فينشي",
+            "Europe/Rome"
+          ],
+          "airline": "SV",
+          "flight_number": "SV740",
+          "duration_minutes": 320,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الدمام إلى عمّان عبر القاهرة وأبوظبي",
+    "city_from": "الدمام",
+    "city_to": "عمّان",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 1065,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-48",
+      "airline": "F3",
+      "departure": "17:15",
+      "duration_minutes": 605,
+      "stops": 2,
+      "layover_minutes": 300,
+      "stop_airport": "CAI",
+      "flight_number": "F3741",
+      "from_airport": [
+        "DMM",
+        "مطار الملك فهد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "AMM",
+        "مطار الملكة علياء الدولي",
+        "Asia/Amman"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DMM",
+            "مطار الملك فهد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "F3",
+          "flight_number": "F3741",
+          "duration_minutes": 130,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "SV",
+          "flight_number": "SV742",
+          "duration_minutes": 130,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "AMM",
+            "مطار الملكة علياء الدولي",
+            "Asia/Amman"
+          ],
+          "airline": "MS",
+          "flight_number": "MS743",
+          "duration_minutes": 345,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "القاهرة إلى لندن عبر الدوحة ودبي",
+    "city_from": "القاهرة",
+    "city_to": "لندن",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 570,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-49",
+      "airline": "SV",
+      "departure": "06:15",
+      "duration_minutes": 660,
+      "stops": 2,
+      "layover_minutes": 120,
+      "stop_airport": "DOH",
+      "flight_number": "SV744",
+      "from_airport": [
+        "CAI",
+        "مطار القاهرة الدولي",
+        "Africa/Cairo"
+      ],
+      "to_airport": [
+        "LHR",
+        "مطار هيثرو",
+        "Europe/London"
+      ],
+      "segments": [
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "SV",
+          "flight_number": "SV744",
+          "duration_minutes": 145,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "SV",
+          "flight_number": "SV745",
+          "duration_minutes": 145,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "LHR",
+            "مطار هيثرو",
+            "Europe/London"
+          ],
+          "airline": "SV",
+          "flight_number": "SV746",
+          "duration_minutes": 370,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "دبي إلى إسطنبول عبر القاهرة وأبوظبي",
+    "city_from": "دبي",
+    "city_to": "إسطنبول",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 615,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-50",
+      "airline": "MS",
+      "departure": "07:15",
+      "duration_minutes": 540,
+      "stops": 2,
+      "layover_minutes": 180,
+      "stop_airport": "CAI",
+      "flight_number": "MS747",
+      "from_airport": [
+        "DXB",
+        "مطار دبي الدولي",
+        "Asia/Dubai"
+      ],
+      "to_airport": [
+        "IST",
+        "مطار إسطنبول",
+        "Europe/Istanbul"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "MS",
+          "flight_number": "MS747",
+          "duration_minutes": 160,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "EK",
+          "flight_number": "EK748",
+          "duration_minutes": 160,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "IST",
+            "مطار إسطنبول",
+            "Europe/Istanbul"
+          ],
+          "airline": "QR",
+          "flight_number": "QR749",
+          "duration_minutes": 220,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى بانكوك عبر الدوحة ودبي",
+    "city_from": "جدة",
+    "city_to": "بانكوك",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 660,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-51",
+      "airline": "EK",
+      "departure": "08:15",
+      "duration_minutes": 445,
+      "stops": 2,
+      "layover_minutes": 240,
+      "stop_airport": "DOH",
+      "flight_number": "EK750",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "BKK",
+        "مطار سوفارنابومي",
+        "Asia/Bangkok"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "EK",
+          "flight_number": "EK750",
+          "duration_minutes": 100,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "QR",
+          "flight_number": "QR751",
+          "duration_minutes": 100,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "BKK",
+            "مطار سوفارنابومي",
+            "Asia/Bangkok"
+          ],
+          "airline": "EY",
+          "flight_number": "EY752",
+          "duration_minutes": 245,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى باريس عبر أبوظبي والدوحة",
+    "city_from": "الرياض",
+    "city_to": "باريس",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 705,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-52",
+      "airline": "QR",
+      "departure": "09:15",
+      "duration_minutes": 500,
+      "stops": 2,
+      "layover_minutes": 300,
+      "stop_airport": "AUH",
+      "flight_number": "QR753",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "CDG",
+        "مطار شارل ديغول",
+        "Europe/Paris"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "QR",
+          "flight_number": "QR753",
+          "duration_minutes": 115,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "QR",
+          "flight_number": "QR754",
+          "duration_minutes": 115,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "CDG",
+            "مطار شارل ديغول",
+            "Europe/Paris"
+          ],
+          "airline": "QR",
+          "flight_number": "QR755",
+          "duration_minutes": 270,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الدمام إلى كوالالمبور عبر القاهرة وأبوظبي",
+    "city_from": "الدمام",
+    "city_to": "كوالالمبور",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 750,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-53",
+      "airline": "EY",
+      "departure": "10:15",
+      "duration_minutes": 555,
+      "stops": 2,
+      "layover_minutes": 120,
+      "stop_airport": "CAI",
+      "flight_number": "EY756",
+      "from_airport": [
+        "DMM",
+        "مطار الملك فهد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "KUL",
+        "مطار كوالالمبور الدولي",
+        "Asia/Kuala_Lumpur"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DMM",
+            "مطار الملك فهد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "EY",
+          "flight_number": "EY756",
+          "duration_minutes": 130,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "TK",
+          "flight_number": "TK757",
+          "duration_minutes": 130,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "KUL",
+            "مطار كوالالمبور الدولي",
+            "Asia/Kuala_Lumpur"
+          ],
+          "airline": "BA",
+          "flight_number": "BA758",
+          "duration_minutes": 295,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "القاهرة إلى سنغافورة عبر دبي وأبوظبي",
+    "city_from": "القاهرة",
+    "city_to": "سنغافورة",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 795,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-54",
+      "airline": "TK",
+      "departure": "11:15",
+      "duration_minutes": 610,
+      "stops": 2,
+      "layover_minutes": 180,
+      "stop_airport": "DXB",
+      "flight_number": "TK759",
+      "from_airport": [
+        "CAI",
+        "مطار القاهرة الدولي",
+        "Africa/Cairo"
+      ],
+      "to_airport": [
+        "SIN",
+        "مطار شانغي",
+        "Asia/Singapore"
+      ],
+      "segments": [
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "TK",
+          "flight_number": "TK759",
+          "duration_minutes": 145,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "BA",
+          "flight_number": "BA760",
+          "duration_minutes": 145,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "SIN",
+            "مطار شانغي",
+            "Asia/Singapore"
+          ],
+          "airline": "AF",
+          "flight_number": "AF761",
+          "duration_minutes": 320,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "دبي إلى طوكيو عبر أبوظبي والرياض",
+    "city_from": "دبي",
+    "city_to": "طوكيو",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 840,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-55",
+      "airline": "BA",
+      "departure": "12:15",
+      "duration_minutes": 665,
+      "stops": 2,
+      "layover_minutes": 240,
+      "stop_airport": "AUH",
+      "flight_number": "BA762",
+      "from_airport": [
+        "DXB",
+        "مطار دبي الدولي",
+        "Asia/Dubai"
+      ],
+      "to_airport": [
+        "NRT",
+        "مطار ناريتا",
+        "Asia/Tokyo"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "BA",
+          "flight_number": "BA762",
+          "duration_minutes": 160,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "airline": "BA",
+          "flight_number": "BA763",
+          "duration_minutes": 160,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "NRT",
+            "مطار ناريتا",
+            "Asia/Tokyo"
+          ],
+          "airline": "BA",
+          "flight_number": "BA764",
+          "duration_minutes": 345,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "جدة إلى نيويورك عبر الدوحة ودبي",
+    "city_from": "جدة",
+    "city_to": "نيويورك",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 885,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-56",
+      "airline": "AF",
+      "departure": "13:15",
+      "duration_minutes": 570,
+      "stops": 2,
+      "layover_minutes": 300,
+      "stop_airport": "DOH",
+      "flight_number": "AF765",
+      "from_airport": [
+        "JED",
+        "مطار الملك عبد العزيز الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "JFK",
+        "مطار جون إف كينيدي",
+        "America/New_York"
+      ],
+      "segments": [
+        {
+          "from": [
+            "JED",
+            "مطار الملك عبد العزيز الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "AF",
+          "flight_number": "AF765",
+          "duration_minutes": 100,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "KL",
+          "flight_number": "KL766",
+          "duration_minutes": 100,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "JFK",
+            "مطار جون إف كينيدي",
+            "America/New_York"
+          ],
+          "airline": "SQ",
+          "flight_number": "SQ767",
+          "duration_minutes": 370,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الرياض إلى الدار البيضاء عبر الدوحة ودبي",
+    "city_from": "الرياض",
+    "city_to": "الدار البيضاء",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 930,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-57",
+      "airline": "KL",
+      "departure": "14:15",
+      "duration_minutes": 450,
+      "stops": 2,
+      "layover_minutes": 120,
+      "stop_airport": "DOH",
+      "flight_number": "KL768",
+      "from_airport": [
+        "RUH",
+        "مطار الملك خالد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "CMN",
+        "مطار محمد الخامس",
+        "Africa/Casablanca"
+      ],
+      "segments": [
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "KL",
+          "flight_number": "KL768",
+          "duration_minutes": 115,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "SQ",
+          "flight_number": "SQ769",
+          "duration_minutes": 115,
+          "layover_minutes": 60
+        },
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "CMN",
+            "مطار محمد الخامس",
+            "Africa/Casablanca"
+          ],
+          "airline": "ET",
+          "flight_number": "ET770",
+          "duration_minutes": 220,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "الدمام إلى أمستردام عبر القاهرة وأبوظبي",
+    "city_from": "الدمام",
+    "city_to": "أمستردام",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 975,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-58",
+      "airline": "SQ",
+      "departure": "15:15",
+      "duration_minutes": 505,
+      "stops": 2,
+      "layover_minutes": 180,
+      "stop_airport": "CAI",
+      "flight_number": "SQ771",
+      "from_airport": [
+        "DMM",
+        "مطار الملك فهد الدولي",
+        "Asia/Riyadh"
+      ],
+      "to_airport": [
+        "AMS",
+        "مطار سخيبول",
+        "Europe/Amsterdam"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DMM",
+            "مطار الملك فهد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "airline": "SQ",
+          "flight_number": "SQ771",
+          "duration_minutes": 130,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "SQ",
+          "flight_number": "SQ772",
+          "duration_minutes": 130,
+          "layover_minutes": 90
+        },
+        {
+          "from": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "AMS",
+            "مطار سخيبول",
+            "Europe/Amsterdam"
+          ],
+          "airline": "SQ",
+          "flight_number": "SQ773",
+          "duration_minutes": 245,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "القاهرة إلى روما عبر أبوظبي والرياض",
+    "city_from": "القاهرة",
+    "city_to": "روما",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 1020,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-59",
+      "airline": "ET",
+      "departure": "16:15",
+      "duration_minutes": 560,
+      "stops": 2,
+      "layover_minutes": 240,
+      "stop_airport": "AUH",
+      "flight_number": "ET774",
+      "from_airport": [
+        "CAI",
+        "مطار القاهرة الدولي",
+        "Africa/Cairo"
+      ],
+      "to_airport": [
+        "FCO",
+        "مطار ليوناردو دا فينشي",
+        "Europe/Rome"
+      ],
+      "segments": [
+        {
+          "from": [
+            "CAI",
+            "مطار القاهرة الدولي",
+            "Africa/Cairo"
+          ],
+          "to": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "airline": "ET",
+          "flight_number": "ET774",
+          "duration_minutes": 145,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "AUH",
+            "مطار زايد الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "airline": "GF",
+          "flight_number": "GF775",
+          "duration_minutes": 145,
+          "layover_minutes": 120
+        },
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "FCO",
+            "مطار ليوناردو دا فينشي",
+            "Europe/Rome"
+          ],
+          "airline": "WY",
+          "flight_number": "WY776",
+          "duration_minutes": 270,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  },
+  {
+    "title": "دبي إلى عمّان عبر الرياض والدوحة",
+    "city_from": "دبي",
+    "city_to": "عمّان",
+    "description": "مسار ومواعيد تجريبية للتوضيح؛ ليست رحلة فعلية معروضة للبيع.",
+    "image_url": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80",
+    "price": 1065,
+    "aircraft_label": "Demo aircraft",
+    "seat_capacity": 180,
+    "flight_details": {
+      "demo_key": "wijha-expanded-60",
+      "airline": "GF",
+      "departure": "17:15",
+      "duration_minutes": 615,
+      "stops": 2,
+      "layover_minutes": 300,
+      "stop_airport": "RUH",
+      "flight_number": "GF777",
+      "from_airport": [
+        "DXB",
+        "مطار دبي الدولي",
+        "Asia/Dubai"
+      ],
+      "to_airport": [
+        "AMM",
+        "مطار الملكة علياء الدولي",
+        "Asia/Amman"
+      ],
+      "segments": [
+        {
+          "from": [
+            "DXB",
+            "مطار دبي الدولي",
+            "Asia/Dubai"
+          ],
+          "to": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "airline": "GF",
+          "flight_number": "GF777",
+          "duration_minutes": 160,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "RUH",
+            "مطار الملك خالد الدولي",
+            "Asia/Riyadh"
+          ],
+          "to": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "airline": "WY",
+          "flight_number": "WY778",
+          "duration_minutes": 160,
+          "layover_minutes": 150
+        },
+        {
+          "from": [
+            "DOH",
+            "مطار حمد الدولي",
+            "Asia/Qatar"
+          ],
+          "to": [
+            "AMM",
+            "مطار الملكة علياء الدولي",
+            "Asia/Amman"
+          ],
+          "airline": "RJ",
+          "flight_number": "RJ779",
+          "duration_minutes": 295,
+          "layover_minutes": 0
+        }
+      ]
+    }
+  }
+]

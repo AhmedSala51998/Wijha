@@ -1,0 +1,1 @@
+<svg class="flight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"  aria-hidden="true"><?php echo $__env->make($iconView, array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></svg><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/flights/flight-icon/flight-icon.blade.php ENDPATH**/ ?>

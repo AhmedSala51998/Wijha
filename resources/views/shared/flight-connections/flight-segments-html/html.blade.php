@@ -1,0 +1,18 @@
+{{-- @preserve-markup --}}
+@isset($sections['flight-segments'])
+    @include('shared.flight-connections.flight-segments-html.flight-segments')
+@endisset()
+@foreach($sections['segment-rows1'] ?? [] as $segmentSection1)
+    @isset($segmentSection1['flight-segment'])
+        @include('shared.flight-connections.flight-segments-html.flight-segment', $segmentSection1['flight-segment'])
+    @endisset()
+    @isset($segmentSection1['segment-connection'])
+        @include('shared.flight-connections.flight-segments-html.segment-connection', $segmentSection1['segment-connection'])
+    @endisset()
+    @isset($segmentSection1['content'])
+        {!! $segmentSection1['content']['value'] !!}
+    @endisset()
+    @isset($segmentSection1['content-2'])
+        @include('shared.flight-connections.flight-segments-html.content')
+    @endisset()
+@endforeach()

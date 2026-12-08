@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['admin-booking-detail'])
+    @include('admin.tools.admin-booking-detail.admin-booking-detail', $sections['admin-booking-detail'])
+@endisset()
+@foreach($sections['r-rows1'] ?? [] as $rSection1)
+    @include('admin.tools.admin-booking-detail.admin-passenger-card', $rSection1)
+@endforeach()
+@isset($sections['admin-booking-actions'])
+    @include('admin.tools.admin-booking-detail.admin-booking-actions', $sections['admin-booking-actions'])
+@endisset()

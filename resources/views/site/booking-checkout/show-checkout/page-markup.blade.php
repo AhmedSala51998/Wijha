@@ -1,0 +1,17 @@
+{{-- @preserve-markup --}}
+@isset($sections['shell-4'])
+    @include('site.booking-checkout.show-checkout.shell-4', $sections['shell-4'])
+@endisset()
+@foreach($sections['item-rows1'] ?? [] as $itemSection1)
+    @include('site.booking-checkout.show-checkout.option', $itemSection1)
+@endforeach()
+@isset($sections['muted'])
+    @include('site.booking-checkout.show-checkout.muted', $sections['muted'])
+@endisset()
+@isset($sections['strong'])
+    @include('site.booking-checkout.show-checkout.strong', $sections['strong'])
+@endisset()
+@isset($sections['muted-2'])
+    @include('site.booking-checkout.show-checkout.muted-2', $sections['muted-2'])
+@endisset()
+{!! $savedTravelerCheckout !!}

@@ -1,0 +1,1 @@
+<label><?php echo e($label); ?><input type="number" name="<?php echo $key; ?>" min="0" max="10" step="0.001" required  value="<?php echo e($rules[$key]); ?>"></label><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/pricing/admin-pricing-render/label.blade.php ENDPATH**/ ?>

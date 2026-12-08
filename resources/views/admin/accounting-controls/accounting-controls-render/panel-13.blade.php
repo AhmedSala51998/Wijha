@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['box-7'])
+    @include('admin.accounting-controls.accounting-controls-render.box-7')
+@endisset()
+@foreach($sections['a-rows1'] ?? [] as $aSection1)
+    @include('admin.accounting-controls.accounting-controls-render.text-link', $aSection1)
+@endforeach()
+@isset($sections['tr-9'])
+    @include('admin.accounting-controls.accounting-controls-render.tr-9', $sections['tr-9'])
+@endisset()

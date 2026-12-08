@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['box'])
+    @include('admin.hotels.admin-hotel-render.box')
+@endisset()
+@foreach($sections['o-rows1'] ?? [] as $oSection1)
+    @include('admin.hotels.admin-hotel-render.option', $oSection1)
+@endforeach()
+@isset($sections['btn'])
+    @include('admin.hotels.admin-hotel-render.btn')
+@endisset()

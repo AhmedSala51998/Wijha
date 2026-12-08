@@ -1,0 +1,1 @@
+<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/tools/admin-icon/circle-2.blade.php ENDPATH**/ ?>

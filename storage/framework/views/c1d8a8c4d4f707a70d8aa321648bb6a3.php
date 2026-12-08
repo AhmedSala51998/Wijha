@@ -1,0 +1,1 @@
+</div></details><?php echo "\n  "; ?><details class="flight-filter" open><summary>المطارات</summary><h3>المغادرة <?php echo e($from); ?></h3><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-search/flights-search/flight-filter-2.blade.php ENDPATH**/ ?>

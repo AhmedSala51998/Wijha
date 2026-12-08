@@ -1,0 +1,12 @@
+{{-- @preserve-markup --}}
+@foreach($sections['t-rows1'] ?? [] as $tSection1)
+    @isset($tSection1['box'])
+        @include('admin.support.admin-support-render.box', $tSection1['box'])
+    @endisset()
+    @foreach($tSection1['state-rows2'] ?? [] as $stateSection2)
+        @include('admin.support.admin-support-render.option', $stateSection2)
+    @endforeach()
+    @isset($tSection1['btn'])
+        @include('admin.support.admin-support-render.btn', $tSection1['btn'])
+    @endisset()
+@endforeach()

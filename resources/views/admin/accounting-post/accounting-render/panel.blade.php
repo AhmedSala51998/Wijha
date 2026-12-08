@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['accounting-subnav'])
+    @include('admin.accounting-post.accounting-render.accounting-subnav')
+@endisset()
+@foreach($sections['label-rows1'] ?? [] as $labelSection1)
+    @include('admin.accounting-post.accounting-render.content', $labelSection1)
+@endforeach()
+@isset($sections['accounting-period'])
+    @include('admin.accounting-post.accounting-render.accounting-period', $sections['accounting-period'])
+@endisset()

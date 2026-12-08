@@ -1,0 +1,330 @@
+.wijha-payment-page {
+    --wp-ink: var(--public-ink, #15384c);
+    --wp-muted: var(--public-muted, #607b8a);
+    --wp-line: var(--public-line, #d5e3e9);
+    --wp-surface: var(--public-surface, #fff);
+    --wp-soft: var(--public-soft, #f3f8fa);
+    --wp-gold: var(--public-gold, #ffbd55);
+    --wp-accent: var(--public-accent, #087f98);
+    --wp-navy: var(--public-navy, #0b3049);
+    color: var(--wp-ink);
+    padding-block: clamp(22px, 4vw, 46px);
+}
+.wijha-payment-page * { box-sizing: border-box; }
+.wijha-payment-head { margin: 0 0 20px; }
+.wijha-payment-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--wp-accent); font-size: 13px; font-weight: 800; }
+.wijha-payment-kicker::before { content: ""; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--wp-gold); box-shadow: 0 0 0 5px color-mix(in srgb, var(--wp-gold) 18%, transparent); }
+.wijha-payment-head h1 { margin: 8px 0 5px; color: var(--wp-ink); font-size: clamp(25px, 3vw, 34px); letter-spacing: -.035em; }
+.wijha-payment-head p { margin: 0; color: var(--wp-muted); font-size: 14px; line-height: 1.8; }
+.wijha-payment-shell { overflow: hidden; border: 1px solid var(--wp-line); border-radius: 24px; background: var(--wp-surface); box-shadow: 0 18px 50px rgba(17, 53, 72, .08); }
+.wijha-payment-summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 22px 26px; border-bottom: 1px solid var(--wp-line); background: linear-gradient(115deg, color-mix(in srgb, var(--wp-soft) 88%, var(--wp-surface)), var(--wp-surface)); }
+.wijha-payment-summary-copy { min-width: 0; }
+.wijha-payment-summary-copy small { display: block; color: var(--wp-muted); font-size: 12px; font-weight: 700; }
+.wijha-payment-summary-copy strong { display: block; overflow: hidden; margin-top: 4px; color: var(--wp-ink); font-size: 16px; text-overflow: ellipsis; white-space: nowrap; }
+.wijha-payment-summary-amount { min-width: 145px; padding: 12px 16px; border: 1px solid color-mix(in srgb, var(--wp-gold) 60%, var(--wp-line)); border-radius: 16px; background: color-mix(in srgb, var(--wp-gold) 14%, var(--wp-surface)); text-align: center; }
+.wijha-payment-summary-amount small { display: block; color: var(--wp-muted); font-size: 11px; font-weight: 700; }
+.wijha-payment-summary-amount strong { display: block; margin-top: 3px; color: var(--wp-ink); font-size: 21px; font-weight: 900; }
+.wijha-payment-body { display: grid; grid-template-columns: minmax(280px, .88fr) minmax(360px, 1.12fr); gap: clamp(22px, 4vw, 48px); align-items: center; padding: clamp(20px, 4vw, 38px); }
+.wijha-payment-visual { display: grid; justify-items: center; gap: 22px; }
+.wijha-card-scene { width: min(100%, 410px); aspect-ratio: 1.586; perspective: 1100px; }
+.wijha-bank-card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .72s cubic-bezier(.2,.75,.25,1); }
+.wijha-card-scene.is-flipped .wijha-bank-card { transform: rotateY(180deg); }
+.wijha-card-face { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(19px, 4vw, 28px); border: 1px solid rgba(255,255,255,.28); border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden; color: #f7fbff; box-shadow: 0 22px 42px rgba(4, 31, 48, .22), inset 0 1px 0 rgba(255,255,255,.14); }
+.wijha-card-front { background: radial-gradient(circle at 15% 10%, rgba(255,255,255,.2), transparent 34%), linear-gradient(135deg, #0c344b 0%, #087f98 62%, #1b6376 100%); }
+.wijha-card-front::after { content: ""; position: absolute; inline-size: 210px; block-size: 210px; inset-inline-end: -78px; inset-block-end: -120px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; box-shadow: 0 0 0 24px rgba(255,255,255,.035), 0 0 0 50px rgba(255,255,255,.025); }
+.wijha-card-scene[data-brand="visa"] .wijha-card-front { background: radial-gradient(circle at 15% 10%, rgba(255,255,255,.19), transparent 34%), linear-gradient(135deg, #123e73, #1b5790 56%, #102b53); }
+.wijha-card-scene[data-brand="mastercard"] .wijha-card-front { background: radial-gradient(circle at 15% 10%, rgba(255,255,255,.16), transparent 34%), linear-gradient(135deg, #172b3a, #334958 56%, #102b3e); }
+.wijha-card-scene[data-brand="mada"] .wijha-card-front { background: radial-gradient(circle at 15% 10%, rgba(255,255,255,.18), transparent 34%), linear-gradient(135deg, #075c68, #0a8a88 58%, #174f62); }
+.wijha-card-scene[data-brand="unknown"] .wijha-card-front { background: radial-gradient(circle at 15% 10%, rgba(255,255,255,.18), transparent 34%), linear-gradient(135deg, #0c344b, #17637a 60%, #102d40); }
+.wijha-card-back { transform: rotateY(180deg); background: linear-gradient(135deg, #12394e, #0d2838); }
+.wijha-card-top, .wijha-card-brand-row, .wijha-card-bottom, .wijha-card-chip-row { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.wijha-card-wordmark { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,.96); font-size: 14px; font-weight: 950; letter-spacing: .08em; }
+.wijha-card-wordmark-icon { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.46); border-radius: 9px; background: rgba(255,255,255,.12); color: #ffd077; font-size: 17px; }
+.wijha-card-back-bottom { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; color: rgba(236,247,250,.72); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.wijha-card-back-brand { min-width: 60px; color: #fff; text-align: end; font-size: 16px; font-weight: 950; }
+.wijha-card-back-brand .wijha-mastercard-mark { transform: scale(.72); transform-origin: right center; }
+.wijha-payment-offer-label { margin-top: 11px; }
+.wijha-card-chip { width: 43px; height: 33px; flex: 0 0 43px; border: 1px solid rgba(255,255,255,.54); border-radius: 8px; background: linear-gradient(135deg, #e8d8a7, #ad9a65); box-shadow: inset 0 0 0 2px rgba(44,44,44,.12); }
+.wijha-card-chip::before, .wijha-card-chip::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px solid rgba(75,68,50,.42); }
+.wijha-card-chip::after { left: 0; right: 0; top: 50%; bottom: auto; border-left: 0; border-top: 1px solid rgba(75,68,50,.42); }
+.wijha-card-contactless { width: 23px; height: 23px; color: rgba(255,255,255,.8); }
+.wijha-card-number { position: relative; z-index: 1; direction: ltr; text-align: start; font: 700 clamp(17px, 3vw, 23px)/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .075em; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.18); }
+.wijha-card-bottom { align-items: end; text-transform: uppercase; }
+.wijha-card-holder-wrap small, .wijha-card-expiry-wrap small { display: block; margin-bottom: 4px; color: rgba(236,247,250,.72); font-size: 9px; font-weight: 700; letter-spacing: .09em; }
+.wijha-card-holder { display: block; max-width: 230px; overflow: hidden; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-overflow: ellipsis; white-space: nowrap; }
+.wijha-card-expiry { display: block; direction: ltr; font: 700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .06em; }
+.wijha-card-back-stripe { height: 42px; margin: 2px calc(clamp(19px, 4vw, 28px) * -1) 0; background: rgba(2, 16, 24, .85); }
+.wijha-card-signature-row { display: grid; grid-template-columns: 1fr 58px; gap: 10px; align-items: center; direction: ltr; }
+.wijha-card-signature { min-height: 38px; padding: 7px 10px; border-radius: 5px; background: rgba(255,255,255,.9); color: #496172; font: italic 12px Georgia, serif; }
+.wijha-card-cvv { min-height: 38px; display: grid; place-items: center; border-radius: 5px; background: #fff; color: #183c51; font: 800 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .13em; }
+.wijha-card-back-note { color: rgba(236,247,250,.75); font-size: 9px; line-height: 1.5; text-align: center; }
+.wijha-network-logo { min-width: 72px; min-height: 32px; display: inline-flex; align-items: center; justify-content: flex-end; color: #fff; font-style: italic; font-size: 22px; font-weight: 1000; letter-spacing: -.06em; text-shadow: 0 1px 1px rgba(0,0,0,.15); }
+.wijha-network-logo[data-brand="mada"] { font-size: 20px; letter-spacing: -.03em; }
+.wijha-mastercard-mark { position: relative; display: inline-block; width: 48px; height: 30px; }
+.wijha-mastercard-mark::before, .wijha-mastercard-mark::after { content: ""; position: absolute; top: 3px; width: 25px; height: 25px; border-radius: 50%; background: #ee3438; }
+.wijha-mastercard-mark::before { left: 3px; }
+.wijha-mastercard-mark::after { right: 3px; background: #ff9a22; mix-blend-mode: screen; }
+.wijha-network-accepted { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.wijha-network-accepted > span { min-width: 74px; min-height: 31px; display: inline-flex; align-items: center; justify-content: center; padding: 4px 10px; border: 1px solid var(--wp-line); border-radius: 999px; background: var(--wp-surface); color: var(--wp-muted); font-size: 12px; font-weight: 900; }
+.wijha-network-accepted [data-brand="visa"] { background: #f4f8fa; border-color: #d6e2e8; }
+.wijha-network-accepted [data-brand="visa"] img { display: block; width: 48px; max-height: 18px; object-fit: contain; }
+.wijha-network-accepted [data-brand="mada"] { min-width: 74px; background: #f4f8fa; border-color: #d6e2e8; }
+.wijha-network-accepted [data-brand="mada"] img { display: block; width: 52px; max-height: 18px; object-fit: contain; }
+.wijha-network-accepted [data-brand="mastercard"] { color: #263e50; }
+[data-theme="dark"] .wijha-network-accepted [data-brand="visa"] { color: #91baff; }
+[data-theme="dark"] .wijha-network-accepted [data-brand="mada"] { color: #63d7c4; }
+[data-theme="dark"] .wijha-network-accepted [data-brand="mastercard"] { color: #f3c08a; }
+.wijha-payment-safe { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--wp-muted); font-size: 12px; font-weight: 700; text-align: center; }
+.wijha-payment-safe svg { width: 17px; height: 17px; flex: 0 0 17px; color: var(--wp-accent); }
+.wijha-payment-form-panel { min-width: 0; }
+.wijha-payment-form-title { margin: 0 0 4px; color: var(--wp-ink); font-size: 19px; font-weight: 900; }
+.wijha-payment-form-subtitle { margin: 0 0 21px; color: var(--wp-muted); font-size: 13px; line-height: 1.75; }
+.wijha-card-form { display: grid; gap: 15px; }
+.wijha-card-form label { display: grid; gap: 7px; color: var(--wp-ink); font-size: 12px; font-weight: 800; }
+.wijha-card-form input { width: 100%; min-width: 0; height: 51px; padding: 0 14px; border: 1px solid var(--wp-line); border-radius: 12px; outline: 0; background: var(--wp-soft); color: var(--wp-ink); font: inherit; font-size: 14px; transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+.wijha-card-form input::placeholder { color: color-mix(in srgb, var(--wp-muted) 80%, transparent); opacity: 1; }
+.wijha-card-form input:focus { border-color: var(--wp-accent); background: var(--wp-surface); box-shadow: 0 0 0 4px color-mix(in srgb, var(--wp-accent) 14%, transparent); }
+.wijha-card-form input[aria-invalid="true"] { border-color: #d74f52; box-shadow: 0 0 0 3px rgba(215,79,82,.11); }
+.wijha-card-number-wrap { position: relative; }
+.wijha-card-number-input { padding-inline-start: 92px !important; direction: ltr; text-align: left; font: 700 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; letter-spacing: .045em; }
+.wijha-card-brand-field { position: absolute; z-index: 1; inset-inline-start: 10px; inset-block-start: 50%; min-width: 68px; height: 32px; display: grid; place-items: center; padding: 0 8px; transform: translateY(-50%); border: 1px solid var(--wp-line); border-radius: 8px; background: var(--wp-surface); color: var(--wp-accent); font-size: 12px; font-weight: 1000; }
+.wijha-card-brand-field .wijha-mastercard-mark { transform: scale(.7); transform-origin: center; }
+.wijha-card-fields-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.wijha-card-expiry-fields { display: grid; grid-template-columns: .72fr 1fr; gap: 8px; direction: ltr; }
+.wijha-card-expiry-fields input { text-align: center; direction: ltr; font: 700 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.wijha-card-cvv-input { direction: ltr; text-align: center; font: 800 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important; letter-spacing: .22em; }
+.wijha-card-inline-note { margin: -9px 0 0; color: var(--wp-muted); font-size: 11px; line-height: 1.7; }
+.wijha-payment-error { padding: 11px 13px; border: 1px solid #e7b9b9; border-radius: 11px; background: #fff3f2; color: #8f3131; font-size: 12px; font-weight: 700; line-height: 1.65; }
+[data-theme="dark"] .wijha-payment-error { border-color: #854849; background: #442a32; color: #ffd9d6; }
+.wijha-card-submit { width: 100%; min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 2px; padding: 12px 20px; border: 1px solid var(--wp-gold); border-radius: 13px; background: var(--wp-gold); color: var(--wp-navy); font: inherit; font-size: 15px; font-weight: 950; cursor: pointer; box-shadow: 0 10px 20px color-mix(in srgb, var(--wp-gold) 22%, transparent); transition: transform .18s ease, filter .18s ease, box-shadow .18s ease; }
+.wijha-card-submit:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.02); box-shadow: 0 13px 24px color-mix(in srgb, var(--wp-gold) 28%, transparent); }
+.wijha-card-submit:disabled { cursor: wait; opacity: .72; }
+.wijha-card-submit svg { width: 19px; height: 19px; }
+.wijha-payment-policy { margin: 10px 0 0; color: var(--wp-muted); font-size: 10px; line-height: 1.7; text-align: center; }
+.wijha-payment-state { padding: 24px; border: 1px solid var(--wp-line); border-radius: 16px; background: var(--wp-soft); color: var(--wp-muted); line-height: 1.8; }
+.wijha-payment-success { color: #16815e; font-weight: 800; }
+[data-theme="dark"] .wijha-payment-success { color: #74d7ac; }
+@media (max-width: 850px) {
+    .wijha-payment-body { grid-template-columns: minmax(0, 1fr); gap: 27px; }
+    .wijha-payment-visual { order: 0; }
+    .wijha-payment-form-panel { order: 1; }
+    .wijha-card-scene { width: min(100%, 390px); }
+}
+@media (max-width: 560px) {
+    .wijha-payment-page { padding-block: 16px 28px; }
+    .wijha-payment-shell { border-radius: 18px; }
+    .wijha-payment-summary { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 17px; }
+    .wijha-payment-summary-amount { justify-self: stretch; text-align: start; }
+    .wijha-payment-summary-amount strong { font-size: 19px; }
+    .wijha-payment-body { padding: 17px; }
+    .wijha-card-face { padding: 18px; border-radius: 18px; }
+    .wijha-card-back-stripe { height: 34px; margin-inline: -18px; }
+    .wijha-card-fields-row { gap: 9px; }
+    .wijha-card-form input { height: 48px; padding-inline: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wijha-bank-card, .wijha-card-form input, .wijha-card-submit { transition: none; }
+}
+
+/* Checkout title: use a local div, never inherit the sticky site header treatment. */
+.wijha-payment-page > .wijha-payment-head {
+    position: static !important;
+    display: block;
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    color: var(--wp-ink) !important;
+}
+.wijha-payment-page > .wijha-payment-head h1 { color: var(--wp-ink) !important; }
+.wijha-payment-page > .wijha-payment-head p { color: var(--wp-muted) !important; }
+.wijha-payment-page { --wp-field: #fff; }
+:root[data-theme="dark"] .wijha-payment-page { --wp-field: #102c3e; }
+.wijha-payment-body { grid-template-columns: minmax(0, 1fr) minmax(350px, 1fr); gap: clamp(24px, 4vw, 48px); }
+.wijha-payment-visual { width: 100%; justify-items: center; align-content: center; }
+.wijha-card-scene { width: min(100%, 440px); max-width: 440px; height: auto; aspect-ratio: 1.586; perspective: 1100px; }
+.wijha-bank-card { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .72s cubic-bezier(.2,.75,.25,1); }
+.wijha-card-scene.is-flipped .wijha-bank-card { transform: rotateY(180deg) !important; }
+.wijha-card-face { position: absolute; inset: 0; width: 100%; min-width: 0; min-height: 0; aspect-ratio: auto; padding: clamp(17px, 2vw, 26px); border-radius: 20px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.wijha-card-front { transform: rotateY(0deg); }
+.wijha-card-back { transform: rotateY(180deg); background: linear-gradient(135deg, #16465b, #0c3348); transition: border-color .35s ease, box-shadow .35s ease; }
+.wijha-card-scene.is-flipped .wijha-card-back { border-color: var(--wp-gold); box-shadow: 0 18px 38px rgba(4,31,48,.24), 0 0 0 3px color-mix(in srgb, var(--wp-gold) 30%, transparent); }
+.wijha-card-number { font-size: clamp(15px, 1.7vw, 21px); letter-spacing: .045em; }
+.wijha-card-form input { background: var(--wp-field); border-color: color-mix(in srgb, var(--wp-line) 78%, var(--wp-muted)); box-shadow: inset 0 1px 2px rgba(16,48,68,.035); }
+.wijha-card-form input:focus { background: var(--wp-surface); }
+.wijha-payment-setup-state { grid-column: 1 / -1; width: 100%; max-width: none; border-inline-start: 4px solid var(--wp-gold); background: color-mix(in srgb, var(--wp-gold) 11%, var(--wp-surface)); color: var(--wp-ink); }
+.wijha-payment-setup-state strong { display: block; color: var(--wp-ink); }
+.wijha-payment-setup-state p { margin: 7px 0 0; color: var(--wp-muted); font-size: 13px; }
+:root[data-theme="dark"] .wijha-payment-setup-state { border-color: var(--wp-gold); }
+@media (min-width: 1000px) {
+    #main-content:has(#payment-form):has(>.shell>.booking-discount) > .wijha-payment-page {
+        grid-column: 2; grid-row: 1; width: 100%; max-width: none; min-width: 0; margin: 0; padding: 0;
+    }
+    #main-content:has(#payment-form):has(>.shell>.booking-discount) > .shell:has(>.booking-discount) {
+        grid-column: 1; grid-row: 1; width: 100%; max-width: none; min-width: 0; margin: 0; padding: 86px 0 0;
+    }
+    #main-content:has(#payment-form) > .shell:has(>.booking-discount) > .booking-discount {
+        width: 100%; max-width: none; margin: 0; padding: 24px; border: 1px solid var(--wp-line, #d5e3e9);
+        border-radius: 20px; background: var(--wp-surface, #fff); box-shadow: 0 10px 30px rgba(18,59,75,.08);
+    }
+}
+@media (max-width: 850px) {
+    .wijha-payment-body { grid-template-columns: minmax(0, 1fr); }
+    .wijha-card-scene { width: min(100%, 440px); max-width: 440px; }
+}
+@media (max-width: 560px) {
+    .wijha-card-number { font-size: 17px; }
+}
+
+/* Keep the coupon panel aligned with the full payment card and readable in dark mode. */
+.booking-discount {
+    border: 1px solid var(--public-line, #d5e3e9) !important;
+    background: var(--public-surface, #fff) !important;
+    color: var(--public-ink, #15384c) !important;
+}
+.booking-discount h2,
+.booking-discount label { color: var(--public-ink, #15384c) !important; }
+.booking-discount input:not([type="hidden"]) {
+    background: var(--public-soft, #f3f8fa) !important;
+    border-color: var(--public-line, #d5e3e9) !important;
+    color: var(--public-ink, #15384c) !important;
+}
+.booking-discount p { color: var(--public-muted, #607b8a) !important; }
+:root[data-theme="dark"] #main-content > .shell > .booking-discount {
+    border-color: #345365 !important;
+    background: linear-gradient(155deg, #153648, #102b3b) !important;
+    color: #edf5f8 !important;
+    box-shadow: 0 14px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+:root[data-theme="dark"] #main-content > .shell > .booking-discount h2,
+:root[data-theme="dark"] #main-content > .shell > .booking-discount label {
+    color: #edf5f8 !important;
+}
+:root[data-theme="dark"] #main-content > .shell > .booking-discount h2 { border-color: #345365 !important; }
+:root[data-theme="dark"] #main-content > .shell > .booking-discount p { color: #b7cbd5 !important; }
+:root[data-theme="dark"] #main-content > .shell > .booking-discount input:not([type="hidden"]) {
+    border-color: #426174 !important;
+    background: #0d2636 !important;
+    color: #f3f8fa !important;
+}
+:root[data-theme="dark"] #main-content > .shell > .booking-discount input:not([type="hidden"]):focus {
+    border-color: #69c9d8 !important;
+    box-shadow: 0 0 0 3px rgba(105,201,216,.16) !important;
+}
+:root[data-theme="dark"] .wijha-payment-summary-amount {
+    border-color: #c89843;
+    background: linear-gradient(145deg, #284654, #1d3b4a);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 8px 20px rgba(0,0,0,.12);
+}
+:root[data-theme="dark"] .wijha-payment-summary-amount small { color: #c5d5dd; }
+:root[data-theme="dark"] .wijha-payment-summary-amount strong { color: #fff4d8; }
+
+@media (min-width: 1000px) {
+    .wijha-payment-page { padding-top: 70px; }
+}
+
+/* Payment methods and a coupon panel sized to the payment card itself. */
+.wijha-payment-layout {
+    display: grid;
+    grid-template-columns: minmax(270px, .72fr) minmax(0, 1.75fr);
+    grid-template-areas: "coupon payment";
+    gap: clamp(18px, 2.4vw, 32px);
+    align-items: start;
+    direction: ltr;
+}
+.wijha-payment-coupon { grid-area: coupon; display: block; min-width: 0; align-self: start; }
+.wijha-payment-coupon > .booking-discount {
+    display: block; width: 100%; max-width: none;
+    min-height: 0; height: auto; margin: 0 !important; padding: 24px;
+    border: 1px solid var(--wp-line); border-radius: 20px; background: var(--wp-surface);
+    color: var(--wp-ink); box-shadow: 0 10px 30px rgba(18,59,75,.08);
+}
+.wijha-payment-coupon > .booking-discount h2 { color: var(--wp-ink); }
+.wijha-payment-coupon > .booking-discount label { color: var(--wp-ink); }
+.wijha-payment-coupon > .booking-discount form { grid-template-columns: minmax(0,1fr); gap: 16px; }
+.wijha-payment-coupon > .booking-discount button { width: 100%; justify-self: stretch; }
+.wijha-payment-coupon > .booking-discount p { display: none; }
+:root[data-theme="dark"] .wijha-payment-coupon > .booking-discount {
+    border-color: #345365 !important;
+    background: linear-gradient(155deg, #153648, #102b3b) !important;
+    color: #edf5f8 !important;
+    box-shadow: 0 14px 34px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.035) !important;
+}
+:root[data-theme="dark"] .wijha-payment-coupon > .booking-discount h2,
+:root[data-theme="dark"] .wijha-payment-coupon > .booking-discount label { color: #edf5f8 !important; }
+:root[data-theme="dark"] .wijha-payment-coupon > .booking-discount h2 { border-color: #345365 !important; }
+:root[data-theme="dark"] .wijha-payment-coupon > .booking-discount p { color: #b7cbd5 !important; }
+:root[data-theme="dark"] .wijha-payment-coupon > .booking-discount input:not([type="hidden"]) {
+    border-color: #426174 !important; background: #0d2636 !important; color: #f3f8fa !important;
+}
+:root[data-theme="dark"] .wijha-payment-coupon > .booking-discount input:not([type="hidden"]):focus {
+    border-color: #69c9d8 !important; box-shadow: 0 0 0 3px rgba(105,201,216,.16) !important;
+}
+.wijha-payment-shell { grid-area: payment; min-width: 0; }
+.wijha-payment-method-picker {
+    display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px;
+    padding: 16px clamp(16px, 2vw, 26px); border-bottom: 1px solid var(--wp-line);
+    background: var(--wp-surface);
+}
+.wijha-payment-method {
+    min-width: 0; min-height: 78px; display: flex; align-items: center; gap: 10px;
+    padding: 12px; border: 1px solid var(--wp-line); border-radius: 14px;
+    background: var(--wp-soft); color: var(--wp-ink); font: inherit; text-align: start;
+}
+.wijha-payment-method.is-active {
+    border-color: var(--wp-accent); background: color-mix(in srgb, var(--wp-accent) 10%, var(--wp-surface));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--wp-accent) 24%, transparent);
+}
+.wijha-payment-method.is-disabled { cursor: not-allowed; }
+.wijha-payment-method-symbol, .wijha-payment-method-brand {
+    flex: 0 0 48px; min-width: 48px; height: 38px; display: grid; place-items: center;
+    border: 1px solid var(--wp-line); border-radius: 10px; background: var(--wp-surface);
+    color: var(--wp-accent); font-size: 19px; font-weight: 950;
+}
+.wijha-payment-method-symbol.wijha-card-method-logos {
+    flex-basis: 98px; width: 98px; min-width: 98px; display: flex; justify-content: center; gap: 3px; padding: 4px;
+}
+.wijha-card-method-logos .wijha-mada-mini { width: 38px; max-height: 14px; object-fit: contain; }
+.wijha-card-method-logos img { width: 25px; height: auto; max-height: 18px; object-fit: contain; }
+.wijha-card-method-logos .wijha-mastercard-mark { flex: 0 0 25px; width: 25px; height: 18px; transform: scale(.55); transform-origin: center; }
+.wijha-payment-method-brand img { display: block; width: 100%; max-width: 44px; max-height: 24px; object-fit: contain; }
+.wijha-payment-method-brand.wijha-brand-tabby,
+.wijha-payment-method-brand.wijha-brand-tamara { background: #fff; border-color: #e2e9ed; }
+.wijha-payment-method-brand { font-size: 13px; letter-spacing: -.04em; }
+.wijha-brand-tabby { color: #223b73; }
+.wijha-brand-tamara { color: #b63c73; }
+.wijha-payment-method-copy { display: grid; min-width: 0; gap: 4px; }
+.wijha-payment-method-copy strong { overflow: hidden; color: var(--wp-ink); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.wijha-payment-method-copy small { color: var(--wp-muted); font-size: 10px; line-height: 1.4; }
+.wijha-payment-method-status { flex: 0 0 auto; margin-inline-start: auto; color: var(--wp-accent); font-size: 9px; font-weight: 850; }
+.wijha-payment-method.is-disabled .wijha-payment-method-status { color: var(--wp-muted); }
+:root[data-theme="dark"] .wijha-payment-method { border-color: #345365; background: #102b3b; }
+:root[data-theme="dark"] .wijha-payment-method.is-active { border-color: #69c9d8; background: #183c4c; }
+:root[data-theme="dark"] .wijha-payment-method-symbol,
+:root[data-theme="dark"] .wijha-payment-method-brand { border-color: #456578; background: #18394b; }
+:root[data-theme="dark"] .wijha-payment-method-brand.wijha-brand-tabby,
+:root[data-theme="dark"] .wijha-payment-method-brand.wijha-brand-tamara,
+:root[data-theme="dark"] .wijha-payment-method-symbol.wijha-card-method-logos {
+    border-color: #d6e2e8; background: #f4f8fa; box-shadow: 0 1px 4px rgba(0,0,0,.18);
+}
+:root[data-theme="dark"] .wijha-payment-method.is-disabled .wijha-payment-method-copy strong { color: #edf6f9; }
+:root[data-theme="dark"] .wijha-payment-method.is-disabled .wijha-payment-method-copy small,
+:root[data-theme="dark"] .wijha-payment-method.is-disabled .wijha-payment-method-status { color: #b9cbd4; }
+:root[data-theme="dark"] .wijha-brand-tabby { color: #b9c8ff; }
+:root[data-theme="dark"] .wijha-brand-tamara { color: #ffabd0; }
+@media (max-width: 1050px) {
+    .wijha-payment-layout { grid-template-columns: minmax(240px,.72fr) minmax(0,1.45fr); gap: 18px; }
+    .wijha-payment-body { grid-template-columns: minmax(0,1fr); }
+    .wijha-payment-method-picker { grid-template-columns: 1fr; }
+}
+@media (max-width: 850px) {
+    .wijha-payment-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "payment" "coupon"; }
+    .wijha-payment-method-picker { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .wijha-payment-coupon > .booking-discount { height: auto; }
+}
+@media (max-width: 560px) {
+    .wijha-payment-method-picker { grid-template-columns: minmax(0,1fr); }
+    .wijha-payment-method { min-height: 68px; }
+}

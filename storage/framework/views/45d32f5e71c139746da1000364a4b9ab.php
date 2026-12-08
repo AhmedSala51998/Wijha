@@ -1,0 +1,1 @@
+<h2><?php echo e(request()->query('lang', app()->getLocale()) === 'en' ? 'Hotel reviews' : 'تقييمات الفنادق'); ?></h2><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/booking-services/admin-services-render/h2-2.blade.php ENDPATH**/ ?>

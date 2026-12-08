@@ -1,0 +1,1 @@
+<path d="M12 3v2m0 14v2M3 12h2m14 0h2m-15.4-6.4 1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10-1.4 1.4"/><circle cx="12" cy="12" r="4"/><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/tools/admin-icon/path-9.blade.php ENDPATH**/ ?>

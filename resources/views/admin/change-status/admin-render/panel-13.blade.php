@@ -1,0 +1,12 @@
+{{-- @preserve-markup --}}
+@isset($sections['box-8'])
+    @include('admin.change-status.admin-render.box-8', $sections['box-8'])
+@endisset()
+@foreach($sections['label-rows1'] ?? [] as $labelSection1)
+    @isset($labelSection1['option-2'])
+        @include('admin.change-status.admin-render.option-2', $labelSection1['option-2'])
+    @endisset()
+@endforeach()
+@isset($sections['checkline-2'])
+    @include('admin.change-status.admin-render.checkline-2', $sections['checkline-2'])
+@endisset()

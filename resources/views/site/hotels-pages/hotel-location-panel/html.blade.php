@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['hotel-location-panel'])
+    @include('site.hotels-pages.hotel-location-panel.hotel-location-panel', $sections['hotel-location-panel'])
+@endisset()
+@isset($sections['hotel-detail-map'])
+    @include('site.hotels-pages.hotel-location-panel.hotel-detail-map', $sections['hotel-detail-map'])
+@endisset()
+@isset($sections['hotel-location-map-fallback'])
+    @include('site.hotels-pages.hotel-location-panel.hotel-location-map-fallback', $sections['hotel-location-map-fallback'])
+@endisset()

@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['accounting-statement-tabs'])
+    @include('admin.accounting.accounting-render-statements.accounting-statement-tabs')
+@endisset()
+@foreach($sections['label-rows1'] ?? [] as $labelSection1)
+    @include('admin.accounting.accounting-render-statements.content', $labelSection1)
+@endforeach()
+@isset($sections['accounting-statement-heading'])
+    @include('admin.accounting.accounting-render-statements.accounting-statement-heading', $sections['accounting-statement-heading'])
+@endisset()

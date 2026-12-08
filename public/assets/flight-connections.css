@@ -1,0 +1,296 @@
+.flight-segments {
+    display: grid;
+    gap: 0;
+    margin-block: 18px;
+}
+
+.flight-segment {
+    border: 1px solid var(--flight-border, #d5dce0);
+    border-radius: 13px;
+    padding: 18px;
+    background: var(--segment-bg, #fff);
+    break-inside: avoid;
+}
+
+.segment-carrier {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.segment-carrier small {
+    display: block;
+    margin-top: 4px;
+}
+
+.segment-route {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+}
+
+.segment-route > div {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+}
+
+.segment-route strong {
+    font-size: 22px;
+}
+
+.segment-route span, .segment-route time {
+    font-size: 13px;
+}
+
+.segment-connection {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-inline-start: 2px dashed #96b1c0;
+    padding: 18px;
+    margin-inline: 22px;
+    color: #395e72;
+    font-size: 13px;
+}
+
+.segment-time-note {
+    font-size: 12px;
+}
+
+[data-theme="dark"] .flight-segment {
+    --segment-bg: #162f40;
+    border-color: #3c5363;
+    color: #edf4f8;
+}
+
+[data-theme="dark"] .segment-connection {
+    color: #c8dce9;
+}
+
+.connection-editor {
+    grid-column: 1/-1;
+    border: 1px solid #ccdbe4;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.connection-editor fieldset {
+    border: 1px solid #ccdbe4;
+    padding: 16px;
+    margin-block: 14px;
+    border-radius: 10px;
+}
+
+.connection-editor [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 500px) {
+    .flight-segment {
+        padding: 14px;
+    }
+    .segment-route {
+        gap: 8px;
+    }
+    .segment-route span {
+        font-size: 11px;
+    }
+    .segment-route time {
+        font-size: 11px;
+    }
+    .segment-connection {
+        margin-inline: 10px;
+        padding: 14px 10px;
+    }
+}
+
+@media print {
+    .flight-segment {
+        background: white !important;
+        color: black !important;
+    }
+    .flight-segment .airline-logo img {
+        filter: none !important;
+    }
+}
+
+.flight-carrier-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    max-width: 80px;
+    flex-shrink: 0;
+}
+
+.flight-carrier-logos .airline-logo, .flight-carrier-logos .airline-logo img {
+    width: 28px;
+    height: 28px;
+}
+
+.flight-airline-name {
+    max-width: 320px;
+    white-space: normal;
+}
+
+.demo-connections-form {
+    margin-bottom: 20px;
+}
+
+.flight-segments .airline-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+}
+
+.flight-segments .airline-logo img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.flight-segments .flight-icon {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+}
+
+[data-theme="dark"] .flight-segments .airline-logo img {
+    filter: brightness(0) invert(1);
+}
+
+.connection-preview {
+    padding: 18px;
+    border-top: 1px solid #dce6ec;
+    background: #f8fbfd;
+    color: #173c52;
+}
+
+.connection-preview > strong {
+    font-size: 13px;
+}
+
+.connection-preview-rail {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    overflow-x: auto;
+    padding-block: 14px;
+    scrollbar-width: thin;
+}
+
+.connection-preview-step {
+    flex: 1;
+    min-width: 130px;
+    border: 1px solid #d7e4eb;
+    padding: 12px;
+    border-radius: 12px;
+    background: white;
+    display: grid;
+    gap: 10px;
+}
+
+.connection-preview-airports {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    direction: ltr;
+}
+
+.connection-preview-carrier {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 12px;
+}
+
+.connection-preview-carrier small {
+    display: block;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.connection-preview-carrier .airline-logo, .connection-preview-carrier .airline-logo img {
+    width: 27px;
+    height: 27px;
+}
+
+.connection-preview-wait {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 6px;
+    min-width: 115px;
+    max-width: 160px;
+    font-size: 11px;
+    text-align: center;
+}
+
+.connection-preview-wait svg {
+    width: 18px;
+    height: 18px;
+}
+
+.connection-preview-wait > small {
+    border-radius: 6px;
+    padding: 4px 7px;
+    background: #e6eff4;
+    color: #30546b;
+}
+
+.connection-filter-tabs {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.connection-filter-tabs button {
+    border: 1px solid #c7d8e3;
+    border-radius: 10px;
+    background: #fff;
+    color: #173c52;
+    padding: 10px 15px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+}
+
+.connection-filter-tabs button[aria-pressed="true"] {
+    background: #e6eef5;
+    border-color: #7c9cb3;
+    font-weight: 700;
+}
+
+[data-theme="dark"] .connection-preview {
+    background: #122b3c;
+    border-color: #345366;
+    color: #dbeaf3;
+}
+
+[data-theme="dark"] .connection-preview-step {
+    background: #1b3547;
+    border-color: #3d5a6e;
+}
+
+[data-theme="dark"] .connection-preview-wait > small {
+    background: #29495f;
+    color: #dfebf3;
+}
+
+[data-theme="dark"] .connection-filter-tabs button {
+    background: #192f40;
+    border-color: #3e5a70;
+    color: #dbeaf3;
+}
+
+[data-theme="dark"] .connection-filter-tabs button[aria-pressed="true"] {
+    background: #2c4b61;
+    border-color: #7190a7;
+}

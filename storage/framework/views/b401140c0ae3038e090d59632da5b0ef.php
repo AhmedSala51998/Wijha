@@ -1,0 +1,1 @@
+<label>المسافر <?php echo $i + 1; ?> · <?php echo $label; ?><select name="extra_baggage[<?php echo $n; ?>][<?php echo $i; ?>][<?php echo $field; ?>]" data-baggage-rate="<?php echo e($rate); ?>"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/baggage-checkout/baggage-checkout/label.blade.php ENDPATH**/ ?>

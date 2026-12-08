@@ -1,0 +1,1 @@
+</div></fieldset><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/baggage-checkout/baggage-checkout/content-2.blade.php ENDPATH**/ ?>

@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['shell'])
+    @include('site.account-ui.account-shell-open.shell', $sections['shell'])
+@endisset()
+@foreach($sections['label-rows1'] ?? [] as $labelSection1)
+    @include('site.account-ui.account-shell-open.is-active', $labelSection1)
+@endforeach()
+@isset($sections['account-signout'])
+    @include('site.account-ui.account-shell-open.account-signout', $sections['account-signout'])
+@endisset()

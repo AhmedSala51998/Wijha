@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['box'])
+    @include('admin.accounting-invoice-post.accounting-invoices-render.box', $sections['box'])
+@endisset()
+@foreach($sections['booking-rows1'] ?? [] as $bookingSection1)
+    @include('admin.accounting-invoice-post.accounting-invoices-render.text-link', $bookingSection1)
+@endforeach()
+@isset($sections['box-2'])
+    @include('admin.accounting-invoice-post.accounting-invoices-render.box-2', $sections['box-2'])
+@endisset()

@@ -1,0 +1,16 @@
+{{-- @preserve-markup --}}
+@isset($sections['account-welcome'])
+    @include('site.customer-account.account-overview.account-welcome', $sections['account-welcome'])
+@endisset()
+@foreach($sections['label-rows1'] ?? [] as $labelSection1)
+    @include('site.customer-account.account-overview.box', $labelSection1)
+@endforeach()
+@isset($sections['box-2'])
+    @include('site.customer-account.account-overview.box-2', $sections['box-2'])
+@endisset()
+@foreach($sections['b-rows2'] ?? [] as $bSection2)
+    {!! $bSection2['value'] !!}
+@endforeach()
+@isset($sections['box-3'])
+    @include('site.customer-account.account-overview.box-3', $sections['box-3'])
+@endisset()

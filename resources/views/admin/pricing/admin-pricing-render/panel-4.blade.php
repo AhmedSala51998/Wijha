@@ -1,0 +1,12 @@
+{{-- @preserve-markup --}}
+@isset($sections['form-grid'])
+    @include('admin.pricing.admin-pricing-render.form-grid', $sections['form-grid'])
+@endisset()
+@foreach($sections['label-rows1'] ?? [] as $labelSection1)
+    @isset($labelSection1['label-3'])
+        @include('admin.pricing.admin-pricing-render.label-3', $labelSection1['label-3'])
+    @endisset()
+@endforeach()
+@isset($sections['content'])
+    @include('admin.pricing.admin-pricing-render.content')
+@endisset()

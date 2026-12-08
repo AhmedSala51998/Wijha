@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['box-2'])
+    @include('admin.bank-reconciliation.accounting-bank-reconciliation-render.box-2', $sections['box-2'])
+@endisset()
+@foreach($sections['a-rows1'] ?? [] as $aSection1)
+    @include('admin.bank-reconciliation.accounting-bank-reconciliation-render.option', $aSection1)
+@endforeach()
+@isset($sections['btn'])
+    @include('admin.bank-reconciliation.accounting-bank-reconciliation-render.btn', $sections['btn'])
+@endisset()

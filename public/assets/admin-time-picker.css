@@ -1,0 +1,308 @@
+body.admin-page .admin-time-native,body.public-site .admin-time-native {
+    position: absolute!important;
+    width: 1px!important;
+    height: 1px!important;
+    min-height: 1px!important;
+    padding: 0!important;
+    margin: 0!important;
+    opacity: 0!important;
+    pointer-events: none!important;
+    clip-path: inset(50%)!important;
+    overflow: hidden!important
+}
+
+body.admin-page .admin-time-picker,body.public-site .admin-time-picker {
+    position: relative;
+    width: 100%;
+    min-width: 0
+}
+
+body.admin-page .admin-time-trigger,body.public-site .admin-time-trigger {
+    position: relative;
+    display: grid!important;
+    grid-template-columns: minmax(0,1fr) 22px!important;
+    align-items: center!important;
+    column-gap: 8px!important;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 9px 12px!important;
+    border: 1px solid #cbdde3!important;
+    border-radius: 12px!important;
+    background: #fff!important;
+    color: #173f54!important;
+    text-align: start!important;
+    direction: ltr!important;
+    font: inherit;
+    cursor: pointer;
+    transition: border-color .16s,box-shadow .16s
+}
+
+body.admin-page .admin-time-trigger:hover,body.public-site .admin-time-trigger:hover {
+    border-color: #8eb9c4!important;
+    box-shadow: 0 3px 12px #12394a0c
+}
+
+body.admin-page .admin-time-trigger:focus-visible,body.public-site .admin-time-trigger:focus-visible {
+    outline: 3px solid #efb34e;
+    outline-offset: 2px
+}
+
+body.admin-page .admin-time-picker.is-open .admin-time-trigger,body.public-site
+    .admin-time-picker.is-open .admin-time-trigger {
+    border-color: #268296!important;
+    box-shadow: 0 0 0 3px #26829620
+}
+
+body.admin-page .admin-time-value,body.public-site .admin-time-value {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums
+}
+
+html[dir="ltr"] body.admin-page .admin-time-value,html[dir="ltr"] body.public-site .admin-time-value {
+    direction: ltr;
+    text-align: left
+}
+
+body.admin-page .admin-time-icon,body.public-site .admin-time-icon {
+    position: static!important;
+    grid-column: 2!important;
+    grid-row: 1!important;
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    transform: none!important;
+    border-radius: 7px;
+    background: #eaf3f5;
+    color: #176d82;
+    pointer-events: none
+}
+
+body.admin-page .admin-time-icon svg,body.public-site .admin-time-icon svg,body.admin-page
+    .admin-time-heading-icon svg,body.public-site .admin-time-heading-icon svg {
+    display: block;
+    width: 17px;
+    height: 17px
+}
+
+body.admin-page .admin-time-picker[data-disabled=true] .admin-time-trigger,body.public-site
+    .admin-time-picker[data-disabled=true] .admin-time-trigger {
+    opacity: .58;
+    cursor: not-allowed
+}
+
+body.admin-page .admin-time-panel,body.public-site .admin-time-panel {
+    position: absolute;
+    z-index: 1200;
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    width: min(310px,calc(100vw - 36px));
+    padding: 14px;
+    border: 1px solid #dce8eb;
+    border-radius: 16px;
+    background: #fff;
+    color: #173f54;
+    box-shadow: 0 18px 48px #12394a24
+}
+
+body.admin-page .admin-time-panel[hidden],body.public-site .admin-time-panel[hidden] {
+    display: none!important
+}
+
+body.admin-page .admin-time-heading,body.public-site .admin-time-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+    color: #16445a;
+    font-size: 13px;
+    font-weight: 850
+}
+
+body.admin-page .admin-time-heading-icon,body.public-site .admin-time-heading-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: #fff0ce;
+    color: #875b08
+}
+
+body.admin-page .admin-time-columns,body.public-site .admin-time-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px
+}
+
+body.admin-page .admin-time-column,body.public-site .admin-time-column {
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #e0eaed;
+    border-radius: 12px;
+    background: #f7fafb
+}
+
+body.admin-page .admin-time-column-title,body.public-site .admin-time-column-title {
+    display: block;
+    margin: 0 0 7px;
+    color: #718995;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 800
+}
+
+body.admin-page .admin-time-option-list,body.public-site .admin-time-option-list {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 4px;
+    max-height: 176px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: #8caeba transparent
+}
+
+body.admin-page .admin-time-option,body.public-site .admin-time-option {
+    display: grid;
+    place-items: center;
+    width: 100%!important;
+    min-width: 0!important;
+    min-height: 32px!important;
+    padding: 3px!important;
+    border: 1px solid transparent!important;
+    border-radius: 8px!important;
+    background: transparent!important;
+    color: #244b5d!important;
+    font-size: 12px!important;
+    font-variant-numeric: tabular-nums;
+    box-shadow: none!important;
+    cursor: pointer
+}
+
+body.admin-page .admin-time-option:hover,body.public-site .admin-time-option:hover {
+    border-color: #d8e9ec!important;
+    background: #edf6f7!important
+}
+
+body.admin-page .admin-time-option.is-selected,body.public-site .admin-time-option.is-selected {
+    border-color: #16798d!important;
+    background: #16798d!important;
+    color: #fff!important;
+    font-weight: 850
+}
+
+body.admin-page .admin-time-option:focus-visible,body.public-site .admin-time-option:focus-visible {
+    outline: 2px solid #eab04c!important;
+    outline-offset: 1px
+}
+
+body.admin-page .admin-time-footer,body.public-site .admin-time-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px
+}
+
+body.admin-page .admin-time-footer button,body.public-site .admin-time-footer button {
+    min-height: 36px!important;
+    padding: 7px 12px!important;
+    border-radius: 9px!important;
+    font-size: 11px!important;
+    font-weight: 800!important;
+    box-shadow: none!important
+}
+
+body.admin-page .admin-time-clear,body.public-site .admin-time-clear {
+    border: 1px solid #dce8eb!important;
+    background: #f5f8f9!important;
+    color: #54717e!important
+}
+
+body.admin-page .admin-time-clear[hidden],body.public-site .admin-time-clear[hidden] {
+    display: none!important
+}
+
+body.admin-page .admin-time-done,body.public-site .admin-time-done {
+    border: 1px solid #ffbd50!important;
+    background: #ffbd50!important;
+    color: #17384b!important
+}
+
+[data-theme=dark] body.admin-page .admin-time-trigger,[data-theme=dark] body.public-site
+    .admin-time-trigger {
+    border-color: #405d6c!important;
+    background: #142f3d!important;
+    color: #f0f6f8!important
+}
+
+[data-theme=dark] body.admin-page .admin-time-panel,[data-theme=dark] body.public-site
+    .admin-time-panel {
+    border-color: #3b5b6a;
+    background: #153545;
+    color: #f0f6f8;
+    box-shadow: 0 18px 48px #061721a6
+}
+
+[data-theme=dark] body.admin-page .admin-time-heading,[data-theme=dark] body.public-site
+    .admin-time-heading {
+    color: #f3f7f9
+}
+
+[data-theme=dark] body.admin-page .admin-time-icon,[data-theme=dark] body.public-site .admin-time-icon
+    {
+    background: #244b5a;
+    color: #ffd27e
+}
+
+[data-theme=dark] body.admin-page .admin-time-heading-icon,[data-theme=dark] body.public-site
+    .admin-time-heading-icon {
+    background: #544321;
+    color: #ffd27e
+}
+
+[data-theme=dark] body.admin-page .admin-time-column,[data-theme=dark] body.public-site
+    .admin-time-column {
+    border-color: #345566;
+    background: #17394a
+}
+
+[data-theme=dark] body.admin-page .admin-time-column-title,[data-theme=dark] body.public-site
+    .admin-time-column-title {
+    color: #a9c0ca
+}
+
+[data-theme=dark] body.admin-page .admin-time-option,[data-theme=dark] body.public-site
+    .admin-time-option {
+    color: #e4eef1!important
+}
+
+[data-theme=dark] body.admin-page .admin-time-option:hover,[data-theme=dark] body.public-site
+    .admin-time-option:hover {
+    border-color: #426778!important;
+    background: #214b5c!important
+}
+
+[data-theme=dark] body.admin-page .admin-time-option.is-selected,[data-theme=dark] body.public-site
+    .admin-time-option.is-selected {
+    border-color: #e9ad45!important;
+    background: #e9ad45!important;
+    color: #153545!important
+}
+
+[data-theme=dark] body.admin-page .admin-time-clear,[data-theme=dark] body.public-site
+    .admin-time-clear {
+    border-color: #3d5b69!important;
+    background: #204556!important;
+    color: #e0eaed!important
+}

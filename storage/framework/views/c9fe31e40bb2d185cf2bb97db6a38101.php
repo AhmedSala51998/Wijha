@@ -1,0 +1,1 @@
+</div><button class="btn"><?php echo e(request()->query('lang', app()->getLocale()) === 'en' ? 'Save pricing factors' : 'حفظ المعاملات'); ?></button></form></div><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/pricing/admin-pricing-render/btn.blade.php ENDPATH**/ ?>

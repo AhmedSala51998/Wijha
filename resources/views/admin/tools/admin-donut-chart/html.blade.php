@@ -1,0 +1,13 @@
+{{-- @preserve-markup --}}
+@isset($sections['box'])
+    @include('admin.tools.admin-donut-chart.box', $sections['box'])
+@endisset()
+@foreach($sections['item-rows1'] ?? [] as $itemSection1)
+    @include('admin.tools.admin-donut-chart.admin-donut-slice', $itemSection1)
+@endforeach()
+@isset($sections['admin-donut-center'])
+    @include('admin.tools.admin-donut-chart.admin-donut-center', $sections['admin-donut-center'])
+@endisset()
+@foreach($sections['item-rows2'] ?? [] as $itemSection2)
+    @include('admin.tools.admin-donut-chart.span', $itemSection2)
+@endforeach()

@@ -1,0 +1,1 @@
+</div></details><?php echo "\n  "; ?><details class="flight-filter" open><summary>الوقت</summary><h3>المغادرة <?php echo $from !== '' ? 'من ' . $siteContextService->h($from) : ''; ?></h3><div class="time-filter-grid" data-time-filter="departure"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-search/flights-search/flight-filter.blade.php ENDPATH**/ ?>

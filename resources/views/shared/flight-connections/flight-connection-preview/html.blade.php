@@ -1,0 +1,12 @@
+{{-- @preserve-markup --}}
+@isset($sections['connection-preview'])
+    @include('shared.flight-connections.flight-connection-preview.connection-preview', $sections['connection-preview'])
+@endisset()
+@foreach($sections['segment-rows1'] ?? [] as $segmentSection1)
+    @isset($segmentSection1['connection-preview-step'])
+        @include('shared.flight-connections.flight-connection-preview.connection-preview-step', $segmentSection1['connection-preview-step'])
+    @endisset()
+    @isset($segmentSection1['connection-preview-wait'])
+        @include('shared.flight-connections.flight-connection-preview.connection-preview-wait', $segmentSection1['connection-preview-wait'])
+    @endisset()
+@endforeach()

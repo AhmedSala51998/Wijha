@@ -1,0 +1,155 @@
+[
+  {
+    "code": "RX",
+    "name": "Riyadh Air",
+    "country": "Saudi Arabia",
+    "source": "https://www.riyadhair.com/en/media-hub/riyadh-air-joins-the-global-aviation-ecosystem-with-unique-airli",
+    "legacy": {
+      "code": "RX",
+      "source_id": 19676,
+      "name": "Rainbow Air Polynesia",
+      "iata": "RX",
+      "icao": "RPO",
+      "country": "United States",
+      "callsign": "Rainbow Air",
+      "source_active": true
+    },
+    "verified_at": "2026-10-08"
+  },
+  {
+    "code": "MX",
+    "name": "Breeze Airways",
+    "country": "United States",
+    "source": "https://www.bts.gov/topics/airlines-and-airports/airline-codes",
+    "legacy": {
+      "code": "MX",
+      "source_id": 3479,
+      "name": "Mexicana de Aviaci",
+      "iata": "MX",
+      "icao": "MXA",
+      "country": "Mexico",
+      "callsign": "MEXICANA",
+      "source_active": true
+    },
+    "verified_at": "2026-10-08"
+  },
+  {
+    "code": "N0",
+    "name": "Norse Atlantic Airways",
+    "country": "Norway",
+    "source": "https://flynorse.com/assets/docs/Conditions-of-Carriage.pdf",
+    "legacy": {
+      "code": "N0",
+      "source_id": 16363,
+      "name": "Norte Lineas Aereas",
+      "iata": "N0",
+      "icao": null,
+      "country": "Argentina",
+      "callsign": "",
+      "source_active": true
+    },
+    "verified_at": "2026-10-08"
+  },
+  {
+    "code": "QP",
+    "name": "Akasa Air",
+    "country": "India",
+    "source": "https://www.iata.org/en/about/members/airline-list/akasa-air/662/",
+    "legacy": {
+      "code": "QP",
+      "source_id": 20127,
+      "name": "Air Kenya (Priv)",
+      "iata": "QP",
+      "icao": null,
+      "country": "Kenya",
+      "callsign": "",
+      "source_active": true
+    },
+    "verified_at": "2026-10-08"
+  },
+  {
+    "code": "4Y",
+    "name": "Discover Airlines",
+    "country": "Germany",
+    "source": "https://www.iata.org/en/about/members/airline-list/discover-airlines/610/",
+    "legacy": {
+      "code": "4Y",
+      "source_id": 1173,
+      "name": "Airbus France",
+      "iata": "4Y",
+      "icao": "RBU",
+      "country": "France",
+      "callsign": "AIRBUS FRANCE",
+      "source_active": false
+    },
+    "verified_at": "2026-10-08"
+  },
+  {
+    "code": "JX",
+    "name": "STARLUX Airlines",
+    "country": "Taiwan",
+    "source": "https://www.iata.org/en/about/members/airline-list/starlux-airlines/605/",
+    "legacy": {
+      "code": "JX",
+      "source_id": 16628,
+      "name": "Jusur airways",
+      "iata": "JX",
+      "icao": "JSR",
+      "country": "Egypt",
+      "callsign": "",
+      "source_active": true
+    },
+    "verified_at": "2026-10-08"
+  },
+  {
+    "code": "BF",
+    "name": "French bee",
+    "country": "France",
+    "source": "https://www.iata.org/en/about/members/airline-list/french-bee/559/",
+    "legacy": {
+      "code": "BF",
+      "source_id": 1230,
+      "name": "Aero-Service",
+      "iata": "BF",
+      "icao": "RSR",
+      "country": "Republic of the Congo",
+      "callsign": "CONGOSERV",
+      "source_active": true
+    },
+    "verified_at": "2026-10-08"
+  },
+  {
+    "code": "YP",
+    "name": "Air Premia",
+    "country": "South Korea",
+    "source": "https://www.iata.org/en/about/members/airline-list/air-premia/652/",
+    "legacy": {
+      "code": "YP",
+      "source_id": 14921,
+      "name": "Aero Lloyd (YP)",
+      "iata": "YP",
+      "icao": "AEF",
+      "country": "Germany",
+      "callsign": "",
+      "source_active": false
+    },
+    "verified_at": "2026-10-08"
+  },
+  {
+    "code": "AZ",
+    "name": "ITA Airways",
+    "country": "Italy",
+    "source": "https://www.iata.org/en/about/members/airline-list/ita-airways/565/",
+    "legacy": {
+      "code": "AZ",
+      "source_id": 596,
+      "name": "Alitalia",
+      "iata": "AZ",
+      "icao": "AZA",
+      "country": "Italy",
+      "callsign": "ALITALIA",
+      "source_active": true
+    },
+    "verified_at": "2026-10-08"
+  }
+]

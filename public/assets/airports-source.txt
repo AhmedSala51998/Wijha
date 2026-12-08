@@ -1,0 +1,2 @@
+Airport data: OurAirports, public domain. https://ourairports.com/data/
+Snapshot downloaded 2026-10-07. Includes active IATA-coded airports.

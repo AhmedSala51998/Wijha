@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['box'])
+    @include('admin.global-airlines.admin-global-airlines.box', $sections['box'])
+@endisset()
+@foreach($sections['label-rows1'] ?? [] as $labelSection1)
+    @include('admin.global-airlines.admin-global-airlines.label', $labelSection1)
+@endforeach()
+@isset($sections['checkline'])
+    @include('admin.global-airlines.admin-global-airlines.checkline', $sections['checkline'])
+@endisset()

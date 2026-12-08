@@ -1,0 +1,16 @@
+{{-- @preserve-markup --}}
+@isset($sections['muted'])
+    @include('site.customer-account.account-bookings.muted', $sections['muted'])
+@endisset()
+@foreach($sections['label-rows1'] ?? [] as $labelSection1)
+    @include('site.customer-account.account-bookings.option', $labelSection1)
+@endforeach()
+@isset($sections['btn'])
+    @include('site.customer-account.account-bookings.btn', $sections['btn'])
+@endisset()
+@foreach($sections['b-rows2'] ?? [] as $bSection2)
+    {!! $bSection2['value'] !!}
+@endforeach()
+@isset($sections['box'])
+    @include('site.customer-account.account-bookings.box', $sections['box'])
+@endisset()

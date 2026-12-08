@@ -1,0 +1,1 @@
+<label><?php echo $label; ?><input type="number" name="<?php echo $key; ?>" step="0.01"  value="<?php echo e($bookingLifecycleService->serviceSetting($key)); ?>" required></label><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/booking-services/admin-services-render/label.blade.php ENDPATH**/ ?>

@@ -1,0 +1,316 @@
+.seat-layout {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(36px,1fr));
+    gap: 8px;
+    max-width: 440px;
+    margin: 20px auto
+}
+
+.seat-cell {
+    border: 1px solid var(--border,#cedde5);
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+    background: var(--surface,#fff);
+    color: var(--text,#123348)
+}
+
+.seat-cell:nth-child(6n+3) {
+    margin-right: 12px
+}
+
+.seat-cell.occupied {
+    opacity: .4;
+    text-decoration: line-through
+}
+
+.profile-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-block: 16px
+}
+
+.profile-actions form {
+    margin: 0
+}
+
+.booking-main>.box {
+    margin-block: 20px
+}
+
+[data-theme=dark] .seat-cell {
+    background: #183040;
+    color: #dcebf4
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 16px
+}
+
+.service-grid .box {
+    min-width: 0
+}
+
+.service-table {
+    overflow: auto
+}
+
+.service-table table {
+    width: 100%;
+    min-width: 600px
+}
+
+.service-table td,.service-table th {
+    padding: 12px;
+    text-align: start
+}
+
+.hotel-map-frame {
+    height: 440px;
+    width: 100%;
+    border: 1px solid var(--border,#cedde5);
+    border-radius: 18px
+}
+
+@media(max-width:600px) {
+    .profile-actions .btn {
+        font-size: 13px
+    }
+    .seat-cell {
+        padding: 6px
+    }
+    .hotel-map-frame {
+        height: 340px
+    }
+}
+
+.seat-layout {
+    max-height: 420px;
+    overflow: auto;
+    padding: 12px
+}
+
+.seat-cell {
+    cursor: pointer;
+    font: inherit
+}
+
+.seat-cell.selected {
+    background: #176581;
+    color: #fff;
+    border-color: #176581
+}
+
+.seat-active-traveler {
+    outline: 2px solid #176581;
+    outline-offset: 5px;
+    border-radius: 8px
+}
+
+.service-grid form label,.booking-service-panel form label,.mixed-hotel-builder form label {
+    display: grid;
+    gap: 8px;
+    font-weight: 700;
+    margin-bottom: 14px
+}
+
+.service-grid form input:not([type=hidden]):not([type=checkbox]),.service-grid form select,
+    .service-grid form textarea,.booking-service-panel form input:not([type=hidden]):not([type=checkbox]),
+    .booking-service-panel form select,.booking-service-panel form textarea,.mixed-hotel-builder select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 12px;
+    font: inherit;
+    color: #102f42;
+    background: #fff;
+    border: 1px solid #cedee6;
+    border-radius: 10px
+}
+
+.booking-service-panel textarea,.service-grid textarea {
+    min-height: 100px
+}
+
+.booking-service-panel form {
+    margin-block: 18px
+}
+
+.mixed-hotel-builder form>.btn {
+    margin-block: 14px
+}
+
+[data-theme=dark] .service-grid form input:not([type=hidden]):not([type=checkbox]),[data-theme=dark]
+    .service-grid form select,[data-theme=dark] .service-grid form textarea,[data-theme=dark]
+    .booking-service-panel form input:not([type=hidden]):not([type=checkbox]),[data-theme=dark]
+    .booking-service-panel form select,[data-theme=dark] .booking-service-panel form textarea,
+    [data-theme=dark] .mixed-hotel-builder select {
+    background: #142f40;
+    color: #dcebf4;
+    border-color: #365568
+}
+
+.mixed-hotel-builder input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    min-height: 18px;
+}
+
+.payment-symbol.payment-brand {
+    width: 88px;
+    min-width: 88px;
+    height: 46px;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #e3e8ee;
+    border-radius: 9px;
+    flex-shrink: 0;
+}
+
+.payment-brand img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+[data-theme="dark"] .payment-symbol.payment-brand {
+    background: #fff;
+    border-color: #cbd5e1;
+}
+
+.notification-list {
+    display: grid;
+    gap: 16px;
+    margin-top: 22px
+}
+
+.notification-list .notification-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 0;
+    padding: 22px 24px;
+    border: 1px solid #dce7ed;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 16px #12334804
+}
+
+.notification-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #eef5f8;
+    color: #176581
+}
+
+.notification-mark svg,.notification-time svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round
+}
+
+.notification-mark svg {
+    width: 20px;
+    height: 20px
+}
+
+.notification-content {
+    min-width: 0;
+    flex: 1
+}
+
+.notification-content h2 {
+    margin: 2px 0 8px;
+    font-size: 19px;
+    line-height: 1.6;
+    color: #123348
+}
+
+.notification-content p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #536e7d;
+    overflow-wrap: anywhere
+}
+
+.notification-time {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 12px;
+    color: #718694
+}
+
+.notification-time svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0
+}
+
+.notification-empty {
+    margin: 0;
+    padding: 26px;
+    text-align: center;
+    color: #536e7d
+}
+
+[data-theme=dark] .notification-list .notification-card {
+    background: #142f40;
+    border-color: #365568;
+    box-shadow: none
+}
+
+[data-theme=dark] .notification-mark {
+    background: #1d3b4d;
+    color: #8bc8d9
+}
+
+[data-theme=dark] .notification-content h2 {
+    color: #e7f0f5
+}
+
+[data-theme=dark] .notification-content p {
+    color: #bacdd7
+}
+
+[data-theme=dark] .notification-time {
+    color: #91adbd
+}
+
+[data-theme=dark] .notification-empty {
+    color: #bacdd7
+}
+
+@media(max-width:600px) {
+    .notification-list {
+        gap: 14px
+    }
+    .notification-list .notification-card {
+        padding: 18px 16px;
+        gap: 12px
+    }
+    .notification-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px
+    }
+    .notification-content h2 {
+        font-size: 16px
+    }
+    .notification-content p {
+        font-size: 13px
+    }
+}

@@ -1,0 +1,347 @@
+.wijha-no-flights,.wijha-campaign-banner,.wijha-campaigns {
+    --we-bg: #fff;
+    --we-ink: #133346;
+    --we-muted: #557281;
+    --we-border: #d9e5eb;
+    color: var(--we-ink)
+}
+
+:root[data-theme=dark] .wijha-no-flights,:root[data-theme=dark] .wijha-campaign-banner,
+    :root[data-theme=dark] .wijha-campaigns {
+    --we-bg: #152e3e;
+    --we-ink: #f0f7fc;
+    --we-muted: #b8cedc;
+    --we-border: #375566
+}
+
+.flight-empty.wijha-no-flights {
+    padding: 44px 20px;
+    text-align: center;
+    border: 1px solid var(--we-border);
+    border-radius: 22px;
+    background: var(--we-bg);
+    color: var(--we-ink);
+    display: block
+}
+
+.flight-empty.wijha-no-flights[hidden] {
+    display: none!important
+}
+
+.empty-flight-art {
+    width: 150px;
+    height: 140px;
+    color: #c08424;
+    display: block;
+    margin: 0 auto 20px
+}
+
+.wijha-no-flights h2 {
+    font-size: 24px;
+    margin: 0 0 13px
+}
+
+.wijha-no-flights p {
+    color: var(--we-muted);
+    line-height: 1.8;
+    margin: 0 auto 25px;
+    max-width: 500px
+}
+
+.empty-flight-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+.we-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #ffba50;
+    color: #123246!important;
+    border: 1px solid #ffba50;
+    border-radius: 13px;
+    padding: 13px 24px;
+    font: inherit;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    min-height: 48px;
+    box-sizing: border-box
+}
+
+.we-button.we-secondary {
+    background: transparent;
+    color: var(--we-ink)!important;
+    border-color: var(--we-border)
+}
+
+.wijha-campaign-banner {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 35px;
+    align-items: center;
+    border: 1px solid var(--we-border);
+    border-radius: 24px;
+    background: var(--we-bg);
+    padding: 26px;
+    box-sizing: border-box
+}
+
+.campaign-art {
+    background: #163b50;
+    border-radius: 18px;
+    min-height: 275px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden
+}
+
+.campaign-orbit {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border: 1px solid #688596;
+    border-radius: 50%;
+    inset-inline-start: -80px;
+    top: 70px
+}
+
+.campaign-ticket {
+    position: relative;
+    width: 250px;
+    max-width: 75%;
+    background: #ffd483;
+    color: #123246;
+    padding: 23px;
+    border-radius: 18px;
+    transform: rotate(-7deg);
+    direction: ltr;
+    box-shadow: 18px 18px 0 #264e62
+}
+
+.campaign-ticket>span {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px
+}
+
+.campaign-ticket strong {
+    display: block;
+    font-size: 29px;
+    line-height: 1.25;
+    margin: 16px 0
+}
+
+.ticket-route {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 26px;
+    margin-bottom: 12px
+}
+
+.ticket-route i {
+    flex: 1;
+    border-top: 2px dashed #7b632b
+}
+
+.campaign-ticket small {
+    font-size: 10px;
+    letter-spacing: 1px
+}
+
+.campaign-star {
+    position: absolute;
+    inset-inline-end: 27px;
+    top: 18px;
+    font-size: 48px;
+    color: #ffba50
+}
+
+.campaign-copy h2 {
+    font-size: clamp(26px,3vw,38px);
+    line-height: 1.45;
+    margin: 14px 0
+}
+
+.campaign-copy p {
+    color: var(--we-muted);
+    line-height: 1.9;
+    margin-bottom: 24px
+}
+
+.campaign-tag {
+    display: inline-block;
+    background: #e6f2ed;
+    color: #216644;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800
+}
+
+:root[data-theme=dark] .campaign-tag {
+    background: #234a3b;
+    color: #c2e9d2
+}
+
+.campaign-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 24px
+}
+
+.campaign-card {
+    border: 1px solid var(--we-border);
+    border-radius: 19px;
+    overflow: hidden;
+    background: var(--we-bg);
+    color: var(--we-ink);
+    text-decoration: none;
+    transition: transform .2s
+}
+
+.campaign-card:hover {
+    transform: translateY(-4px)
+}
+
+.campaign-card-visual {
+    min-height: 220px;
+    position: relative;
+    overflow: hidden;
+    background: #21465a;
+    display: grid;
+    place-items: center
+}
+
+.campaign-hotel {
+    background: #38635e
+}
+
+.campaign-guide {
+    background: #5b536d
+}
+
+.campaign-pill {
+    position: absolute;
+    inset-inline-end: 17px;
+    top: 17px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fff;
+    color: #17374b;
+    font-size: 12px;
+    font-weight: 800
+}
+
+.campaign-card-icon {
+    font-size: 90px;
+    color: #ffcf7b;
+    position: relative;
+    z-index: 1
+}
+
+.campaign-wordmark {
+    position: absolute;
+    bottom: 19px;
+    inset-inline-start: 20px;
+    letter-spacing: 4px;
+    font-weight: 800;
+    color: #fff;
+    font-size: 14px
+}
+
+.campaign-visual-line {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid #ffffff40;
+    border-radius: 50%;
+    inset-inline-end: -40px;
+    bottom: -100px
+}
+
+.campaign-card-copy {
+    padding: 23px
+}
+
+.campaign-card h3 {
+    font-size: 21px;
+    margin: 0 0 12px;
+    line-height: 1.5
+}
+
+.campaign-card p {
+    color: var(--we-muted);
+    line-height: 1.8;
+    margin: 0 0 18px
+}
+
+.campaign-card strong {
+    font-size: 14px
+}
+
+.we-button:focus-visible,.campaign-card:focus-visible {
+    outline: 3px solid #ba761b;
+    outline-offset: 4px
+}
+
+@media(max-width:800px) {
+    .wijha-campaign-banner {
+        grid-template-columns: 1fr;
+        gap: 20px
+    }
+    .campaign-card-grid {
+        grid-template-columns: 1fr
+    }
+    .campaign-card {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr
+    }
+    .campaign-card-visual {
+        min-height: 190px
+    }
+    .campaign-card-copy {
+        padding: 20px
+    }
+}
+
+@media(max-width:480px) {
+    .campaign-card {
+        display: block
+    }
+    .wijha-campaign-banner {
+        padding: 17px
+    }
+    .wijha-no-flights h2 {
+        font-size: 21px
+    }
+    .empty-flight-actions {
+        flex-direction: column
+    }
+    .campaign-copy h2 {
+        font-size: 27px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .campaign-card {
+        transition: none
+    }
+}
+
+/* Outer shell provides the shared page gutters. */
+.wijha-campaign-banner {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0
+}
+
+.campaign-copy,.campaign-art {
+    min-width: 0
+}

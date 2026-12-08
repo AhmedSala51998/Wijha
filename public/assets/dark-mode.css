@@ -1,0 +1,459 @@
+/* Shared theme control */
+:root {
+    color-scheme: light
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 10px
+}
+
+.theme-toggle {
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 13px;
+    color: #eaf5f8;
+    background: #ffffff12;
+    border: 1px solid #ffffff32;
+    border-radius: 11px;
+    font: 700 14px Tajawal,Arial,sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .18s,border-color .18s,transform .18s
+}
+
+.theme-toggle:hover {
+    background: #ffffff24;
+    transform: translateY(-1px)
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid #ffbf5d;
+    outline-offset: 3px
+}
+
+.theme-icon {
+    width: 19px;
+    height: 19px;
+    flex: none
+}
+
+.theme-icon.sun {
+    display: none
+}
+
+:root[data-theme="dark"] .theme-icon.sun {
+    display: block
+}
+
+:root[data-theme="dark"] .theme-icon.moon {
+    display: none
+}
+
+@media(max-width:700px) {
+    .nav-actions {
+        gap: 7px
+    }
+    .theme-toggle {
+        width: 42px;
+        padding: 0
+    }
+    .theme-label {
+        display: none
+    }
+}
+
+/* Dark surfaces */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    background: #091a28;
+    color: #eaf4f7
+}
+
+:root[data-theme="dark"] body {
+    background: #091a28;
+    color: #eaf4f7
+}
+
+:root[data-theme="dark"] header,:root[data-theme="dark"] footer {
+    background: #071a2a
+}
+
+:root[data-theme="dark"] .search-panel,:root[data-theme="dark"] .filters,:root[data-theme="dark"] .card,
+    :root[data-theme="dark"] .result,:root[data-theme="dark"] .detail,:root[data-theme="dark"] .box,
+    :root[data-theme="dark"] .empty,:root[data-theme="dark"] .stat,:root[data-theme="dark"] .fare-calendar,
+    :root[data-theme="dark"] .home-info-card,:root[data-theme="dark"] .trust-row>div,
+    :root[data-theme="dark"] .reset-card {
+    background: #102a3a;
+    color: #eaf4f7;
+    border-color: #294758;
+    box-shadow: 0 12px 32px #020e1940
+}
+
+:root[data-theme="dark"] .reset-layout {
+    background: #102a3a
+}
+
+:root[data-theme="dark"] .visa-fields,:root[data-theme="dark"] .reset-resend,:root[data-theme="dark"]
+    .reset-card .reset-digit,:root[data-theme="dark"] .booking-people>div,:root[data-theme="dark"]
+    .form-grid input[readonly] {
+    background: #183648;
+    color: #eaf4f7;
+    border-color: #355364
+}
+
+:root[data-theme="dark"] .search-fields input,:root[data-theme="dark"] .search-fields select,
+    :root[data-theme="dark"] .form-grid input,:root[data-theme="dark"] .form-grid select,
+    :root[data-theme="dark"] .filters input,:root[data-theme="dark"] .filters select,
+    :root[data-theme="dark"] .date-picker input,:root[data-theme="dark"] .status-form select,
+    :root[data-theme="dark"] .reset-card input,:root[data-theme="dark"] .card-input-grid input,
+    :root[data-theme="dark"] .card-input-grid select,:root[data-theme="dark"] textarea {
+    background: #0b2231;
+    color: #f1f8fa;
+    border-color: #355365;
+    outline-color: #ffbf5d
+}
+
+:root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder {
+    color: #a6becc;
+    opacity: 1
+}
+
+:root[data-theme="dark"] input:focus,:root[data-theme="dark"] select:focus,:root[data-theme="dark"]
+    textarea:focus {
+    border-color: #ffbf5d;
+    box-shadow: 0 0 0 3px #ffbf5d26
+}
+
+:root[data-theme="dark"] .toggle label,:root[data-theme="dark"] .payment-option,
+    :root[data-theme="dark"] .fare-day {
+    border-color: #355365;
+    color: #dbeaf0
+}
+
+:root[data-theme="dark"] .toggle label:has(input:checked),:root[data-theme="dark"]
+    .payment-option:has(input:checked) {
+    background: #20485a;
+    border-color: #e3ad57;
+    color: #fff
+}
+
+:root[data-theme="dark"] .btn.secondary,:root[data-theme="dark"] .fare-nav,:root[data-theme="dark"]
+    .badge,:root[data-theme="dark"] .home-info-icon,:root[data-theme="dark"] .seat-icon,
+    :root[data-theme="dark"] .person-number {
+    background: #244354;
+    color: #cfeaf4
+}
+
+:root[data-theme="dark"] .btn.secondary:hover,:root[data-theme="dark"] .fare-nav:hover {
+    background: #31586a;
+    color: #fff
+}
+
+:root[data-theme="dark"] .eyebrow.dark {
+    color: #ffc778
+}
+
+:root[data-theme="dark"] .section-head a,:root[data-theme="dark"] .back,:root[data-theme="dark"]
+    .text-link,:root[data-theme="dark"] .reset-back,:root[data-theme="dark"] .reset-login-link {
+    color: #83d8f0
+}
+
+:root[data-theme="dark"] .card p,:root[data-theme="dark"] .muted,:root[data-theme="dark"] .detail-text
+    p,:root[data-theme="dark"] .fare-calendar p,:root[data-theme="dark"] .home-info-card p,
+    :root[data-theme="dark"] .trust-row p,:root[data-theme="dark"] .home-faq details p,
+    :root[data-theme="dark"] .stat span {
+    color: #b1c8d3
+}
+
+:root[data-theme="dark"] .card-bottom small,:root[data-theme="dark"] .result-end small,
+    :root[data-theme="dark"] .summary small,:root[data-theme="dark"] .booking-data small,
+    :root[data-theme="dark"] .booking-line span,:root[data-theme="dark"] .booking-total span,
+    :root[data-theme="dark"] .seat-caption,:root[data-theme="dark"] .fare-day span,:root[data-theme="dark"]
+    .fare-legend {
+    color: #a9c2cf
+}
+
+:root[data-theme="dark"] .card-bottom strong,:root[data-theme="dark"] .result-end strong,
+    :root[data-theme="dark"] .summary strong,:root[data-theme="dark"] .booking-total strong,
+    :root[data-theme="dark"] .stat strong {
+    color: #8be0f3
+}
+
+:root[data-theme="dark"] .card-bottom,:root[data-theme="dark"] .booking-line,:root[data-theme="dark"]
+    .booking-people>div,:root[data-theme="dark"] .profile-line,:root[data-theme="dark"] .home-faq details,
+    :root[data-theme="dark"] .row {
+    border-color: #2a4757
+}
+
+:root[data-theme="dark"] .note {
+    background: #3c321f;
+    border: 1px solid #7b632e;
+    color: #ffe6a7
+}
+
+:root[data-theme="dark"] .error {
+    background: #472a31;
+    border: 1px solid #8b4653;
+    color: #ffd7da
+}
+
+:root[data-theme="dark"] .booking-state {
+    background: #45351f;
+    color: #ffd48c
+}
+
+:root[data-theme="dark"] .booking-state.done {
+    background: #173f38;
+    color: #a1efce
+}
+
+:root[data-theme="dark"] .seat-availability,:root[data-theme="dark"] .seat-availability.unselected {
+    background: #1a3947;
+    border-color: #386070;
+    color: #c8edf0
+}
+
+:root[data-theme="dark"] .seat-availability .seat-aircraft {
+    background: #2a5060;
+    color: #d7edf1
+}
+
+:root[data-theme="dark"] .seat-availability .seat-icon {
+    background: #2a5460;
+    color: #b8ecf1
+}
+
+:root[data-theme="dark"] .seat-availability.low {
+    background: #45371f;
+    border-color: #826634;
+    color: #ffe1a0
+}
+
+:root[data-theme="dark"] .seat-availability.low .seat-icon {
+    background: #5c4725
+}
+
+:root[data-theme="dark"] .seat-availability.sold {
+    background: #472c35;
+    border-color: #87515a;
+    color: #ffb9bf
+}
+
+:root[data-theme="dark"] .seat-availability.sold .seat-icon {
+    background: #633a43
+}
+
+:root[data-theme="dark"] .fare-day {
+    background: #173445
+}
+
+:root[data-theme="dark"] .fare-day small {
+    color: #d5f0f3
+}
+
+:root[data-theme="dark"] .fare-day.cheapest {
+    background: #174436;
+    border-color: #3e9d76
+}
+
+:root[data-theme="dark"] .fare-day.cheapest em {
+    color: #a8f7d4
+}
+
+:root[data-theme="dark"] .fare-day.selected {
+    background: #ffbf5d;
+    color: #102f42;
+    border-color: #ffbf5d
+}
+
+:root[data-theme="dark"] .fare-day.selected span,:root[data-theme="dark"] .fare-day.selected small,
+    :root[data-theme="dark"] .fare-day.selected em {
+    color: #102f42
+}
+
+:root[data-theme="dark"] .home-faq summary {
+    color: #edf5f6
+}
+
+:root[data-theme="dark"] .home-faq summary span {
+    color: #ffbf5d
+}
+
+:root[data-theme="dark"] .reset-card .reset-digit:focus {
+    background: #244858
+}
+
+:root[data-theme="dark"] .reset-resend-button {
+    color: #80d8ed
+}
+
+:root[data-theme="dark"] .reset-resend-button:disabled {
+    color: #829aa7
+}
+
+:root[data-theme="dark"] .demo-card,:root[data-theme="dark"] .card-front {
+    box-shadow: 0 16px 30px #0007
+}
+
+:root[data-theme="dark"] .card-signature {
+    background: #e4edf0;
+    color: #15354a
+}
+
+:root[data-theme="dark"] .circle {
+    background: #245269
+}
+
+:root[data-theme="dark"] .circle:hover {
+    background: #ffbf5d;
+    color: #102f42
+}
+
+:root[data-theme="dark"] .visa,:root[data-theme="dark"] .tabby,:root[data-theme="dark"] .tamara {
+    filter: saturate(.85) brightness(.9)
+}
+
+:root[data-theme="dark"] .home-info-card,:root[data-theme="dark"] .fare-calendar,
+    :root[data-theme="dark"] .result,:root[data-theme="dark"] .card,:root[data-theme="dark"] .box {
+    border: 1px solid #294758
+}
+
+:root[data-theme="dark"] .profile-hero,:root[data-theme="dark"] .booking-route,:root[data-theme="dark"]
+    .reset-intro {
+    background: linear-gradient(130deg,#0a2738,#16445b)
+}
+
+:root[data-theme="dark"] .footer-intro,:root[data-theme="dark"] .footer-extra,:root[data-theme="dark"]
+    .footer-bottom {
+    border-color: #2a4b5f
+}
+
+:root[data-theme="dark"] .footer-chips a {
+    background: #102f40;
+    border-color: #35586a
+}
+
+:root[data-theme="dark"] .footer-chips a:hover {
+    background: #1e4960
+}
+
+:root[data-theme="dark"] ::selection {
+    background: #ffbf5d;
+    color: #102f42
+}
+
+@media(max-width:700px) {
+    :root[data-theme="dark"] .result:not(.compact)>.result-end {
+        border-color: #294758
+    }
+    :root[data-theme="dark"] .filters {
+        border-color: #294758
+    }
+}
+
+@media(max-width:700px) {
+    :root[data-theme="dark"] .result:not(.compact):has(.seat-availability)>.result-end {
+        border-color: #294758
+    }
+    :root[data-theme="dark"] .fare-nav {
+        border-color: #355365;
+        box-shadow: none
+    }
+}
+
+:root[data-theme="dark"] .fare-calendar-nav>.fare-nav {
+    background: #244354;
+    border-color: #416071;
+    color: #e5f5f8;
+    box-shadow: none
+}
+
+:root[data-theme="dark"] .fare-calendar-nav>.fare-nav:not(.is-disabled):hover {
+    background: #ffbf5d;
+    border-color: #ffbf5d;
+    color: #102f42
+}
+
+/* The flight/hotel tab outline follows its own fill in dark mode. */
+:root[data-theme="dark"] .search-panel .toggle label {
+    background: #102a3a;
+    border-color: #102a3a
+}
+
+:root[data-theme="dark"] .search-panel .toggle label:has(input:checked) {
+    background: #20485a;
+    border-color: #20485a;
+    color: #fff
+}
+
+:root[data-theme="dark"] .fare-calendar-nav>.fare-nav:not(.is-disabled):hover {
+    background: #304e61;
+    border-color: #6d8c9f;
+    color: #edf5fa
+}
+
+/* Checkout seat availability card */
+:root[data-theme="dark"] .flight-checkout-summary .seat-availability {
+    border-color: #3a6574;
+    background: linear-gradient(135deg, #193745 0%, #122c3a 100%);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .2);
+    color: #dceef2;
+}
+
+:root[data-theme="dark"] .flight-checkout-summary .seat-availability::before {
+    background: #44c1c4;
+}
+
+:root[data-theme="dark"] .flight-checkout-summary .seat-heading strong {
+    color: #91e3ec;
+}
+
+:root[data-theme="dark"] .flight-checkout-summary .seat-icon {
+    border-color: #376272;
+    background: #234b5a;
+    color: #a1e8ee;
+}
+
+:root[data-theme="dark"] .flight-checkout-summary .seat-aircraft {
+    border-color: #3a6574;
+    background: #224755;
+    color: #d8edf0;
+}
+
+:root[data-theme="dark"] .flight-checkout-summary .seat-caption {
+    color: #afcbd2;
+}
+
+:root[data-theme="dark"] .flight-checkout-summary .seat-meter {
+    background: #294b56;
+}
+
+:root[data-theme="dark"] .flight-checkout-summary .seat-meter span {
+    background: linear-gradient(90deg, #25a68b, #57d29a);
+}
+
+:root[data-theme="dark"] .flight-checkout-summary .seat-availability.low {
+    border-color: #80643b;
+    background: linear-gradient(135deg, #3e3525 0%, #342a1d 100%);
+    color: #ffe2ad;
+}
+
+:root[data-theme="dark"] .flight-checkout-summary .seat-availability.low::before {
+    background: #efb956;
+}
+
+:root[data-theme="dark"] .flight-checkout-summary .seat-availability.sold {
+    border-color: #805157;
+    background: linear-gradient(135deg, #3e2931 0%, #32232b 100%);
+    color: #ffc0c5;
+}
+
+:root[data-theme="dark"] .flight-checkout-summary .seat-availability.sold::before {
+    background: #df777c;
+}

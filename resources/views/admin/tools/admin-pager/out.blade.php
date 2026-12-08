@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['muted'])
+    @include('admin.tools.admin-pager.muted', $sections['muted'])
+@endisset()
+@isset($sections['pagination'])
+    @include('admin.tools.admin-pager.pagination', $sections['pagination'])
+@endisset()
+@foreach($sections['number-rows1'] ?? [] as $numberSection1)
+    @include('admin.tools.admin-pager.content', $numberSection1)
+@endforeach()

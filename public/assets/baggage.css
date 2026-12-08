@@ -1,0 +1,17 @@
+.extra-baggage>fieldset {
+    margin-block: 16px;
+    padding: 18px;
+    min-width: 0
+}
+
+.extra-baggage legend {
+    padding-inline: 8px
+}
+
+.extra-baggage select {
+    width: 100%
+}
+
+.extra-baggage .form-grid {
+    gap: 14px
+}

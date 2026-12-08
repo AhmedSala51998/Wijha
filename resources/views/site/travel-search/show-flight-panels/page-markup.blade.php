@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['flight-fares-panel'])
+    @include('site.travel-search.flight-card-panels.flight-fares-panel', $sections['flight-fares-panel'])
+@endisset()
+@foreach($sections['fare-rows1'] ?? [] as $fareSection1)
+    @include('site.travel-search.flight-card-panels.flight-fare', $fareSection1)
+@endforeach()
+@isset($sections['flight-details-dialog'])
+    @include('site.travel-search.flight-card-panels.flight-details-dialog', $sections['flight-details-dialog'])
+@endisset()

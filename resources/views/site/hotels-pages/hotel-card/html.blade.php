@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['hotel-card'])
+    @include('site.hotels-pages.hotel-card.hotel-card', $sections['hotel-card'])
+@endisset()
+@foreach($sections['tag-rows1'] ?? [] as $tagSection1)
+    @include('site.hotels-pages.hotel-card.span', $tagSection1)
+@endforeach()
+@isset($sections['hotel-card-price'])
+    @include('site.hotels-pages.hotel-card.hotel-card-price', $sections['hotel-card-price'])
+@endisset()

@@ -1,0 +1,13 @@
+{{-- @preserve-markup --}}
+@isset($sections['tax-invoice-toolbar'])
+    @include('admin.invoicing.accounting-render-invoice-document.tax-invoice-toolbar', $sections['tax-invoice-toolbar'])
+@endisset()
+@foreach($sections['line-rows1'] ?? [] as $lineSection1)
+    @include('admin.invoicing.accounting-render-invoice-document.tr', $lineSection1)
+@endforeach()
+@isset($sections['tax-invoice-bottom'])
+    @include('admin.invoicing.accounting-render-invoice-document.tax-invoice-bottom', $sections['tax-invoice-bottom'])
+@endisset()
+@isset($sections['attachments'])
+    @include('admin.accounting-post.accounting-render.attachment-list', $sections['attachments'])
+@endisset()

@@ -1,0 +1,10 @@
+{{-- @preserve-markup --}}
+@isset($sections['box'])
+    @include('admin.accounting.accounting-render-ledger.box', $sections['box'])
+@endisset()
+@foreach($sections['account-rows1'] ?? [] as $accountSection1)
+    @include('admin.accounting.accounting-render-ledger.option', $accountSection1)
+@endforeach()
+@isset($sections['btn'])
+    @include('admin.accounting.accounting-render-ledger.btn')
+@endisset()

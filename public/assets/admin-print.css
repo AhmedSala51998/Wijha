@@ -1,0 +1,388 @@
+@page {
+    size: A4 portrait;
+    margin: 13mm 12mm
+}
+
+@media print {
+    html,
+    body.admin-page {
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        background: #fff !important;
+        color: #172b3a !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important
+    }
+
+    body.admin-page {
+        font-size: 10pt !important;
+        line-height: 1.55 !important
+    }
+
+    body.admin-page > header,
+    body.admin-page > footer,
+    body.admin-page > .skip-link,
+    body.admin-page .admin-sidebar,
+    body.admin-page .admin-sidebar-backdrop,
+    body.admin-page .admin-sidebar-note,
+    body.admin-page .admin-mobile-menu-bar,
+    body.admin-page .admin-topbar-actions,
+    body.admin-page .admin-mobile-menu-toggle,
+    body.admin-page .admin-notification,
+    body.admin-page .wijha-notifications,
+    body.admin-page nav,
+    body.admin-page [role="navigation"],
+    body.admin-page .admin-tabs,
+    body.admin-page .admin-subnav,
+    body.admin-page .accounting-subnav,
+    body.admin-page .accounting-statement-tabs,
+    body.admin-page .accounting-period,
+    body.admin-page .accounting-form,
+    body.admin-page .admin-filter,
+    body.admin-page .admin-actions,
+    body.admin-page .admin-toolbar,
+    body.admin-page .admin-booking-back,
+    body.admin-page .admin-booking-actions,
+    body.admin-page .booking-actions,
+    body.admin-page .admin-form-actions,
+    body.admin-page .tax-invoice-toolbar,
+    body.admin-page .travel-document-toolbar,
+    body.admin-page .status-form,
+    body.admin-page .no-print,
+    body.admin-page [data-print-hide] {
+        display: none !important
+    }
+
+    body.admin-page main {
+        display: block !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: #fff !important
+    }
+
+    body.admin-page main .shell,
+    body.admin-page main .shell.section,
+    body.admin-page main .admin-layout,
+    body.admin-page main .admin-main,
+    body.admin-page main .admin-content,
+    body.admin-page main .admin-workspace {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        overflow: visible !important
+    }
+
+    body.admin-page main .admin-topbar {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 0 7mm !important;
+        padding: 0 0 4mm !important;
+        border: 0 !important;
+        border-bottom: 1px solid #cbd5e1 !important;
+        border-radius: 0 !important;
+        background: #fff !important
+    }
+
+    body.admin-page main * {
+        animation: none !important;
+        transition: none !important;
+        text-shadow: none !important;
+        box-shadow: none !important
+    }
+
+    body.admin-page main :is(h1, h2, h3, h4, p, td, th, label, span, strong, small, summary, li) {
+        color: #203447 !important
+    }
+
+    body.admin-page main :is(.box, .panel, .card, .admin-card, .accounting-card, .report-card,
+        .stat-card, .accounting-statement, .tax-invoice-paper) {
+        background: #fff !important;
+        color: #203447 !important;
+        border-color: #d5dee5 !important
+    }
+
+    body.admin-page main button,
+    body.admin-page main input[type="button"],
+    body.admin-page main input[type="submit"],
+    body.admin-page main input[type="reset"] {
+        display: none !important
+    }
+
+    body.admin-page main input:not([type="checkbox"]):not([type="radio"]),
+    body.admin-page main select,
+    body.admin-page main textarea {
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        color: #172b3a !important;
+        box-shadow: none !important;
+        appearance: none !important
+    }
+
+    body.admin-page main a {
+        color: inherit !important;
+        text-decoration: none !important
+    }
+
+    body.admin-page main table {
+        width: 100% !important;
+        max-width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 9pt !important;
+        break-inside: auto;
+        page-break-inside: auto
+    }
+
+    body.admin-page main thead {
+        display: table-header-group
+    }
+
+    body.admin-page main tfoot {
+        display: table-footer-group
+    }
+
+    body.admin-page main tr,
+    body.admin-page main .accounting-statement,
+    body.admin-page main .tax-invoice-parties section,
+    body.admin-page main .report-summary-card {
+        break-inside: avoid;
+        page-break-inside: avoid
+    }
+
+    body.admin-page main th,
+    body.admin-page main td {
+        padding: 2.2mm !important;
+        border-color: #cbd5e1 !important
+    }
+
+    body.admin-page main img,
+    body.admin-page main svg {
+        max-width: 100%;
+        break-inside: avoid
+    }
+
+    body.admin-page main .admin-main > .box,
+    body.admin-page main .accounting-statement,
+    body.admin-page main .tax-invoice-paper {
+        margin: 0 0 6mm !important;
+        border: 1px solid #d5dee5 !important;
+        border-radius: 3mm !important;
+        background: #fff !important
+    }
+
+    body.admin-page main .accounting-statement-heading .btn {
+        display: none !important
+    }
+
+    body.admin-page main .admin-chart,
+    body.admin-page main canvas {
+        max-width: 100% !important;
+        break-inside: avoid
+    }
+
+    body.admin-page main .print-page-break {
+        break-before: page;
+        page-break-before: always
+    }
+
+    /* A consistent paper palette wins over the selected admin theme. */
+    html[data-theme] body.admin-page main#main-content,
+    html[data-theme] body.admin-page main#main-content :is(.box, .panel, .card, .admin-card,
+        .accounting-card, .report-card, .stat-card, .accounting-statement, .tax-invoice-paper,
+        [class*="-card"], [class*="-panel"]) {
+        color: #203447 !important;
+        border-color: #d6e0e7 !important;
+        background-color: #fff !important
+    }
+
+    html[data-theme] body.admin-page main#main-content :is(h1, h2, h3, h4, p, td, th, label,
+        span, strong, small, summary, li, .muted, .eyebrow) {
+        color: #203447 !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .accounting-statement-heading {
+        align-items: flex-end !important;
+        gap: 8mm !important;
+        margin-bottom: 7mm !important;
+        padding: 0 0 5mm !important;
+        border: 0 !important;
+        border-bottom: 1.2pt solid #b9cbd6 !important;
+        border-radius: 0 !important;
+        background: #fff !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .accounting-statement-heading h2 {
+        margin: 1.5mm 0 !important;
+        font-size: 20pt !important;
+        line-height: 1.25 !important;
+        font-weight: 800 !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .accounting-statement-heading p {
+        margin: 1mm 0 0 !important;
+        color: #617687 !important;
+        font-size: 10pt !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .admin-topbar h1 {
+        margin: 0 !important;
+        font-size: 16pt !important;
+        line-height: 1.25 !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .accounting-position-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 5mm !important;
+        align-items: stretch !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .accounting-statement {
+        padding: 4.5mm !important;
+        border: .8pt solid #d6e0e7 !important;
+        border-radius: 2mm !important;
+        background: #fff !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .accounting-statement h3 {
+        margin: 0 0 2mm !important;
+        padding: 0 0 2.5mm !important;
+        border-bottom: .8pt solid #dce5ea !important;
+        font-size: 12pt !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .accounting-statement-lines > div {
+        gap: 3mm !important;
+        padding: 2.4mm 1mm !important;
+        border-bottom: .55pt solid #e5ebef !important;
+        font-size: 9.5pt !important;
+        line-height: 1.4 !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .accounting-statement-lines .statement-section-label {
+        padding-top: 3mm !important;
+        font-size: 10pt !important;
+        font-weight: 800 !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .accounting-statement-lines .statement-total {
+        margin-top: 1.5mm !important;
+        padding-top: 3mm !important;
+        border-top: 1pt solid #b9cbd6 !important;
+        border-bottom: 0 !important;
+        font-weight: 800 !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .accounting-statement-lines .statement-net {
+        margin-top: 2mm !important;
+        padding: 3mm !important;
+        border: 0 !important;
+        border-radius: 1.5mm !important;
+        background: #edf6f3 !important;
+        font-size: 10.5pt !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .accounting-statement-lines .statement-net strong {
+        color: #187052 !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .statement-check {
+        margin-top: 2mm !important;
+        padding: 2.5mm !important;
+        border: .5pt solid #e1e9ed !important;
+        background: #f4f7f8 !important;
+        font-size: 8.5pt !important
+    }
+
+    html[data-theme] body.admin-page main#main-content table {
+        font-size: 10pt !important
+    }
+
+    html[data-theme] body.admin-page main#main-content th,
+    html[data-theme] body.admin-page main#main-content td {
+        padding: 2.8mm !important
+    }
+
+    /* Keep the income statement heading with its content and fit the report
+       onto a single A4 page when its rows allow it. */
+    html[data-theme] body.admin-page main#main-content .accounting-statement-heading {
+        margin: 0 0 5mm !important;
+        padding-bottom: 4mm !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .accounting-statement-heading h2 {
+        font-size: 20pt !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .income-statement {
+        margin: 0 !important;
+        padding: 5mm !important;
+        break-before: avoid !important;
+        page-break-before: avoid !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .income-statement-section {
+        margin: 0 0 3mm !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .income-statement-section.is-empty {
+        display: none !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .income-statement-section h3 {
+        margin: 0 !important;
+        padding: 2.2mm 1.5mm !important;
+        font-size: 13pt !important;
+        line-height: 1.25 !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .income-statement .accounting-statement-lines > div {
+        padding: 2.3mm 1.5mm !important;
+        font-size: 11.5pt !important;
+        line-height: 1.35 !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .income-statement .statement-total {
+        margin: 1mm 0 0 !important;
+        padding: 2mm 1.5mm !important;
+        font-size: 11pt !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .income-statement-subtotal,
+    html[data-theme] body.admin-page main#main-content .income-statement-net {
+        margin: 2mm 0 !important;
+        padding: 2.8mm 3mm !important;
+        font-size: 12pt !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .income-statement-net {
+        padding: 3.5mm !important;
+        font-size: 14pt !important
+    }
+
+    html[data-theme] body.admin-page main#main-content .income-statement-note {
+        margin: 3mm 0 0 !important;
+        font-size: 9pt !important;
+        line-height: 1.45 !important
+    }
+}

@@ -1,0 +1,1 @@
+<h2><?php echo $bookingLifecycleService->text('travel.support_tickets'); ?></h2><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/support/admin-support-render/h2.blade.php ENDPATH**/ ?>

@@ -1,0 +1,6 @@
+Source: GeoNames cities15000 geographical extract
+https://download.geonames.org/export/dump/cities15000.zip
+https://www.geonames.org/
+License: Creative Commons Attribution 4.0 https://creativecommons.org/licenses/by/4.0/
+Includes cities above 15,000 inhabitants and administrative capitals; this is a city list, not hotel inventory.
+Retrieved 2026-10-07.
