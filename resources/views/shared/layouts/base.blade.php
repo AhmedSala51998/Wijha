@@ -13,8 +13,8 @@
         <link rel="stylesheet" href="/assets/loader.css">
         <script src="/assets/loader.js?v={!! (string) @filemtime(public_path('assets/loader.js')) !!}&amp;rev=dialog-submit-no-loader-v2">
         </script>
-        <link rel="stylesheet" href="/assets/style.css?v=20261207-checkout-traveler-categories-v1&amp;rev=login-eye-phone-border-glow-v2">
-        <link rel="stylesheet" href="/assets/dark-mode.css?v=20261207-checkout-traveler-categories-v1">
+        <link rel="stylesheet" href="/assets/style.css?v=20261207-checkout-traveler-categories-v1&amp;rev=login-eye-phone-border-glow-v2-db-error-card-v1">
+        <link rel="stylesheet" href="/assets/dark-mode.css?v=20261207-checkout-traveler-categories-v1&amp;rev=db-error-card-v1">
         <link rel="stylesheet" href="/assets/journey.css">
         <link rel="stylesheet" href="/assets/travel-services.css">
         <link rel="stylesheet" href="/assets/account.css?v=20261203-loyalty-redesign">

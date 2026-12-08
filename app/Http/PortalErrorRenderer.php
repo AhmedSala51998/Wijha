@@ -27,7 +27,11 @@ final class PortalErrorRenderer
                 $selectionError ? 'راجع اختيار الرحلة' : 'خطأ في الاتصال',
                 $selectionError
                     ? view('site.customer-response.respond.shell', ['e' => $error])
-                    : view('site.customer-response.respond.shell-2'),
+                    : view('site.customer-response.respond.shell-2', [
+                        'en' => ($request->hasSession()
+                            ? $request->session()->get('portal.lang', 'ar')
+                            : 'ar') === 'en',
+                    ]),
             );
 
             return $response;

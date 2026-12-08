@@ -355,6 +355,47 @@ nav a {
     text-align: center
 }
 
+.database-error-card {
+    width: min(100% - 40px, 880px);
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    align-items: center;
+    gap: 22px;
+    margin: clamp(34px, 5vw, 64px) auto clamp(48px, 7vw, 84px);
+    padding: clamp(24px, 4vw, 42px);
+    border: 1px solid #d9e6ec;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #fff, #f8fbfd);
+    color: #15394d;
+    box-shadow: 0 18px 48px rgba(17, 53, 72, .10);
+}
+.database-error-icon {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #f1d49c;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #fff7e7, #ffedc8);
+    color: #c27d14;
+}
+.database-error-icon svg { width: 42px; height: 42px; }
+.database-error-kicker { color: #a66b12; font-size: 13px; font-weight: 850; }
+.database-error-content h1 { margin: 5px 0 8px; color: #12384d; font-size: clamp(22px, 3vw, 29px); line-height: 1.4; }
+.database-error-content p { max-width: 660px; margin: 0; color: #607b8b; font-size: 15px; line-height: 1.9; }
+.database-error-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+.database-error-actions .btn { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 10px 18px; border-radius: 12px; font-size: 14px; }
+.database-error-retry svg { width: 19px; height: 19px; }
+.database-error-actions .database-error-home { border: 1px solid #d7e4ea; background: #f1f6f8; color: #21485d; }
+@media (max-width: 600px) {
+    .database-error-card { grid-template-columns: 1fr; justify-items: center; gap: 15px; margin-top: 28px; padding: 24px; text-align: center; }
+    .database-error-icon { width: 62px; height: 62px; border-radius: 19px; }
+    .database-error-icon svg { width: 36px; height: 36px; }
+    .database-error-actions { justify-content: center; }
+    .database-error-actions .btn { flex: 1 1 150px; }
+}
+
 .order-missing.section {
     min-height: 0;
     padding-top: 38px;

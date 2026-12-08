@@ -99,6 +99,22 @@
     background: #102a3a
 }
 
+:root[data-theme="dark"] .database-error-card {
+    border-color: #315366;
+    background: linear-gradient(135deg, #123448, #0e293a);
+    color: #edf6f8;
+    box-shadow: 0 18px 48px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.04);
+}
+:root[data-theme="dark"] .database-error-icon {
+    border-color: #795d2e;
+    background: linear-gradient(145deg, #3e382c, #302e27);
+    color: #ffc35f;
+}
+:root[data-theme="dark"] .database-error-kicker { color: #ffd17a; }
+:root[data-theme="dark"] .database-error-content h1 { color: #f2f8fa; }
+:root[data-theme="dark"] .database-error-content p { color: #b9cdd6; }
+:root[data-theme="dark"] .database-error-actions .database-error-home { border-color: #426174; background: #18394b; color: #e6f0f4; }
+
 :root[data-theme="dark"] .visa-fields,:root[data-theme="dark"] .reset-resend,:root[data-theme="dark"]
     .reset-card .reset-digit,:root[data-theme="dark"] .booking-people>div,:root[data-theme="dark"]
     .form-grid input[readonly] {
