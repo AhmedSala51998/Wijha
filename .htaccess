@@ -1,1 +1,28 @@
-Require all denied
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Keep the project-level front controller from being rewritten into public/index.php.
+    RewriteRule ^index\.php$ - [L]
+
+    # Serve only files that belong to Laravel's public directory.
+    RewriteCond %{DOCUMENT_ROOT}/public/$1 -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}/public/$1 -d
+    RewriteRule ^(.+)$ public/$1 [L]
+
+    # Never expose Laravel source folders or repository metadata.
+    RewriteRule ^(?:app|bootstrap|config|database|lang|resources|routes|storage|tests|vendor|node_modules|\.git)(?:/|$) - [F,L,NC]
+
+    # Block hidden files such as .env and .htaccess (except public verification files).
+    RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+
+    # Block common project and backup files.
+    RewriteRule ^(?:artisan|composer\.(?:json|lock)|phpunit\.xml|README[^/]*|.*\.(?:sql|log|bak))$ - [F,L,NC]
+
+    # Send application routes through the root shim, which loads public/index.php.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>

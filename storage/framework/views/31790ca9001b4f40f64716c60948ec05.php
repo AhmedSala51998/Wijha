@@ -1,0 +1,1 @@
+<section class="hero hero-carousel"  aria-label="<?php echo $heroEn ? 'Featured travel ideas' : 'أفكار سفر مميزة'; ?>"><div class="hero-slides"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/site-pages/show-home/hero.blade.php ENDPATH**/ ?>

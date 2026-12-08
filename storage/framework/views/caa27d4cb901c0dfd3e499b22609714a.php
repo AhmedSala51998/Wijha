@@ -1,0 +1,1 @@
+<label><?php echo e($bookingLifecycleService->serviceText(...$label)); ?><select name="<?php echo $key; ?>" <?php echo $key === "children" ? "data-hotel-children" : ""; ?>><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotels/hotel-search-controls/label-2.blade.php ENDPATH**/ ?>

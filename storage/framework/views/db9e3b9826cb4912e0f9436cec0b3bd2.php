@@ -1,0 +1,1 @@
+<option value="<?php echo e($origin); ?>"><?php echo e($originLabel); ?></option><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/site-pages/home-planner/option.blade.php ENDPATH**/ ?>

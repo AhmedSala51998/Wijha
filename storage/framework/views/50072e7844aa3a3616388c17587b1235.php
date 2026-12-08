@@ -1,0 +1,1 @@
+<label><input type="radio" name="cabin"  value="<?php echo $key; ?>" <?php echo $travelers['cabin'] === $key ? 'checked' : ''; ?>> <?php echo $c['name']; ?></label><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/site-pages/flight-search-controls/label.blade.php ENDPATH**/ ?>

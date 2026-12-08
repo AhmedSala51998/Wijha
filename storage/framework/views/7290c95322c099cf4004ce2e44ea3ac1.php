@@ -1,0 +1,1 @@
+<article class="home-info-card"><span class="home-info-icon" aria-hidden="true"><?php echo e($item[0]); ?></span><h3><?php echo e($en ? $item[2] : $item[1]); ?></h3><p><?php echo e($en ? $item[4] : $item[3]); ?></p></article><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/site-pages/home-discover/home-info-card.blade.php ENDPATH**/ ?>
