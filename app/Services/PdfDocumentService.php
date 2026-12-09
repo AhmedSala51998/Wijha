@@ -14,29 +14,62 @@ final class PdfDocumentService
     /** Render a Blade view as an A4 PDF attachment. */
     public function fromView(string $view, array $data, string $language = 'ar'): string
     {
-        $temporaryDirectory = storage_path('app/mpdf-temp');
-        if (! is_dir($temporaryDirectory)
-            && ! mkdir($temporaryDirectory, 0775, true)
-            && ! is_dir($temporaryDirectory)) {
-            throw new \RuntimeException('Could not create the temporary PDF directory.');
+        $stage = 'prepare-temp-directory';
+        try {
+            $temporaryDirectory = storage_path('app/mpdf-temp');
+            if (! is_dir($temporaryDirectory)
+                && ! mkdir($temporaryDirectory, 0775, true)
+                && ! is_dir($temporaryDirectory)) {
+                throw new \RuntimeException('Could not create the temporary PDF directory.');
+            }
+            if (! is_writable($temporaryDirectory)) {
+                throw new \RuntimeException('The temporary PDF directory is not writable.');
+            }
+
+            $stage = 'initialize-mpdf';
+            $pdf = new Mpdf([
+                'mode' => 'utf-8',
+                'format' => 'A4',
+                'default_font' => 'dejavusans',
+                'autoScriptToLang' => true,
+                'autoLangToFont' => true,
+                'tempDir' => $temporaryDirectory,
+            ]);
+            $pdf->SetDirectionality($language === 'en' ? 'ltr' : 'rtl');
+            $pdf->SetTitle($language === 'en' ? 'Wijha travel document' : 'مستند وجهة');
+            $pdf->SetAuthor('Wijha');
+
+            $stage = 'render-blade-view';
+            $html = $this->views->make($view, $data)->render();
+
+            $stage = 'prepare-svg-images';
+            $html = $this->inlineSvgImages($html);
+
+            $stage = 'write-pdf-html';
+            $pdf->WriteHTML($html);
+
+            $stage = 'serialize-pdf';
+            $contents = $pdf->Output('', 'S');
+            if (! is_string($contents) || ! str_starts_with($contents, '%PDF-')) {
+                throw new \RuntimeException('mPDF returned an empty or malformed PDF document.');
+            }
+
+            return $contents;
+        } catch (\Throwable $error) {
+            logger()->error('Booking document PDF generation failed.', [
+                'view' => $view,
+                'language' => $language,
+                'stage' => $stage,
+                'exception' => $error::class,
+                'message' => $error->getMessage(),
+            ]);
+
+            throw new \RuntimeException(
+                'PDF generation failed for '.$view.' during '.$stage.': '.$error->getMessage(),
+                (int) $error->getCode(),
+                $error,
+            );
         }
-
-        $pdf = new Mpdf([
-            'mode' => 'utf-8',
-            'format' => 'A4',
-            'default_font' => 'dejavusans',
-            'autoScriptToLang' => true,
-            'autoLangToFont' => true,
-            'tempDir' => $temporaryDirectory,
-        ]);
-        $pdf->SetDirectionality($language === 'en' ? 'ltr' : 'rtl');
-        $pdf->SetTitle($language === 'en' ? 'Wijha travel document' : 'مستند وجهة');
-        $pdf->SetAuthor('Wijha');
-        $html = $this->views->make($view, $data)->render();
-        $html = $this->inlineSvgImages($html);
-        $pdf->WriteHTML($html);
-
-        return $pdf->Output('', 'S');
     }
 
     /** mPDF accepts embedded data URIs for raster images, while inline SVG is supported separately. */

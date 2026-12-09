@@ -142,10 +142,6 @@ final class CustomerTaxInvoiceService
         }
         $data['booking'] = $booking;
         $bookingData = (array) $booking;
-        $travelDocumentCss = file_get_contents(public_path('assets/travel-document.css'));
-        $travelDocumentCss = is_string($travelDocumentCss)
-            ? (preg_replace('~@import\\s+url\\([^;]+;~i', '', $travelDocumentCss) ?? $travelDocumentCss)
-            : '';
         $sections = [
             'toolbar' => [
                 'siteContextService' => $this->siteContextService,
@@ -176,7 +172,6 @@ final class CustomerTaxInvoiceService
             'sections' => $sections,
             'pdfAttachment' => true,
             'pdfLanguage' => $language,
-            'travelDocumentCss' => $travelDocumentCss,
         ];
         $reference = preg_replace('/[^A-Z0-9-]/', '', strtoupper((string) $booking->reference_code));
         $originalLocale = app()->getLocale();

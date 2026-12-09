@@ -10,22 +10,35 @@
         <title>{{ $pdfEnglish ? 'Wijha booking document '.$b['reference_code'] : 'مستند الحجز التجريبي '.$b['reference_code'].' | وجهة' }}
         </title>
         @if(!empty($pdfAttachment))
-            <style>{!! $travelDocumentCss ?? '' !!}</style>
             <style>
                 @page{size:A4;margin:12mm}
-                body{font-family:dejavusans,Arial,sans-serif;background:#fff;color:#123247}
+                *{box-sizing:border-box}
+                body{font-family:dejavusans,Arial,sans-serif;background:#fff;color:#123247;font-size:10pt;margin:0}
                 .toolbar{display:none!important}.sheet{width:auto;max-width:none;min-height:0;margin:0;padding:0;box-shadow:none;overflow:visible;background:#fff}
                 .sheet header{display:table;width:100%;table-layout:fixed;border-bottom:4px solid #ffbf5d;padding-bottom:18px}
                 .sheet header>.brand,.sheet header>.document-kind{display:table-cell;vertical-align:middle}
                 .sheet header>.document-kind{text-align:{{ $pdfEnglish ? 'right' : 'left' }}}
                 .brand{display:table;width:auto;font-size:25px}.brand .mark,.brand>span:last-child{display:table-cell;vertical-align:middle}
-                .brand .mark{width:47px;height:47px;text-align:center}.mark svg{width:34px;height:34px}
-                .document-kind strong{font-size:17px}.highlight{display:table;width:100%;table-layout:fixed;margin:20px 0;padding:16px 20px;background:#eaf4f7}
+                .brand{font-weight:bold;color:#123247}.brand small,.document-kind span{display:block;margin-top:3px;color:#657f8c;font-size:8pt;letter-spacing:1px}
+                .brand .mark{width:47px;height:47px;text-align:center;border-radius:10px;background:#ffbf5d;color:#0b3049}.mark svg{width:34px;height:34px;fill:currentColor}
+                .document-kind strong{font-size:17px;color:#123247}.watermark{display:none}
+                .highlight{display:table;width:100%;table-layout:fixed;margin:20px 0;padding:16px 20px;background:#eaf4f7;border-radius:12px}
                 .highlight>div{display:table-cell;width:50%;vertical-align:middle}.route{display:table;width:100%;table-layout:fixed;padding:13px 0 20px}
-                .route>div{display:table-cell;vertical-align:middle;text-align:center}.grid,.closing{display:table;width:100%;table-layout:fixed;padding:18px 0}
+                .highlight small,.route small,.grid small,.passenger-document small{display:block;margin-bottom:5px;color:#657f8c;font-size:8pt}
+                .highlight strong{font-size:15pt;color:#123247}.route{border-bottom:1px dashed #aac3cf}
+                .route>div{display:table-cell;vertical-align:middle;text-align:center}.route strong{font-size:22pt;color:#123247}.plane{color:#ca881a;text-align:center}.plane span{display:block;color:#647f8f;font-size:8pt}
+                .grid,.closing{display:table;width:100%;table-layout:fixed;padding:18px 0}
+                .grid{border-bottom:1px solid #e5edf0}.grid strong{display:block;color:#123247;font-size:12pt}
                 .grid>div,.closing>.document-contact,.closing>.document-total{display:table-cell;width:50%;vertical-align:top}
-                .plane{font-size:0;color:#ca881a}.plane svg{width:30px;height:30px}.passengers>div{display:table;width:100%}
+                .plane{font-size:0;color:#ca881a}.plane svg{width:30px;height:30px}.passengers{padding:14px 0}.passengers h2{margin:0 0 8px;color:#123247;font-size:14pt}.passengers>div{display:table;width:100%;padding:8px 0;border-bottom:1px solid #eef2f4}
                 .passengers>div>span,.passengers>div>.passenger-document{display:table-cell;vertical-align:middle}
+                .passengers>div>span{padding:6px 9px;border-radius:7px;background:#e8f2f6;color:#123247;font-weight:bold}
+                .passenger-document{padding:0 8px;color:#123247}.passenger-document strong{font-size:10pt}
+                .closing{margin:14px 0 20px}.document-contact{padding:14px;border:1px solid #dce9ee;border-radius:12px;background:#f7fbfc;color:#123247}
+                .document-contact h2{margin:0 0 8px;font-size:13pt}.document-contact-row{padding:7px 0;border-top:1px solid #e0eaef}
+                .document-contact-row small{display:block;color:#657f8c;font-size:8pt}.document-contact-row strong{display:block;color:#123247;font-size:10pt;overflow-wrap:anywhere}
+                .document-total{padding:12px;color:#123247}.document-total strong{font-size:18pt;color:#0b5875}
+                .sheet footer{padding:14px;border:1px solid #f0d59e;border-radius:10px;background:#fff4df;color:#694c1d}.sheet footer strong{font-size:12pt}.sheet footer p{line-height:1.5;margin:8px 0}.sheet footer span{font-size:8pt;font-weight:bold}
                 .booked-flight-summary-card{display:block!important;padding:18px!important;border:1px solid #d5dce0!important;border-radius:22px!important;background:#fff!important;box-shadow:none!important}
                 .booked-flight-summary-head,.booked-flight-leg-head{display:table!important;width:100%;table-layout:fixed}
                 .booked-flight-summary-head>*,.booked-flight-leg-head>div{display:table-cell;vertical-align:middle}
@@ -33,6 +46,11 @@
                 .booked-flight-journey>.booked-flight-point,.booked-flight-journey>.booked-flight-route-line{display:table-cell;vertical-align:middle}
                 .booked-flight-journey>.booked-flight-point{width:38%}.booked-flight-journey>.booked-flight-route-line{width:24%}
                 .booked-flight-leg-facts{display:table;width:100%;table-layout:fixed}.booked-flight-leg-facts>div{display:table-cell;width:50%;vertical-align:top}
+                .booked-flight-summary-card,.booked-flight-leg-card,.booked-flight-facts{color:#173b4c!important}
+                .booked-flight-summary-card h2,.booked-flight-leg-card h3,.booked-flight-point strong{color:#123247!important}
+                .booked-flight-summary-kicker,.booked-flight-leg-index,.booked-flight-point b{color:#075e73!important}
+                .booked-flight-leg-card{margin:12px 0;padding:14px;border:1px solid #d5dce0;border-radius:15px;background:#f4f7f8}
+                .booked-flight-leg-meta strong,.booked-flight-leg-facts>div{padding:7px;border:1px solid #d5dce0;border-radius:8px;background:#fff}
                 .booked-flight-summary-card,.booked-flight-leg-card,.booked-flight-facts{page-break-inside:avoid}
             </style>
         @else
