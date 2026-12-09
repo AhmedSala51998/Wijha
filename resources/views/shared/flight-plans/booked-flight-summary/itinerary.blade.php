@@ -1,5 +1,8 @@
 {{-- @preserve-markup --}}
 <article class="box booking-card booked-flight-summary-card">
+    @if(!empty($pdfAttachment))
+        <div class="pdf-flight-watermark" aria-hidden="true">تجريبي · DEMO</div>
+    @endif
     <div class="booked-flight-summary-head">
         <div>
             <span class="booked-flight-summary-kicker">{{ $isEnglish ? 'Your trip details' : 'تفاصيل رحلتك' }}

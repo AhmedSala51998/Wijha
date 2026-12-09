@@ -17,24 +17,40 @@
                 .toolbar{display:none!important}.sheet{width:auto;max-width:none;min-height:0;margin:0;padding:0;box-shadow:none;overflow:visible;background:#fff}
                 .sheet header{display:table;width:100%;table-layout:fixed;border-bottom:4px solid #ffbf5d;padding-bottom:18px}
                 .sheet header>.brand,.sheet header>.document-kind{display:table-cell;vertical-align:middle}
+                .sheet header>.brand{width:55%;text-align:{{ $pdfEnglish ? 'left' : 'right' }}}
+                .sheet header>.document-kind{width:45%;white-space:nowrap}
                 .sheet header>.document-kind{text-align:{{ $pdfEnglish ? 'right' : 'left' }}}
-                .brand{display:table;width:auto;font-size:25px}.brand .mark,.brand>span:last-child{display:table-cell;vertical-align:middle}
-                .brand{font-weight:bold;color:#123247}.brand small,.document-kind span{display:block;margin-top:3px;color:#657f8c;font-size:8pt;letter-spacing:1px}
-                .brand .mark{width:47px;height:47px;text-align:center;border-radius:10px;background:#ffbf5d;color:#0b3049}.mark svg{width:34px;height:34px;fill:currentColor}
+                .pdf-brand-table{width:auto;border-collapse:collapse;direction:inherit}
+                .pdf-brand-table td{padding:0;vertical-align:middle}
+                .pdf-brand-table .mark{width:48px;height:48px;text-align:center;border-radius:10px;background:#ffbf5d;color:#0b3049}
+                .pdf-brand-table .mark svg{display:block;width:34px;height:34px;margin:auto;fill:#0b3049}
+                .pdf-brand-copy{padding:0 10px!important;text-align:{{ $pdfEnglish ? 'left' : 'right' }};white-space:nowrap;color:#123247}
+                .pdf-brand-copy strong{display:block;margin:0;font-size:22pt;line-height:1.15;color:#123247}
+                .pdf-brand-copy small,.document-kind span{display:block;margin-top:4px;color:#657f8c;font-size:8pt;letter-spacing:1px;line-height:1.2}
+                .brand{font-weight:bold;color:#123247}
                 .document-kind strong{font-size:17px;color:#123247}
-                .watermark{position:absolute;top:47%;left:4%;right:4%;z-index:0;color:#123247;font-size:44pt;font-weight:bold;opacity:.055;text-align:center;transform:rotate(-28deg);white-space:nowrap}
+                .watermark{display:none}
                 .highlight{display:table;width:100%;table-layout:fixed;margin:20px 0;padding:16px 20px;background:#eaf4f7;border-radius:12px}
-                .highlight>div{display:table-cell;width:50%;vertical-align:middle}.route{display:table;width:100%;table-layout:fixed;padding:13px 0 20px}
+                .highlight>div{display:table-cell;width:50%;vertical-align:middle;padding:2px 8px}
+                .highlight>div:first-child{text-align:{{ $pdfEnglish ? 'left' : 'right' }}}
+                .highlight>div:last-child{text-align:{{ $pdfEnglish ? 'right' : 'left' }}}
+                .route{display:table;width:100%;table-layout:fixed;padding:13px 0 20px}
                 .highlight small,.route small,.grid small,.passenger-document small{display:block;margin-bottom:5px;color:#657f8c;font-size:8pt}
-                .highlight strong{font-size:15pt;color:#123247}.route{border-bottom:1px dashed #aac3cf}
-                .route>div{display:table-cell;vertical-align:middle;text-align:center}.route strong{font-size:22pt;color:#123247}.plane{color:#ca881a;text-align:center}.plane span{display:block;color:#647f8f;font-size:8pt}
+                .highlight small{line-height:1.5}.highlight strong{display:block;margin-top:4px;font-size:15pt;line-height:1.35;color:#123247;white-space:nowrap}
+                .route{border-bottom:1px dashed #aac3cf}
+                .route>div{display:table-cell;vertical-align:middle;text-align:center}
+                .route>div:first-child{width:42%;text-align:{{ $pdfEnglish ? 'left' : 'right' }}}
+                .route>div:last-child{width:42%;text-align:{{ $pdfEnglish ? 'right' : 'left' }}}
+                .route>.plane{width:16%;text-align:center}
+                .route small{margin-bottom:7px;line-height:1.45}.route strong{display:block;font-size:22pt;line-height:1.3;color:#123247;white-space:normal}
+                .plane{color:#ca881a;text-align:center}.plane span{display:block;margin-top:4px;color:#647f8f;font-size:8pt;line-height:1.3}
                 .grid{display:block;width:100%;padding:18px 0;border-bottom:1px solid #e5edf0;text-align:{{ $pdfEnglish ? 'left' : 'right' }}}
                 .grid>div{display:inline-block;width:48%;padding:7px 0;vertical-align:top;text-align:{{ $pdfEnglish ? 'left' : 'right' }}}
                 .grid>div:nth-child(2){text-align:center}.grid>div:nth-child(3){width:100%}
                 .grid strong{display:block;color:#123247;font-size:12pt}
                 .closing{display:table;width:100%;table-layout:fixed;padding:18px 0}
                 .closing>.document-contact,.closing>.document-total{display:table-cell;width:50%;vertical-align:top}
-                .plane{font-size:0;color:#ca881a}.plane svg{width:30px;height:30px}.passengers{padding:14px 0}.passengers h2{margin:0 0 8px;color:#123247;font-size:14pt}.passengers>div{display:table;width:100%;padding:8px 0;border-bottom:1px solid #eef2f4}
+                .plane{font-size:0;color:#ca881a}.plane svg{display:inline-block;width:30px;height:30px;fill:#ca881a;vertical-align:middle}.passengers{padding:14px 0}.passengers h2{margin:0 0 8px;color:#123247;font-size:14pt}.passengers>div{display:table;width:100%;padding:8px 0;border-bottom:1px solid #eef2f4}
                 .passengers>div>span,.passengers>div>.passenger-document{display:table-cell;vertical-align:middle}
                 .passengers>div>span{padding:6px 9px;border-radius:7px;background:#e8f2f6;color:#123247;font-weight:bold}
                 .passenger-document{padding:0 8px;color:#123247}.passenger-document strong{font-size:10pt}
@@ -44,6 +60,7 @@
                 .document-total{padding:12px;color:#123247}.document-total strong{font-size:18pt;color:#0b5875}
                 .sheet footer{padding:14px;border:1px solid #f0d59e;border-radius:10px;background:#fff4df;color:#694c1d}.sheet footer strong{font-size:12pt}.sheet footer p{line-height:1.5;margin:8px 0}.sheet footer span{font-size:8pt;font-weight:bold}
                 .booked-flight-summary-card{display:block!important;position:relative;margin:12px 0!important;padding:16px!important;border:1px solid #d5dce0!important;border-radius:18px!important;background:#fff!important;box-shadow:none!important;page-break-inside:auto!important}
+                .pdf-flight-watermark{position:absolute;top:43%;left:5%;right:5%;z-index:0;color:#123247;font-size:42pt;font-weight:bold;opacity:.055;text-align:center;transform:rotate(-28deg);white-space:nowrap}
                 .booked-flight-summary-head,.booked-flight-leg-head{display:table!important;width:100%;table-layout:fixed;padding-bottom:10px;border-bottom:1px solid #d5dce0}
                 .booked-flight-summary-head>*,.booked-flight-leg-head>div{display:table-cell;vertical-align:middle}
                 .booked-flight-summary-head h2{margin:2px 0 0!important;color:#123247;font-size:14pt!important}
@@ -70,7 +87,7 @@
                 .booked-flight-route-line{text-align:center;color:#546d78;font-size:8pt}
                 .booked-flight-route-line>div{display:table;width:100%;table-layout:fixed;color:#07879a}
                 .booked-flight-route-line i{display:table-cell;width:42%;border-top:1px solid #d5dce0;vertical-align:middle}
-                .booked-flight-route-line svg{width:17px;height:17px;vertical-align:middle;fill:#07879a}
+                .booked-flight-route-line svg{width:17px;height:17px;vertical-align:middle;fill:#07879a;transform:rotate({{ $pdfEnglish ? '90deg' : '-90deg' }})}
                 .booked-flight-route-line>span,.booked-flight-route-line>small{display:block;margin:3px 0;font-size:8pt}
                 .booked-flight-leg-facts{margin:8px 0;border-spacing:6px 0}
                 .booked-flight-leg-facts>div{padding:7px 9px;border:1px solid #d5dce0;border-radius:9px;background:#fff}
@@ -112,6 +129,19 @@
         </div>{!! "\n" !!}
         <main class="sheet">
             <header>
+                @if(!empty($pdfAttachment))
+                <div class="brand pdf-brand">
+                    <table class="pdf-brand-table"><tr>
+                        <td class="mark">
+                            <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
+                                <path d="M8 30 39 8 29 40 23 26Z" fill="#0b3049"/>
+                                <circle cx="15" cy="13" r="2" fill="#0b3049"/>
+                            </svg>
+                        </td>
+                        <td class="pdf-brand-copy"><strong>وجهة</strong><small>WIJHA TRAVEL</small></td>
+                    </tr></table>
+                </div>
+                @else
                 <div class="brand">
                     <span class="mark">
                     <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true">
@@ -124,6 +154,7 @@
                         </small>
                     </span>
                 </div>
+                @endif
                 <div class="document-kind">
                     <strong>{{ $pdfEnglish ? ($flight ? 'Flight document' : 'Stay document') : ($flight ? 'مستند رحلة' : 'مستند إقامة') }}
                     </strong>
@@ -131,8 +162,9 @@
                     </span>
                 </div>
             </header>{!! "\n" !!}
-            <div class="watermark">تجريبي · DEMO
-            </div>
+            @if(empty($pdfAttachment))
+                <div class="watermark">تجريبي · DEMO</div>
+            @endif
             <div class="highlight">
                 <div>
                     <small>{{ $pdfEnglish ? 'BOOKING REFERENCE' : 'رقم مرجع الطلب / BOOKING REFERENCE' }}
@@ -157,7 +189,7 @@
                 @if($flight)
                     <div class="plane">
                         @if(!empty($pdfAttachment))
-                            <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#ca881a" d="M30 14.2 18.7 12 12 2.4c-.6-.9-2-.5-2 .6l.2 8.2L3 9.9c-1.2-.2-1.8 1.4-.8 2.1l7.9 5.5v7.3c0 1.1 1.4 1.5 2 .6l4-5.8 8.4 1.4c1.1.2 1.7-1.2.9-2l-4.3-4.1 8.7-1.1c1.3-.2 1.4-1.9.2-2.2Z"/></svg>
+                            <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate({{ $pdfEnglish ? '90' : '-90' }} 12 12)"><path fill="#ca881a" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16Z"/></g></svg>
                         @else
                             <b class="plane-symbol" aria-hidden="true">✈</b>
                         @endif
@@ -199,7 +231,7 @@
                     <strong>{{ $catalog->offer($b, 'title', false) }}
                     </strong>
                 </div>
-            </div>{!! "\n" !!}{!! $flightPlansService->bookedFlightSummary($b) !!}{!! 
+            </div>{!! "\n" !!}{!! $flightPlansService->bookedFlightSummary($b, false, !empty($pdfAttachment)) !!}{!! 
                 $travelSeatsService->bookedSeatsHtml($b) !!}{!! $hotelsService->bookedHotelSummary($b) !!}
             <section class="passengers">
                 <h2>{!! $flight ? 'بيانات المسافرين' : 'بيانات الضيوف' !!}

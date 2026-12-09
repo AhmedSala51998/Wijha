@@ -67,7 +67,7 @@ final class FlightPlansService
         )->render();
     }
 
-    public function bookedFlightSummary(array $booking, bool $compact = false): string
+    public function bookedFlightSummary(array $booking, bool $compact = false, bool $pdfAttachment = false): string
     {
         $data = json_decode((string) ($booking['flight_details'] ?? ''), true);
         if (! is_array($data) || empty($data['legs'])) {
@@ -114,6 +114,7 @@ final class FlightPlansService
             'flightsService' => $this->flightsService,
             'bookedFlightLegFacts' => $facts,
             'isEnglish' => app()->getLocale() === 'en',
+            'pdfAttachment' => $pdfAttachment,
         ])->render();
     }
 
