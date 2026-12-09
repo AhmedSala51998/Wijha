@@ -1,0 +1,1 @@
+<path d="m2 12 8 2 4 7 2-1-1-7 6-4c3-2 1-4-1-3l-7 3-6-4-2 1 4 5-7 1Z"/><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/flights/flight-icon/path-3.blade.php ENDPATH**/ ?>

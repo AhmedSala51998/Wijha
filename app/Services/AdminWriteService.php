@@ -309,8 +309,10 @@ final class AdminWriteService
 
             $q = $this->connection->query()
                 ->fromRaw('(SELECT SUM(l.seat_count) used_seats FROM booking_flight_legs l JOIN '
-.'bookings b ON b.id=l.booking_id WHERE l.offer_id=? AND b.status IN '
-.'(\'pending_payment\',\'paid\',\'paid_demo\') GROUP BY l.travel_date) by_date', [$id])
+.'bookings b ON b.id=l.booking_id WHERE l.offer_id=? AND '
+.'(b.status IN (\'paid\',\'paid_demo\',\'company_credit\') OR '
+.'(b.status=\'pending_payment\' AND (b.hold_expires_at IS NULL OR '
+.'b.hold_expires_at>NOW()))) GROUP BY l.travel_date) by_date', [$id])
                 ->selectRaw('COALESCE(MAX(used_seats),0)')
                 ->get()
                 ->map(static fn (object $row): array => (array) $row);

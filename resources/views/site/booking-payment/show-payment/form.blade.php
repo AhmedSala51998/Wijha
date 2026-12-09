@@ -185,6 +185,6 @@
 </section>
 
 @if($cardCheckoutActive)
-    <script src="{{ asset('assets/wijha-payment-card.js') }}?v=20261208-payment-brand-gap-3" defer></script>
+    <script src="{{ asset('assets/wijha-payment-card.js') }}?v=20261209-late-refund-1" defer></script>
 @endif
 

@@ -1,0 +1,1 @@
+</div><button class="fare-nav" type="button" data-fare-shift="next"  aria-label="<?php echo $langEn ? 'Next days' : 'الأيام التالية'; ?>">›</button></div><?php echo "\n"; ?></section><script src="/assets/fare-scroll.js" defer></script><?php echo "\n"; ?><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-search/flight-calendar/fare-nav.blade.php ENDPATH**/ ?>

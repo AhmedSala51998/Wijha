@@ -21,12 +21,14 @@ final class TravelWorkerService
         private readonly MailerService $mailerService,
         private readonly CustomerTaxInvoiceService $customerTaxInvoiceService,
         private readonly BookingLifecycleService $bookingLifecycleService,
+        private readonly MoyasarPaymentService $moyasarPaymentService,
         private readonly Factory $views,
     ) {}
 
     public function process(): void
     {
         $this->bookingLifecycleService->expireBookingHolds();
+        $this->moyasarPaymentService->processPendingRefunds();
         $this->connection->table('price_alerts')
             ->where('active', 1)
             ->where('travel_date', '<', date('Y-m-d'))

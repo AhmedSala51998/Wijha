@@ -67,6 +67,7 @@
             connectionFailure: 'تعذر الاتصال بميسر. تحقق من اتصالك وحاول مرة أخرى.',
             secureFailure: 'تعذر تأكيد نتيجة الدفع. لا تعاود الدفع الآن؛ حدّث الصفحة أولًا.',
             pending: 'العملية قيد التحقق. سنعرض التأكيد بعد وصول نتيجة البنك.',
+            refundPending: 'وصل الدفع بعد إلغاء الحجز. تم تسجيل استرداد المبلغ وسيُعاد تنفيذه تلقائيًا.',
             invalidResponse: 'تعذر بدء خطوة التحقق البنكي. حاول مرة أخرى.',
             numberPlaceholder: '0000 0000 0000 0000',
         },
@@ -81,6 +82,7 @@
             connectionFailure: 'Could not connect to Moyasar. Check your connection and try again.',
             secureFailure: 'We could not confirm the payment result. Do not retry yet; refresh first.',
             pending: 'Your payment is being verified. The confirmation will appear when the bank responds.',
+            refundPending: 'The payment arrived after the booking was cancelled. A refund was queued and will be retried automatically.',
             invalidResponse: 'Could not start bank verification. Please try again.',
             numberPlaceholder: '0000 0000 0000 0000',
         },
@@ -349,6 +351,9 @@
                 }
                 window.location.assign(transactionUrl.toString());
                 return;
+            }
+            if (['refunded', 'refund_pending', 'refund_processing'].includes(recorded.status)) {
+                throw new Error(recorded.message || strings.refundPending);
             }
             if (payment.status === 'paid' || recorded.status === 'paid') {
                 redirectToCallback(payment.id);

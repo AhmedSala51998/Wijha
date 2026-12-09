@@ -159,6 +159,18 @@ final class MoyasarPaymentService
         }
         $this->storeProviderPayment($bookingId, $payment);
         $paid = $this->completeIfPaid($payment, $booking);
+        if (! $paid) {
+            $this->processPendingRefunds($bookingId);
+        }
+
+        $providerStatus = (string) $this->connection->table('payments')
+            ->where('booking_id', $bookingId)->value('provider_status');
+        if (in_array($providerStatus, ['refunded', 'refund_pending', 'refund_processing'], true)) {
+            return response()->json([
+                'status' => $providerStatus,
+                'message' => $this->refundMessage($providerStatus),
+            ]);
+        }
 
         return response()->json(['status' => $paid ? 'paid' : (string) ($payment['status'] ?? 'pending')]);
     }
@@ -183,6 +195,19 @@ final class MoyasarPaymentService
                 $this->siteContextService->flash($this->message('تم الدفع وتأكيد الحجز بنجاح.',
                     'Payment completed and booking confirmed.'));
                 return redirect($this->siteContextService->url('/confirmation', ['ref' => $reference]));
+            }
+            $refundStatus = (string) $this->connection->table('payments')
+                ->where('booking_id', (int) $booking->id)->value('provider_status');
+            if (in_array(($payment['status'] ?? ''), ['paid', 'captured'], true)
+                || in_array($refundStatus, ['refunded', 'refund_pending', 'refund_processing'], true)) {
+                $this->processPendingRefunds((int) $booking->id);
+                $refundStatus = (string) $this->connection->table('payments')
+                    ->where('booking_id', (int) $booking->id)->value('provider_status');
+                if (in_array($refundStatus, ['refunded', 'refund_pending', 'refund_processing'], true)) {
+                    $this->siteContextService->flash($this->refundMessage($refundStatus),
+                        $refundStatus === 'refunded' ? 'success' : 'error');
+                    return redirect($this->siteContextService->url('/confirmation', ['ref' => $reference]));
+                }
             }
             $this->siteContextService->flash($this->message('لم يكتمل الدفع. يمكنك المحاولة مرة أخرى.',
                 'Payment was not completed. You can try again.'), 'error');
@@ -327,14 +352,58 @@ final class MoyasarPaymentService
         $id = (int) $booking->id;
         $this->connection->beginTransaction();
         try {
-            $locked = $this->connection->table('bookings')->where('id', $id)->lockForUpdate()->first();
-            if (! $locked || ! in_array($locked->status, ['pending_payment', 'paid'], true)) {
+            $locked = $this->connection->table('bookings')->selectRaw(
+                '*, (hold_expires_at IS NOT NULL AND hold_expires_at<=NOW()) AS hold_expired'
+            )->where('id', $id)->lockForUpdate()->first();
+            if (! $locked) {
                 $this->connection->commit();
-                return $locked?->status === 'paid';
+                return false;
             }
             if ($locked->status === 'paid') {
                 $this->connection->commit();
                 return true;
+            }
+            if ($locked->status === 'cancelled'
+                || $locked->status === 'pending_payment' && (int) $locked->hold_expired === 1) {
+                $bookingForRefund = (array) $locked;
+                if ($locked->status === 'pending_payment') {
+                    $bookingForRefund['status'] = 'cancelled';
+                    $bookingForRefund['cancel_reason'] = 'hold_expired';
+                    $this->connection->table('bookings')->where('id', $id)->update([
+                        'status' => 'cancelled',
+                        'cancel_reason' => 'hold_expired',
+                    ]);
+                    $this->bookingLifecycleService->bookingCancelledExtras($bookingForRefund);
+                    $this->bookingLifecycleService->bookingEvent(
+                        $id,
+                        'hold_expired',
+                        'انتهت مهلة الدفع قبل تأكيد العملية؛ أُتيح المقعد مجددًا.'
+                    );
+                }
+                $this->connection->table('payments')->where('booking_id', $id)->update([
+                    'provider_status' => 'refund_pending',
+                    'refund_attempted_at' => null,
+                ]);
+                $this->bookingLifecycleService->bookingEvent(
+                    $id,
+                    'late_payment_refund_pending',
+                    'وصل تأكيد الدفع بعد إلغاء الحجز؛ جارٍ استرداد المبلغ.'
+                );
+                $english = $this->siteContextService->currentLanguage() === 'en';
+                $this->bookingLifecycleService->queueNotice(
+                    $bookingForRefund,
+                    'late-payment-refund-'.$id,
+                    $english ? 'Late payment refund | Booking cancelled' : 'استرداد الدفع المتأخر | إلغاء الحجز',
+                    $english
+                        ? 'Your card payment was confirmed after the booking had been cancelled. The refund was queued and will be processed automatically; failed attempts are retried.'
+                        : 'تأكد دفع البطاقة بعد إلغاء الحجز. سُجل طلب استرداد المبلغ لمعالجته تلقائيًا، وستُعاد المحاولة عند تعذر تنفيذه.'
+                );
+                $this->connection->commit();
+                return false;
+            }
+            if ($locked->status !== 'pending_payment') {
+                $this->connection->commit();
+                return false;
             }
             $this->connection->table('bookings')->where('id', $id)->update(['status' => 'paid']);
             $this->connection->table('payments')->where('booking_id', $id)->update([
@@ -360,6 +429,118 @@ final class MoyasarPaymentService
             $this->connection->rollBack();
             throw $error;
         }
+    }
+
+    /** Retry refunds for card payments captured after their booking hold was released. */
+    public function processPendingRefunds(?int $bookingId = null): void
+    {
+        $query = $this->connection->table('payments')
+            ->where('provider', 'moyasar')
+            ->whereIn('provider_status', ['refund_pending', 'refund_processing'])
+            ->whereRaw('(refund_attempted_at IS NULL OR refund_attempted_at<=DATE_SUB(NOW(), INTERVAL 5 MINUTE))');
+        if ($bookingId !== null) {
+            $query->where('booking_id', $bookingId);
+        }
+        $rows = $query->orderBy('id')->limit(25)->get()
+            ->map(static fn (object $row): array => (array) $row)->all();
+
+        foreach ($rows as $row) {
+            $claimed = $this->connection->table('payments')->where('id', $row['id'])
+                ->whereIn('provider_status', ['refund_pending', 'refund_processing'])
+                ->whereRaw('(refund_attempted_at IS NULL OR refund_attempted_at<=DATE_SUB(NOW(), INTERVAL 5 MINUTE))')
+                ->update([
+                    'provider_status' => 'refund_processing',
+                    'refund_attempted_at' => $this->connection->raw('NOW()'),
+                ]);
+            if (! $claimed) {
+                continue;
+            }
+
+            try {
+                $booking = $this->connection->table('bookings')->where('id', $row['booking_id'])->first();
+                $paymentId = (string) ($row['provider_reference'] ?? '');
+                if (! $booking || ! $this->validPaymentId($paymentId)) {
+                    $this->deferRefundRetry((int) $row['id']);
+                    continue;
+                }
+                $remotePayment = $this->fetchPayment($paymentId);
+                if (! $this->matchesBooking($remotePayment, $booking)) {
+                    logger()->error('Late Moyasar refund does not match its booking.', [
+                        'booking_id' => $row['booking_id'], 'payment_id' => $paymentId,
+                    ]);
+                    $this->deferRefundRetry((int) $row['id']);
+                    continue;
+                }
+
+                $remoteStatus = (string) ($remotePayment['status'] ?? '');
+                if ($remoteStatus === 'refunded') {
+                    $this->markRefundComplete((int) $row['id'], 'refunded');
+                    continue;
+                }
+                if (in_array($remoteStatus, ['failed', 'voided', 'expired'], true)) {
+                    $this->connection->table('payments')->where('id', $row['id'])->update([
+                        'status' => 'failed', 'provider_status' => $remoteStatus,
+                    ]);
+                    continue;
+                }
+                if (! in_array($remoteStatus, ['paid', 'captured'], true)) {
+                    $this->deferRefundRetry((int) $row['id']);
+                    continue;
+                }
+
+                $response = Http::withBasicAuth((string) config('moyasar.secret_key'), '')
+                    ->acceptJson()->timeout(20)
+                    ->post('https://api.moyasar.com/v1/payments/'.rawurlencode($paymentId).'/refund');
+                if ($response->successful() && $response->json('status') === 'refunded') {
+                    $this->markRefundComplete((int) $row['id'], 'refunded');
+                    continue;
+                }
+                logger()->warning('Moyasar refund is still pending.', [
+                    'booking_id' => $row['booking_id'], 'payment_id' => $paymentId,
+                    'http_status' => $response->status(), 'provider_status' => $response->json('status'),
+                ]);
+                $this->deferRefundRetry((int) $row['id']);
+            } catch (\Throwable $error) {
+                logger()->error('Moyasar refund attempt failed.', [
+                    'booking_id' => $row['booking_id'], 'payment_id' => $row['provider_reference'] ?? null,
+                    'message' => $error->getMessage(),
+                ]);
+                $this->deferRefundRetry((int) $row['id']);
+            }
+        }
+    }
+
+    private function deferRefundRetry(int $paymentRowId): void
+    {
+        $this->connection->table('payments')->where('id', $paymentRowId)
+            ->where('provider_status', 'refund_processing')->update([
+                'provider_status' => 'refund_pending',
+                'refund_attempted_at' => $this->connection->raw('NOW()'),
+            ]);
+    }
+
+    private function markRefundComplete(int $paymentRowId, string $providerStatus): void
+    {
+        $this->connection->table('payments')->where('id', $paymentRowId)->update([
+            'status' => 'refunded',
+            'provider_status' => $providerStatus,
+            'refund_attempted_at' => $this->connection->raw('NOW()'),
+        ]);
+    }
+
+    private function refundMessage(string $providerStatus): string
+    {
+        if ($providerStatus === 'refunded') {
+            return $this->message(
+                'كان الحجز قد أُلغي قبل تأكيد الدفع، وتم إرسال استرداد المبلغ إلى البطاقة. قد يستغرق ظهوره لدى البنك بعض الوقت.',
+                'The booking had been cancelled before payment confirmation. The amount was refunded to the card; your bank may take some time to show it.'
+            );
+        }
+
+        return $this->message(
+            'كان الحجز قد أُلغي قبل تأكيد الدفع. تم تسجيل استرداد المبلغ وسيُعاد تنفيذ الطلب تلقائيًا.',
+            'The booking had been cancelled before payment confirmation. A refund is queued and will be retried automatically.'
+        );
     }
 
     /** Correct old records extended by the former fixed 60-minute intent logic once. */

@@ -141,21 +141,55 @@ final class CustomerTaxInvoiceService
             throw new \RuntimeException('A paid booking is required for email attachments.');
         }
         $data['booking'] = $booking;
-        $data['flightLegs'] = $data['invoice']['flight_legs'] ?? [];
-        $data['passengers'] = array_map(function (array $person): array {
-            $encoded = (string) ($person['passport_encrypted'] ?? '');
-
-            return [
-                'name' => (string) ($person['full_name'] ?? ''),
-                'passport' => $encoded !== '' ? ($this->travelBookingService->decryptPassport($encoded) ?? '') : '',
+        $bookingData = (array) $booking;
+        $travelDocumentCss = file_get_contents(public_path('assets/travel-document.css'));
+        $travelDocumentCss = is_string($travelDocumentCss)
+            ? (preg_replace('~@import\\s+url\\([^;]+;~i', '', $travelDocumentCss) ?? $travelDocumentCss)
+            : '';
+        $sections = [
+            'toolbar' => [
+                'siteContextService' => $this->siteContextService,
+                'b' => $bookingData,
+                'flight' => ($booking->offer_kind ?? '') === 'flight',
+                'flightPlansService' => app(FlightPlansService::class),
+                'travelSeatsService' => app(TravelSeatsService::class),
+                'hotelsService' => app(HotelsService::class),
+            ],
+            'grid' => [
+                'b' => $bookingData,
+                'travelBookingService' => $this->travelBookingService,
+                'pdfAttachment' => true,
+                'pdfLanguage' => $language,
+            ],
+        ];
+        foreach ($this->passengers->forDocument($bookingId, true) as $i => $person) {
+            $sections['person-rows1'][] = [
+                'i' => $i,
+                'person' => $person,
+                'flight' => ($booking->offer_kind ?? '') === 'flight',
+                'travelBookingService' => $this->travelBookingService,
+                'pdfAttachment' => true,
+                'pdfLanguage' => $language,
             ];
-        }, $this->passengers->forDocument($bookingId, true));
+        }
+        $bookingPdfData = [
+            'sections' => $sections,
+            'pdfAttachment' => true,
+            'pdfLanguage' => $language,
+            'travelDocumentCss' => $travelDocumentCss,
+        ];
         $reference = preg_replace('/[^A-Z0-9-]/', '', strtoupper((string) $booking->reference_code));
-        $bookingPdf = $this->pdfDocumentService->fromView(
-            'site.customer-invoice.attachment-booking',
-            $data,
-            $language,
-        );
+        $originalLocale = app()->getLocale();
+        try {
+            app()->setLocale($language);
+            $bookingPdf = $this->pdfDocumentService->fromView(
+                'site.booking-documents.show-travel-document.panel',
+                $bookingPdfData,
+                $language,
+            );
+        } finally {
+            app()->setLocale($originalLocale);
+        }
         $invoicePdf = $this->pdfDocumentService->fromView(
             'site.customer-invoice.attachment-invoice',
             $data,

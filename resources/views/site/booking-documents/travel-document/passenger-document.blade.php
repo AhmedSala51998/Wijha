@@ -6,7 +6,7 @@
         <strong>{{ $person['full_name'] }}
         </strong>
         @if($flight)
-            <small>رقم الجواز: 
+            <small>{{ !empty($pdfAttachment) && ($pdfLanguage ?? 'ar') === 'en' ? 'Passport number:' : 'رقم الجواز:' }} 
                 <b 
                     dir="ltr">{{ !empty($person['passport_encrypted']) ? 
                     $travelBookingService->decryptPassport($person['passport_encrypted']) ?? 'غير متاح' : 

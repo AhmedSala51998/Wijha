@@ -786,7 +786,9 @@ final class AdminToolsService
                 ->selectRaw('COALESCE(SUM(l.seat_count),0)')
                 ->where('l.offer_id', $id)
                 ->where('l.travel_date', $date)
-                ->whereRaw('b.status IN (\'pending_payment\',\'paid\',\'paid_demo\',\'company_credit\')')
+                ->whereRaw('(b.status IN (\'paid\',\'paid_demo\',\'company_credit\') OR '
+                    .'(b.status=\'pending_payment\' AND (b.hold_expires_at IS NULL OR '
+                    .'b.hold_expires_at>NOW())))')
                 ->get()
                 ->map(static fn (object $row): array => (array) $row);
             $used = (int) (array_values($q->first(null, []))[0] ?? false);

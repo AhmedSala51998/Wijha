@@ -11,7 +11,7 @@ final class TravelWorker extends Command
 {
     protected $signature = 'travel:work';
 
-    protected $description = 'Expire booking holds, evaluate price alerts and process travel reminders';
+    protected $description = 'Expire booking holds, retry late-payment refunds, evaluate price alerts and process travel reminders';
 
     public function handle(
         PortalInitializerService $startup,

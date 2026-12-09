@@ -57,10 +57,10 @@ final class PdfDocumentService
                         $selfClosing = str_ends_with($openingTag, '/>');
                         $openingTag = preg_replace('/\s*\/?\s*>$/', '', $openingTag) ?? $openingTag;
                         if (! preg_match('/\bwidth\s*=/i', $openingTag)) {
-                            $openingTag .= ' width="142"';
+                            $openingTag .= ' width="132"';
                         }
                         if (! preg_match('/\bheight\s*=/i', $openingTag)) {
-                            $openingTag .= ' height="142"';
+                            $openingTag .= ' height="132"';
                         }
 
                         return $openingTag.($selfClosing ? '/>' : '>');
