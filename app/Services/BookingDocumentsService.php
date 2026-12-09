@@ -100,10 +100,13 @@ final class BookingDocumentsService
             );
         if (! $b || ! $this->bookingLifecycleService->bookingIsConfirmed($b)) {
             $this->response->setStatusCode(404);
+            $language = $this->siteContextService->currentLanguage();
 
             return $this->portalLayoutService->page(
-                'غير متاح',
-                $this->views->make('site.booking-documents.show-travel-document.shell')
+                $language === 'en' ? 'Not available' : 'غير متاح',
+                $this->views->make('site.booking-documents.show-travel-document.shell', [
+                    'language' => $language,
+                ])
             );
         }
 
