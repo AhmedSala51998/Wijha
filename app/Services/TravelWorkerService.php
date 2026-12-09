@@ -165,26 +165,29 @@ final class TravelWorkerService
                     $mailLanguage = str_contains((string) ($notice['body'] ?? ''), 'lang=en') ? 'en' : 'ar';
                     $attachments = [];
                     $inlineImages = [];
-                    $attachmentsIncluded = true;
                     if ($paidEvent) {
-                        try {
-                            $attachments = $this->customerTaxInvoiceService->emailAttachments(
-                                (int) $notice['booking_id'],
-                                $mailLanguage,
-                            );
-                        } catch (\Throwable $attachmentError) {
-                            $attachmentsIncluded = false;
-                            error_log('Booking confirmation PDFs could not be created; sending the email with document links: '
-                                .$attachmentError->getMessage());
-                        }
+                        // Do not mark a confirmation sent if its PDFs could not be generated.
+                        // The normal failure handler keeps the notice queued for a later retry.
+                        $attachments = $this->customerTaxInvoiceService->emailAttachments(
+                            (int) $notice['booking_id'],
+                            $mailLanguage,
+                        );
                         $html = $this->customerTaxInvoiceService->emailHtml(
                             (int) $notice['booking_id'],
                             $mailLanguage,
-                            $attachmentsIncluded,
+                            true,
                         );
-                        $inlineImages = $this->customerTaxInvoiceService->emailInlineImages(
-                            (int) $notice['booking_id'],
-                        );
+                        try {
+                            $inlineImages = $this->customerTaxInvoiceService->emailInlineImages(
+                                (int) $notice['booking_id'],
+                            );
+                        } catch (\Throwable $imageError) {
+                            // Keep the confirmation and PDFs deliverable when optional QR PNG rendering is unavailable.
+                            logger()->warning('Booking confirmation QR preview could not be generated.', [
+                                'booking_id' => $notice['booking_id'],
+                                'message' => $imageError->getMessage(),
+                            ]);
+                        }
                     } else {
                         $html = $this->views->make('shared.travel-worker.process.html', ['notice' => $notice ?? null])
                             ->render();
@@ -213,6 +216,12 @@ final class TravelWorkerService
                             'status' => 'queued',
                             'last_error' => mb_substr($e->getMessage(), 0, 300),
                         ]);
+                    logger()->error('Travel notification delivery failed.', [
+                        'notification_id' => $notice['id'],
+                        'booking_id' => $notice['booking_id'] ?? null,
+                        'event_key' => $notice['event_key'] ?? null,
+                        'message' => $e->getMessage(),
+                    ]);
                 }
             }
             $this->connection->table('site_content')

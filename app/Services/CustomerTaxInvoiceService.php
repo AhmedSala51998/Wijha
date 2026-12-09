@@ -196,7 +196,7 @@ final class CustomerTaxInvoiceService
             $language,
         );
 
-        return [
+        $attachments = [
             [
                 'name' => 'Wijha-Booking-'.$reference.'.pdf',
                 'mime' => 'application/pdf',
@@ -208,6 +208,18 @@ final class CustomerTaxInvoiceService
                 'data' => $invoicePdf,
             ],
         ];
+
+        if (count($attachments) !== 2) {
+            throw new \RuntimeException('Booking confirmation must contain exactly two PDF attachments.');
+        }
+
+        foreach ($attachments as $attachment) {
+            if (! is_string($attachment['data']) || ! str_starts_with($attachment['data'], '%PDF-')) {
+                throw new \RuntimeException('Generated booking confirmation PDF is empty or invalid: '.$attachment['name']);
+            }
+        }
+
+        return $attachments;
     }
 
     public function show(string $slug): Response

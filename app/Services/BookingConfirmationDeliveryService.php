@@ -41,17 +41,20 @@ final class BookingConfirmationDeliveryService
 
         try {
             $language = str_contains((string) $notice->body, 'lang=en') ? 'en' : 'ar';
-            $attachments = [];
-            $attachmentsIncluded = true;
+            // The confirmation is not complete unless both customer PDFs are attached.
+            // Let PDF errors reach the outer handler so the notice stays queued for retry.
+            $attachments = $this->customerTaxInvoiceService->emailAttachments($bookingId, $language);
+            $html = $this->customerTaxInvoiceService->emailHtml($bookingId, $language, true);
+            $inlineImages = [];
             try {
-                $attachments = $this->customerTaxInvoiceService->emailAttachments($bookingId, $language);
-            } catch (\Throwable $attachmentError) {
-                $attachmentsIncluded = false;
-                error_log('Booking confirmation PDFs could not be created; sending the email with document links: '
-                    .$attachmentError->getMessage());
+                $inlineImages = $this->customerTaxInvoiceService->emailInlineImages($bookingId);
+            } catch (\Throwable $imageError) {
+                // QR preview is optional; an unavailable GD extension must not block the PDFs.
+                logger()->warning('Booking confirmation QR preview could not be generated.', [
+                    'booking_id' => $bookingId,
+                    'message' => $imageError->getMessage(),
+                ]);
             }
-            $html = $this->customerTaxInvoiceService->emailHtml($bookingId, $language, $attachmentsIncluded);
-            $inlineImages = $this->customerTaxInvoiceService->emailInlineImages($bookingId);
             $this->mailerService->sendTravelEmail(
                 (string) $notice->email,
                 (string) $notice->subject,
