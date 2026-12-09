@@ -378,7 +378,7 @@
     'name' => 'Wijha',
     'env' => 'production',
     'debug' => false,
-    'url' => 'http://localhost',
+    'url' => 'https://wijha.codeyla.com',
     'frontend_url' => 'http://localhost:3000',
     'asset_url' => NULL,
     'timezone' => 'Asia/Riyadh',
@@ -757,7 +757,7 @@
       array (
         'driver' => 'local',
         'root' => 'C:\\xampp\\htdocs\\wijha\\storage\\app/public',
-        'url' => 'http://localhost/storage',
+        'url' => 'https://wijha.codeyla.com/storage',
         'visibility' => 'public',
         'throw' => false,
         'report' => false,
