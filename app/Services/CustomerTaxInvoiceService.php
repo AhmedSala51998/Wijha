@@ -7,6 +7,7 @@ use Illuminate\Contracts\Config\Repository as ConfigRepository;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Http\Response;
+use App\Repositories\PassengerRepository;
 
 #[Scoped]
 final class CustomerTaxInvoiceService
@@ -21,6 +22,8 @@ final class CustomerTaxInvoiceService
         private readonly PdfDocumentService $pdfDocumentService,
         private readonly FlightConnectionsService $flightConnectionsService,
         private readonly BookingSupplierResolverService $bookingSupplierResolverService,
+        private readonly PassengerRepository $passengers,
+        private readonly TravelBookingService $travelBookingService,
         private readonly Response $response,
     ) {}
 
@@ -109,6 +112,20 @@ final class CustomerTaxInvoiceService
         ])->render();
     }
 
+    /** Inline PNG keeps the QR visible in Gmail and other clients that reject SVG sources. */
+    public function emailInlineImages(int $bookingId): array
+    {
+        $data = $this->bookingEmailData($bookingId);
+
+        return [
+            'wijha-invoice-qr' => [
+                'name' => 'wijha-invoice-qr.png',
+                'mime' => 'image/png',
+                'data' => $this->qr->png($data['invoiceUrl']),
+            ],
+        ];
+    }
+
     public function emailAttachments(int $bookingId, string $language = 'ar'): array
     {
         $data = $this->bookingEmailData($bookingId, $language);
@@ -125,8 +142,14 @@ final class CustomerTaxInvoiceService
         }
         $data['booking'] = $booking;
         $data['flightLegs'] = $data['invoice']['flight_legs'] ?? [];
-        $data['passengers'] = $this->connection->table('passengers')
-            ->where('booking_id', $bookingId)->orderBy('id')->pluck('full_name')->all();
+        $data['passengers'] = array_map(function (array $person): array {
+            $encoded = (string) ($person['passport_encrypted'] ?? '');
+
+            return [
+                'name' => (string) ($person['full_name'] ?? ''),
+                'passport' => $encoded !== '' ? ($this->travelBookingService->decryptPassport($encoded) ?? '') : '',
+            ];
+        }, $this->passengers->forDocument($bookingId, true));
         $reference = preg_replace('/[^A-Z0-9-]/', '', strtoupper((string) $booking->reference_code));
         $bookingPdf = $this->pdfDocumentService->fromView(
             'site.customer-invoice.attachment-booking',

@@ -73,6 +73,43 @@ final class InvoiceQrSvgService
             .'<path fill="#092f45" shape-rendering="crispEdges" d="'.$path.'"/></svg>';
     }
 
+    /** Render the same QR matrix as PNG for email clients that block SVG images. */
+    public function png(string $value, int $scale = 8): string
+    {
+        if (! function_exists('imagecreatetruecolor') || ! function_exists('imagepng')) {
+            throw new \RuntimeException('The GD extension is required to render the invoice QR image.');
+        }
+        $svg = $this->svg($value);
+        if (! preg_match('/viewBox="0 0 (\d+) (\d+)"/', $svg, $viewBox)
+            || ! preg_match('/<path fill="#092f45"[^>]* d="([^"]+)"/', $svg, $pathMatch)) {
+            throw new \RuntimeException('Could not read the generated invoice QR image.');
+        }
+        $width = (int) $viewBox[1];
+        $height = (int) $viewBox[2];
+        $image = imagecreatetruecolor($width * $scale, $height * $scale);
+        if ($image === false) {
+            throw new \RuntimeException('Could not allocate the invoice QR image.');
+        }
+        $white = imagecolorallocate($image, 255, 255, 255);
+        $dark = imagecolorallocate($image, 9, 47, 69);
+        imagefill($image, 0, 0, $white);
+        preg_match_all('/M(\d+) (\d+)h1v1h-1z/', $pathMatch[1], $modules, PREG_SET_ORDER);
+        foreach ($modules as $module) {
+            $x = (int) $module[1] * $scale;
+            $y = (int) $module[2] * $scale;
+            imagefilledrectangle($image, $x, $y, $x + $scale - 1, $y + $scale - 1, $dark);
+        }
+        ob_start();
+        imagepng($image);
+        $png = ob_get_clean();
+        imagedestroy($image);
+        if (! is_string($png) || $png === '') {
+            throw new \RuntimeException('Could not encode the invoice QR image.');
+        }
+
+        return $png;
+    }
+
     private static function appendBits(array &$bits, int $value, int $length): void
     {
         for ($i = $length - 1; $i >= 0; $i--) {

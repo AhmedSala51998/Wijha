@@ -26,7 +26,13 @@ final class MailerService
         );
     }
 
-    public function sendTravelEmail(string $to, string $subject, string $html, array $attachments = []): void
+    public function sendTravelEmail(
+        string $to,
+        string $subject,
+        string $html,
+        array $attachments = [],
+        array $inlineImages = [],
+    ): void
     {
         $smtp = $this->config->get('mail.mailers.smtp');
         $from = $this->config->get('mail.from.address');
@@ -40,10 +46,25 @@ final class MailerService
         if (! preg_match('/^[a-z0-9.-]+$/i', $smtp['host'])) {
             throw new \RuntimeException('Invalid SMTP host');
         }
-        $this->mail->mailer('smtp')->html($html, function (Message $message) use ($from, $to, $subject, $html, $attachments) {
+        $this->mail->mailer('smtp')->html($html, function (Message $message) use (
+            $from,
+            $to,
+            $subject,
+            $html,
+            $attachments,
+            $inlineImages,
+        ) {
             $message->from($from, 'Wijha')->to($to)->subject($subject);
             $logo = $message->embed(public_path('assets/wijha-email-logo.png'));
-            $message->getSymfonyMessage()->html(str_replace('cid:wijha-logo', $logo, $html));
+            $html = str_replace('cid:wijha-logo', $logo, $html);
+            foreach ($inlineImages as $key => $image) {
+                if (! is_array($image) || ! isset($image['data'], $image['name'], $image['mime'])) {
+                    continue;
+                }
+                $cid = $message->embedData((string) $image['data'], (string) $image['name'], (string) $image['mime']);
+                $html = str_replace('cid:'.$key, $cid, $html);
+            }
+            $message->getSymfonyMessage()->html($html);
             foreach ($attachments as $attachment) {
                 $message->attachData(
                     (string) $attachment['data'],

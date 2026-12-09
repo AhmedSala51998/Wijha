@@ -51,7 +51,14 @@ final class BookingConfirmationDeliveryService
                     .$attachmentError->getMessage());
             }
             $html = $this->customerTaxInvoiceService->emailHtml($bookingId, $language, $attachmentsIncluded);
-            $this->mailerService->sendTravelEmail((string) $notice->email, (string) $notice->subject, $html, $attachments);
+            $inlineImages = $this->customerTaxInvoiceService->emailInlineImages($bookingId);
+            $this->mailerService->sendTravelEmail(
+                (string) $notice->email,
+                (string) $notice->subject,
+                $html,
+                $attachments,
+                $inlineImages,
+            );
             $this->connection->table('notification_outbox')->where('id', $notice->id)->update([
                 'status' => 'sent',
                 'last_error' => null,

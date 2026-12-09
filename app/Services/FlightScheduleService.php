@@ -7,6 +7,8 @@ use DateTimeZone;
 
 final class FlightScheduleService
 {
+    private const BOOKING_CUTOFF_HOURS = 4;
+
     /** @var array<int, array|null> Request-local schedule metadata, never one entry per date. */
     private array $scheduleCache = [];
 
@@ -78,6 +80,7 @@ final class FlightScheduleService
         );
         $now = new DateTimeImmutable('now', $departure->getTimezone());
 
-        return $departure > $now;
+        // Close booking four hours before departure, using the origin airport's timezone.
+        return $departure->modify('-'.self::BOOKING_CUTOFF_HOURS.' hours') > $now;
     }
 }

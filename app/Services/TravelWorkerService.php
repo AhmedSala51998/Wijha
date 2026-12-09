@@ -162,6 +162,7 @@ final class TravelWorkerService
                         && $notice['event_key'] === 'paid-'.$notice['booking_id'];
                     $mailLanguage = str_contains((string) ($notice['body'] ?? ''), 'lang=en') ? 'en' : 'ar';
                     $attachments = [];
+                    $inlineImages = [];
                     $attachmentsIncluded = true;
                     if ($paidEvent) {
                         try {
@@ -179,11 +180,20 @@ final class TravelWorkerService
                             $mailLanguage,
                             $attachmentsIncluded,
                         );
+                        $inlineImages = $this->customerTaxInvoiceService->emailInlineImages(
+                            (int) $notice['booking_id'],
+                        );
                     } else {
                         $html = $this->views->make('shared.travel-worker.process.html', ['notice' => $notice ?? null])
                             ->render();
                     }
-                    $this->mailerService->sendTravelEmail($notice['email'], $notice['subject'], $html, $attachments);
+                    $this->mailerService->sendTravelEmail(
+                        $notice['email'],
+                        $notice['subject'],
+                        $html,
+                        $attachments,
+                        $inlineImages,
+                    );
                     $this->connection->table('notification_outbox')
                         ->where('id', $notice['id'])
                         ->update([
