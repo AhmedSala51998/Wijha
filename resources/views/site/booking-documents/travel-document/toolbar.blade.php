@@ -15,20 +15,23 @@
                 *{box-sizing:border-box}
                 body{font-family:dejavusans,Arial,sans-serif;background:#fff;color:#123247;font-size:10pt;margin:0}
                 .toolbar{display:none!important}.sheet{width:auto;max-width:none;min-height:0;margin:0;padding:0;box-shadow:none;overflow:visible;background:#fff}
-                .sheet header{display:table;width:100%;table-layout:fixed;border-bottom:4px solid #ffbf5d;padding-bottom:18px}
+                .sheet header{display:table;width:100%;table-layout:fixed;border-bottom:4px solid #ffbf5d;padding:0 0 18px}
                 .sheet header>.brand,.sheet header>.document-kind{display:table-cell;vertical-align:middle}
-                .sheet header>.brand{width:55%;text-align:{{ $pdfEnglish ? 'left' : 'right' }}}
-                .sheet header>.document-kind{width:45%;white-space:nowrap}
-                .sheet header>.document-kind{text-align:{{ $pdfEnglish ? 'right' : 'left' }}}
-                .pdf-brand-table{width:auto;border-collapse:collapse;direction:inherit}
+                .sheet header>.brand{width:56%;text-align:{{ $pdfEnglish ? 'left' : 'right' }}}
+                .sheet header>.document-kind{width:44%;text-align:{{ $pdfEnglish ? 'right' : 'left' }};white-space:nowrap}
+                /* mPDF can shrink nested auto-width tables to a few pixels. Keep
+                   every brand column explicit so the wordmark never wraps vertically. */
+                .pdf-brand-table{width:250px!important;table-layout:fixed;border-collapse:collapse;direction:{{ $pdfEnglish ? 'ltr' : 'rtl' }}}
                 .pdf-brand-table td{padding:0;vertical-align:middle}
-                .pdf-brand-table .mark{width:48px;height:48px;text-align:center;border-radius:10px;background:#ffbf5d;color:#0b3049}
+                .pdf-brand-table .mark{width:52px;height:52px;text-align:center;border-radius:11px;background:#ffbf5d;color:#0b3049}
                 .pdf-brand-table .mark svg{display:block;width:34px;height:34px;margin:auto;fill:#0b3049}
-                .pdf-brand-copy{padding:0 10px!important;text-align:{{ $pdfEnglish ? 'left' : 'right' }};white-space:nowrap;color:#123247}
-                .pdf-brand-copy strong{display:block;margin:0;font-size:22pt;line-height:1.15;color:#123247}
-                .pdf-brand-copy small,.document-kind span{display:block;margin-top:4px;color:#657f8c;font-size:8pt;letter-spacing:1px;line-height:1.2}
+                .pdf-brand-copy{width:198px;padding:0 12px!important;text-align:{{ $pdfEnglish ? 'left' : 'right' }};white-space:nowrap;color:#123247}
+                .pdf-brand-copy strong{display:block;margin:0;font-size:22pt;line-height:1.15;color:#123247;white-space:nowrap}
+                .pdf-brand-copy small{display:block;margin-top:4px;color:#657f8c;font-size:8pt;letter-spacing:1px;line-height:1.2;white-space:nowrap;direction:ltr}
+                .document-kind-title,.document-kind-subtitle{display:block;white-space:nowrap;line-height:1.35}
+                .document-kind-subtitle{margin-top:5px;color:#657f8c;font-size:8pt;letter-spacing:1px}
                 .brand{font-weight:bold;color:#123247}
-                .document-kind strong{font-size:17px;color:#123247}
+                .document-kind-title{font-size:17px;font-weight:bold;color:#123247}
                 .watermark{display:none}
                 .highlight{display:table;width:100%;table-layout:fixed;margin:20px 0;padding:16px 20px;background:#eaf4f7;border-radius:12px}
                 .highlight>div{display:table-cell;width:50%;vertical-align:middle;padding:2px 8px}
@@ -156,10 +159,13 @@
                 </div>
                 @endif
                 <div class="document-kind">
-                    <strong>{{ $pdfEnglish ? ($flight ? 'Flight document' : 'Stay document') : ($flight ? 'مستند رحلة' : 'مستند إقامة') }}
-                    </strong>
-                    <span>TRAVEL RESERVATION SUMMARY
-                    </span>
+                    @if(!empty($pdfAttachment))
+                        <div class="document-kind-title">{{ $pdfEnglish ? ($flight ? 'Flight document' : 'Stay document') : ($flight ? 'مستند رحلة' : 'مستند إقامة') }}</div>
+                        <div class="document-kind-subtitle">TRAVEL RESERVATION SUMMARY</div>
+                    @else
+                        <strong>{{ $pdfEnglish ? ($flight ? 'Flight document' : 'Stay document') : ($flight ? 'مستند رحلة' : 'مستند إقامة') }}</strong>
+                        <span>TRAVEL RESERVATION SUMMARY</span>
+                    @endif
                 </div>
             </header>{!! "\n" !!}
             @if(empty($pdfAttachment))
