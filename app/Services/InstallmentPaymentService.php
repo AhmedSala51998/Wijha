@@ -392,6 +392,17 @@ final class InstallmentPaymentService
         $amount = number_format((float) $booking->total, 2, '.', '');
         $name = trim((string) $booking->contact_name);
         $phone = $this->tabbyPhone((string) $booking->contact_phone);
+        $snapshot = json_decode((string) ($booking->flight_details ?? ''), true) ?: [];
+        $isHotel = ($booking->kind ?? '') === 'hotel';
+        $hotelRooms = $isHotel ? $this->hotelRoomsFromSnapshot($snapshot) : [];
+        $description = $isHotel ? 'Wijha hotel booking ' : 'Wijha flight booking ';
+        $title = $isHotel
+            ? $this->hotelOrderTitle($hotelRooms, (string) ($booking->title ?? 'Wijha hotel booking'))
+            : (string) ($booking->title ?? 'Wijha flight booking');
+        $refundable = $isHotel
+            ? $this->hotelIsRefundable($hotelRooms)
+            : $this->fareIsRefundable($this->flightLegs($booking)[0]['fare'] ?? []);
+        $itemDescription = $this->tabbyItemDescription($booking, $isHotel, $hotelRooms, $refundable);
         $city = trim((string) $this->request->input('tabby_city'));
         $address = trim((string) $this->request->input('tabby_address'));
         $zip = trim((string) $this->request->input('tabby_zip'));
@@ -401,7 +412,7 @@ final class InstallmentPaymentService
             'payment' => [
                 'amount' => $amount,
                 'currency' => 'SAR',
-                'description' => 'Wijha flight booking '.$booking->reference_code,
+                'description' => $description.$booking->reference_code,
                 'buyer' => ['name' => $name, 'email' => (string) $booking->contact_email, 'phone' => $phone],
                 'shipping_address' => ['city' => $city, 'address' => $address, 'zip' => $zip],
                 'order' => [
@@ -410,10 +421,11 @@ final class InstallmentPaymentService
                     'tax_amount' => '0.00', 'shipping_amount' => '0.00', 'discount_amount' => '0.00',
                     'items' => [[
                         'reference_id' => (string) $booking->reference_code,
-                        'title' => mb_substr((string) ($booking->title ?? 'Wijha travel booking'), 0, 255),
-                        'description' => 'Digital travel reservation', 'quantity' => 1,
+                        'title' => mb_substr($title, 0, 255),
+                        'description' => mb_substr($itemDescription, 0, 255),
+                        'quantity' => 1,
                         'unit_price' => $amount, 'discount_amount' => '0.00', 'category' => 'Travel',
-                        'is_refundable' => $this->fareIsRefundable($this->flightLegs($booking)[0]['fare'] ?? []),
+                        'is_refundable' => $refundable,
                     ]],
                 ],
                 'buyer_history' => [
@@ -429,6 +441,14 @@ final class InstallmentPaymentService
             'merchant_urls' => $urls,
             'token' => null,
         ];
+        if (! $isHotel) {
+            $payload['payment']['attachment'] = [
+                'body' => json_encode([
+                    'flight_reservation_details' => $this->tabbyFlightReservationDetails($booking, $snapshot),
+                ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
+                'content_type' => 'application/vnd.tabby.v1+json',
+            ];
+        }
 
         $response = Http::withToken((string) $cfg['secret_key'])->acceptJson()->asJson()->timeout(25)
             ->post(rtrim((string) $cfg['base_url'], '/').'/api/v2/checkout', $payload);
@@ -453,22 +473,10 @@ final class InstallmentPaymentService
     private function createTamaraSession(object $booking): array
     {
         $cfg = config('installment_payments.tamara');
-        if ($booking->kind !== 'flight') {
-            throw new \DomainException('Tamara flight integration is configured only for flight bookings.');
-        }
-        $legs = $this->flightLegs($booking);
-        if ($legs === []) {
-            throw new \DomainException('The flight itinerary is incomplete.');
-        }
-        $first = $legs[0];
-        $last = $legs[count($legs) - 1];
         $snapshot = json_decode((string) ($booking->flight_details ?? ''), true) ?: [];
-        $passengers = $this->connection->table('passengers')->where('booking_id', $booking->id)
+        $isHotel = ($booking->kind ?? '') === 'hotel';
+        $names = $this->connection->table('passengers')->where('booking_id', $booking->id)
             ->orderBy('id')->pluck('full_name')->all();
-        $passengerNames = [];
-        foreach (array_slice($passengers, 0, 10) as $i => $passengerName) {
-            $passengerNames['passenger'.($i + 1).'_name'] = (string) $passengerName;
-        }
         $amount = number_format((float) $booking->total, 2, '.', '');
         $phone = $this->tamaraPhone((string) $booking->contact_phone);
         if (strlen($phone) < 8 || strlen($phone) > 13) {
@@ -477,25 +485,96 @@ final class InstallmentPaymentService
         [$firstName, $lastName] = $this->splitName((string) $booking->contact_name);
         $currency = ['amount' => $amount, 'currency' => 'SAR'];
         $state = $this->callbackState('tamara', (string) $booking->reference_code);
-        $originCode = $this->airportCode($first['from'] ?? null);
-        $destinationCode = $this->airportCode($last['to'] ?? null);
-        $itinerary = [
-            'origin' => $originCode, 'destination' => $destinationCode,
-            'travel_type' => $this->isSaudiAirport($originCode) && $this->isSaudiAirport($destinationCode)
-                ? 'Domestic' : 'International',
-            'trip_type' => count($legs) === 1 ? 'OneWay' : (count($legs) === 2 ? 'Return' : 'MultipleDestination'),
-            'class' => $this->tamaraCabin((string) ($snapshot['travelers']['cabin'] ?? 'economy')),
-            'carrier' => (string) ($first['airline'] ?? $first['airline_name'] ?? 'Airline'),
-            'number_of_passengers' => max(1, (int) $booking->guests),
-            'ticket_delivery_recipient' => (string) $booking->contact_email,
-            'travel_date' => $this->tamaraDate((string) ($first['date'] ?? $booking->travel_date)),
-            'is_refundable_booking' => $this->fareIsRefundable($first['fare'] ?? []),
-        ];
-        if ($passengerNames !== []) {
-            $itinerary['name_of_passengers'] = $passengerNames;
+        $riskAssessment = $this->tamaraRiskAssessment($booking);
+        $itemName = (string) ($booking->title ?? 'Wijha travel booking');
+        $description = 'Wijha travel booking '.$booking->reference_code;
+
+        if ($isHotel) {
+            $hotelRooms = $this->hotelRoomsFromSnapshot($snapshot);
+            if ($hotelRooms === []) {
+                throw new \DomainException('Hotel stay details are missing for Tamara checkout.');
+            }
+            $firstHotel = $hotelRooms[0];
+            $property = is_array($firstHotel['property'] ?? null) ? $firstHotel['property'] : [];
+            [$hotelCity, $hotelCountry] = $this->tamaraHotelLocation(
+                $booking,
+                $property,
+                (string) ($firstHotel['city'] ?? '')
+            );
+            $propertyDetails = json_decode((string) ($property['details'] ?? ''), true) ?: [];
+            $hotelName = trim((string) ($propertyDetails['title_en'] ?? ''));
+            if ($hotelName === '') {
+                $hotelName = trim((string) ($propertyDetails['title'] ?? $firstHotel['title'] ??
+                    $booking->title ?? 'Wijha hotel'));
+            }
+            $roomNames = array_values(array_unique(array_filter(array_map(
+                static fn (array $room): string => trim((string) ($room['room_name'] ?? '')),
+                $hotelRooms
+            ))));
+            $checkIn = (string) $booking->travel_date;
+            $checkOut = (string) ($booking->end_date ?? '');
+            if ($checkOut === '' || $checkOut <= $checkIn) {
+                throw new \DomainException('Hotel check-out date must be after check-in.');
+            }
+
+            $hotelItinerary = [
+                'checkin_date' => $this->tamaraDate($checkIn),
+                'checkout_date' => $this->tamaraDate($checkOut),
+                'number_of_guests' => max(1, (int) $booking->guests),
+                'ticket_delivery_recipient' => (string) $booking->contact_email,
+                'hotel_name' => mb_substr($hotelName, 0, 255),
+                'hotel_city' => $hotelCity,
+                'hotel_country' => $hotelCountry,
+                'hotel_room_class' => mb_substr(implode(', ', $roomNames) ?: 'Standard', 0, 120),
+                'is_refundable_booking' => $this->hotelIsRefundable($hotelRooms),
+                'number_of_rooms' => max(1, array_sum(array_map(
+                    static fn (array $room): int => max(0, (int) ($room['stay']['rooms'] ?? 0)),
+                    $hotelRooms
+                ))),
+            ];
+            $guestNames = [];
+            foreach (array_slice($names, 0, 10) as $i => $guestName) {
+                $guestNames['guest'.($i + 1).'_name'] = (string) $guestName;
+            }
+            if ($guestNames !== []) {
+                $hotelItinerary['name_of_guests'] = $guestNames;
+            }
+            $riskAssessment['hotels_itinerary'] = $hotelItinerary;
+            $itemName = $this->hotelOrderTitle($hotelRooms, $hotelName);
+            $description = 'Wijha hotel booking '.$booking->reference_code;
+        } else {
+            $legs = $this->flightLegs($booking);
+            if ($legs === []) {
+                throw new \DomainException('The flight itinerary is incomplete.');
+            }
+            $first = $legs[0];
+            $last = $legs[count($legs) - 1];
+            $originCode = $this->airportCode($first['from'] ?? null);
+            $destinationCode = $this->airportCode($last['to'] ?? null);
+            $flightItinerary = [
+                'origin' => $originCode, 'destination' => $destinationCode,
+                'travel_type' => $this->isSaudiAirport($originCode) && $this->isSaudiAirport($destinationCode)
+                    ? 'Domestic' : 'International',
+                'trip_type' => count($legs) === 1 ? 'OneWay' : (count($legs) === 2 ? 'Return' : 'MultipleDestination'),
+                'class' => $this->tamaraCabin((string) ($snapshot['travelers']['cabin'] ?? 'economy')),
+                'carrier' => (string) ($first['airline'] ?? $first['airline_name'] ?? 'Airline'),
+                'number_of_passengers' => max(1, (int) $booking->guests),
+                'ticket_delivery_recipient' => (string) $booking->contact_email,
+                'travel_date' => $this->tamaraDate((string) ($first['date'] ?? $booking->travel_date)),
+                'is_refundable_booking' => $this->fareIsRefundable($first['fare'] ?? []),
+            ];
+            $passengerNames = [];
+            foreach (array_slice($names, 0, 10) as $i => $passengerName) {
+                $passengerNames['passenger'.($i + 1).'_name'] = (string) $passengerName;
+            }
+            if ($passengerNames !== []) {
+                $flightItinerary['name_of_passengers'] = $passengerNames;
+            }
+            $riskAssessment['flights_itinerary'] = $flightItinerary;
+            $itemName = (string) ($booking->title ?? 'Wijha flight booking');
+            $description = 'Wijha flight booking '.$booking->reference_code;
         }
-        $risk = $this->tamaraRiskAssessment($booking);
-        $risk['flights_itinerary'] = $itinerary;
+
         $payload = [
             'total_amount' => $currency,
             'shipping_amount' => ['amount' => '0.00', 'currency' => 'SAR'],
@@ -504,19 +583,19 @@ final class InstallmentPaymentService
             'order_number' => (string) $booking->reference_code,
             'items' => [[
                 'reference_id' => (string) $booking->reference_code,
-                'name' => mb_substr((string) ($booking->title ?? 'Wijha flight booking'), 0, 255),
+                'name' => mb_substr($itemName, 0, 255),
                 'sku' => (string) $booking->reference_code, 'quantity' => 1, 'type' => 'Digital',
                 'total_amount' => $currency, 'unit_price' => $currency,
             ]],
             'consumer' => ['first_name' => $firstName, 'last_name' => $lastName,
                 'phone_number' => $phone, 'email' => (string) $booking->contact_email],
             'country_code' => 'SA',
-            'description' => 'Wijha flight booking '.$booking->reference_code,
+            'description' => $description,
             'merchant_url' => $this->merchantUrls('tamara', (string) $booking->reference_code, $state),
             'platform' => 'web',
             'is_mobile' => (bool) preg_match('/Android|iPhone|iPad|Mobile/i', (string) $this->request->userAgent()),
             'locale' => $this->siteContextService->currentLanguage() === 'en' ? 'en_US' : 'ar_SA',
-            'risk_assessment' => $risk,
+            'risk_assessment' => $riskAssessment,
             'expires_in_minutes' => max(5, min(1440, (int) ($cfg['checkout_expiry_minutes'] ?? 30))),
         ];
         $paymentType = strtoupper(trim((string) ($cfg['payment_type'] ?? '')));
@@ -544,6 +623,273 @@ final class InstallmentPaymentService
         return ['provider_reference' => $orderId, 'session_id' => (string) ($json['checkout_id'] ?? $orderId),
             'checkout_url' => $checkout, 'expires_minutes' => max(5, min(1440,
                 (int) ($cfg['checkout_expiry_minutes'] ?? 30)))];
+    }
+
+    private function hotelRoomsFromSnapshot(array $snapshot): array
+    {
+        $rooms = $snapshot['hotel_rooms'] ?? [];
+        if (is_array($rooms) && $rooms !== []) {
+            return array_values(array_filter($rooms, 'is_array'));
+        }
+
+        return is_array($snapshot['hotel'] ?? null) ? [$snapshot['hotel']] : [];
+    }
+
+    private function tabbyItemDescription(object $booking, bool $isHotel, array $hotelRooms,
+        bool $refundable): string
+    {
+        if ($isHotel) {
+            $firstRoom = $hotelRooms[0] ?? [];
+            $roomNames = array_values(array_unique(array_filter(array_map(
+                static fn (array $room): string => trim((string) ($room['room_name'] ?? '')),
+                $hotelRooms
+            ))));
+            $roomCount = array_sum(array_map(
+                static fn (array $room): int => max(0, (int) ($room['stay']['rooms'] ?? 0)),
+                $hotelRooms
+            ));
+            $city = trim((string) ($firstRoom['city'] ?? $booking->city_to ?? $booking->city_to_en ?? ''));
+            $details = [
+                'Hotel reservation',
+                'hotel: '.trim((string) ($firstRoom['title'] ?? $booking->title ?? 'Wijha hotel booking')),
+                $city !== '' ? 'city: '.$city : null,
+                ! empty($booking->travel_date) ? 'check-in: '.$booking->travel_date : null,
+                ! empty($booking->end_date) ? 'check-out: '.$booking->end_date : null,
+                $roomCount > 0 ? 'rooms: '.$roomCount : null,
+                $roomNames !== [] ? 'room: '.implode(', ', $roomNames) : null,
+                'refundable: '.($refundable ? 'yes' : 'no'),
+            ];
+
+            return implode(' | ', array_filter($details));
+        }
+
+        $legs = $this->flightLegs($booking);
+        $routes = [];
+        foreach ($legs as $leg) {
+            if (! is_array($leg)) {
+                continue;
+            }
+            $from = trim((string) ($leg['from'] ?? ''));
+            $to = trim((string) ($leg['to'] ?? ''));
+            $date = trim((string) ($leg['departure'] ?? $leg['date'] ?? ''));
+            if ($date !== '') {
+                try {
+                    $date = (new \DateTimeImmutable($date))->format('Y-m-d');
+                } catch (\Throwable) {
+                    // Keep the provider's stored date string when it is not parseable.
+                }
+            }
+            $routes[] = trim($from.' to '.$to.($date !== '' ? ' on '.$date : ''));
+        }
+        $firstLeg = is_array($legs[0] ?? null) ? $legs[0] : [];
+        $airline = trim((string) (($firstLeg['airline'] ?? $firstLeg['airline_name'] ?? '') ?: ''));
+        $details = ['Flight reservation'];
+        if ($routes !== []) {
+            $details[] = implode('; ', $routes);
+        }
+        if ($airline !== '') {
+            $details[] = 'airline: '.$airline;
+        }
+        $details[] = 'refundable: '.($refundable ? 'yes' : 'no');
+
+        return implode(' | ', $details);
+    }
+
+    private function tabbyFlightReservationDetails(object $booking, array $snapshot): array
+    {
+        $itinerary = [];
+        foreach ($this->flightLegs($booking) as $leg) {
+            if (! is_array($leg)) {
+                continue;
+            }
+            $entry = [
+                'departure_city' => (string) ($leg['from'] ?? ''),
+                'arrival_city' => (string) ($leg['to'] ?? ''),
+                'carrier' => (string) ($leg['airline'] ?? $leg['airline_name'] ?? 'Airline'),
+                'class' => ucfirst((string) ($snapshot['travelers']['cabin'] ?? 'economy')),
+                'refundable' => $this->fareIsRefundable($leg['fare'] ?? []),
+            ];
+            $date = (string) ($leg['departure'] ?? $leg['date'] ?? '');
+            if ($date !== '') {
+                try {
+                    $entry['departure_date'] = (new \DateTimeImmutable($date))->format(DATE_ATOM);
+                } catch (\Throwable) {
+                    $entry['departure_date'] = $date;
+                }
+            }
+            $itinerary[] = $entry;
+        }
+
+        $passengers = $this->connection->table('passengers')->where('booking_id', $booking->id)
+            ->orderBy('id')->get(['full_name']);
+        $passengerDetails = [];
+        foreach ($passengers as $passenger) {
+            $fullName = trim((string) $passenger->full_name);
+            if ($fullName === '') {
+                continue;
+            }
+            $nameParts = preg_split('/\s+/u', $fullName, -1, PREG_SPLIT_NO_EMPTY) ?: [];
+            $passengerDetails[] = [
+                'full_name' => $fullName,
+                'first_name' => (string) ($nameParts[0] ?? ''),
+                'last_name' => implode(' ', array_slice($nameParts, 1)),
+            ];
+        }
+
+        return [
+            'itinerary' => $itinerary,
+            'passengers' => $passengerDetails,
+            'affiliate_name' => 'Wijha',
+        ];
+    }
+
+    private function hotelIsRefundable(array $hotelRooms): bool
+    {
+        if ($hotelRooms === []) {
+            return false;
+        }
+        foreach ($hotelRooms as $room) {
+            if (empty($room['refundable'])) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private function hotelOrderTitle(array $hotelRooms, string $fallback): string
+    {
+        $hotelName = trim((string) ($hotelRooms[0]['title'] ?? $fallback));
+        $roomNames = array_values(array_unique(array_filter(array_map(
+            static fn (array $room): string => trim((string) ($room['room_name'] ?? '')),
+            $hotelRooms
+        ))));
+
+        return $hotelName.($roomNames !== [] ? ' - '.implode(', ', $roomNames) : '');
+    }
+
+    /** @return array{0:string,1:string} IATA city code and ISO country code */
+    private function tamaraHotelLocation(object $booking, array $property, string $hotelCity): array
+    {
+        $countryValue = trim((string) ($property['country'] ?? ''));
+        if ($countryValue === '') {
+            $countryValue = trim((string) ($property['country_en'] ?? ''));
+        }
+        $country = $this->tamaraCountryCode($countryValue);
+        $cityValues = [
+            $property['city_id'] ?? '',
+            $hotelCity,
+            $booking->city_to ?? '',
+            $booking->city_to_en ?? '',
+        ];
+        $cityValues = array_values(array_filter(array_map(static fn ($value): string => trim((string) $value),
+            $cityValues)));
+        $directCode = '';
+        foreach ($cityValues as $value) {
+            if (preg_match('/^[A-Za-z]{3}$/D', $value)) {
+                $directCode = strtoupper($value);
+                break;
+            }
+        }
+
+        $airportData = json_decode((string) @file_get_contents(public_path('assets/airports.json')), true);
+        $airportData = is_array($airportData) ? $airportData : [];
+        $cityKeys = [];
+        foreach ($cityValues as $value) {
+            foreach ($this->placeNameAliases($value) as $alias) {
+                $cityKeys[$alias] = true;
+            }
+        }
+        $matches = [];
+        $matchedCodeCountry = '';
+        foreach ($airportData as $airport) {
+            if (! is_array($airport)) {
+                continue;
+            }
+            $code = strtoupper((string) ($airport['code'] ?? ''));
+            $airportCountry = strtoupper((string) ($airport['country'] ?? ''));
+            if ($directCode !== '' && $code === $directCode) {
+                $matchedCodeCountry = $airportCountry;
+            }
+            if ($directCode === '' && $cityKeys !== []
+                && $country !== '' && $airportCountry !== $country) {
+                continue;
+            }
+            $airportCityKeys = array_fill_keys(array_merge(
+                $this->placeNameAliases((string) ($airport['city'] ?? '')),
+                $this->placeNameAliases((string) ($airport['ar'] ?? ''))
+            ), true);
+            if (($directCode !== '' && $code === $directCode)
+                || ($directCode === '' && array_intersect_key($cityKeys, $airportCityKeys) !== [])) {
+                if (preg_match('/^[A-Z]{3}$/D', $code)) {
+                    $matches[] = [
+                        'code' => $code,
+                        'country' => $airportCountry,
+                        'scheduled' => ! empty($airport['scheduled']),
+                        'name' => (string) ($airport['name'] ?? ''),
+                    ];
+                }
+            }
+        }
+
+        usort($matches, static function (array $a, array $b): int {
+            $priority = ['RUH' => 10, 'JED' => 10, 'DMM' => 10, 'MED' => 8, 'AHB' => 7, 'TIF' => 7];
+            return ($priority[$b['code']] ?? 0) <=> ($priority[$a['code']] ?? 0)
+                ?: ((int) $b['scheduled'] <=> (int) $a['scheduled'])
+                ?: ((int) str_contains(strtolower($b['name']), 'international')
+                    <=> (int) str_contains(strtolower($a['name']), 'international'));
+        });
+        $cityCode = $directCode !== '' ? $directCode : (string) ($matches[0]['code'] ?? '');
+        if ($country === '') {
+            $country = $matchedCodeCountry !== '' ? $matchedCodeCountry : (string) ($matches[0]['country'] ?? '');
+        } elseif ($matchedCodeCountry !== '' && $matchedCodeCountry !== $country) {
+            throw new \DomainException('Hotel city IATA code does not match the configured hotel country. Check the hotel settings.');
+        }
+        if (! preg_match('/^[A-Z]{3}$/D', $cityCode) || ! preg_match('/^[A-Z]{2}$/D', $country)) {
+            throw new \DomainException('Tamara needs the hotel city IATA code and ISO country code. Check the hotel city and country in its settings.');
+        }
+
+        return [$cityCode, $country];
+    }
+
+    private function tamaraCountryCode(string $country): string
+    {
+        $country = trim($country);
+        if (preg_match('/^[A-Za-z]{2}$/D', $country)) {
+            return strtoupper($country);
+        }
+        $key = $this->normalizePlaceName($country);
+        $codes = [
+            'saudiarabia' => 'SA', 'kingdomofsaudiarabia' => 'SA', 'السعودية' => 'SA',
+            'المملكةالعربيةالسعودية' => 'SA', 'unitedarabemirates' => 'AE', 'uae' => 'AE', 'الامارات' => 'AE',
+            'الإمارات' => 'AE', 'الاماراتالعربيةالمتحدة' => 'AE', 'الإماراتالعربيةالمتحدة' => 'AE',
+            'bahrain' => 'BH', 'البحرين' => 'BH',
+            'kuwait' => 'KW', 'الكويت' => 'KW', 'oman' => 'OM', 'عمان' => 'OM',
+            'qatar' => 'QA', 'قطر' => 'QA', 'egypt' => 'EG', 'مصر' => 'EG',
+            'jordan' => 'JO', 'الاردن' => 'JO', 'turkey' => 'TR', 'تركيا' => 'TR',
+            'unitedkingdom' => 'GB', 'uk' => 'GB', 'المملكةالمتحدة' => 'GB',
+            'unitedstates' => 'US', 'usa' => 'US', 'الولاياتالمتحدة' => 'US',
+        ];
+
+        return $codes[$key] ?? '';
+    }
+
+    private function normalizePlaceName(string $value): string
+    {
+        $value = mb_strtolower(trim($value));
+
+        return preg_replace('/[\p{P}\p{Z}\s_]+/u', '', $value) ?: '';
+    }
+
+    /** @return list<string> */
+    private function placeNameAliases(string $value): array
+    {
+        $normalized = $this->normalizePlaceName($value);
+        $aliases = [$normalized];
+        $aliases[] = preg_replace('/^(?:ad|al|el)/', '', $normalized) ?: $normalized;
+        $aliases[] = preg_replace('/^ال/u', '', $normalized) ?: $normalized;
+
+        return array_values(array_unique(array_filter($aliases)));
     }
 
     private function fetchTabbyPayment(string $paymentId): array
@@ -771,7 +1117,7 @@ final class InstallmentPaymentService
         }
         return $this->connection->table('bookings as b')->join('offers as o', 'o.id', '=', 'b.offer_id')
             ->join('users as u', 'u.id', '=', 'b.user_id')
-            ->select('b.*', 'o.kind', 'o.title', 'u.created_at as user_created_at')
+            ->select('b.*', 'o.kind', 'o.title', 'o.city_to', 'o.city_to_en', 'u.created_at as user_created_at')
             ->selectRaw('GREATEST(COALESCE(TIMESTAMPDIFF(SECOND, NOW(), b.hold_expires_at), 0), 0) AS hold_seconds_remaining')
             ->where('b.reference_code', $reference)->first();
     }

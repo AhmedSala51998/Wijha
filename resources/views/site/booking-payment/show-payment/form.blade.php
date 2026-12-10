@@ -77,11 +77,11 @@
                             <label><span>{{ $isEnglish ? 'City' : 'المدينة' }}</span><input name="tabby_city" maxlength="100" required autocomplete="address-level2" placeholder="{{ $isEnglish ? 'City' : 'مثال: الرياض' }}"></label>
                             <label><span>{{ $isEnglish ? 'Street / building address' : 'الشارع / عنوان المبنى' }}</span><input name="tabby_address" maxlength="180" required autocomplete="street-address" placeholder="{{ $isEnglish ? 'Street and building' : 'اسم الشارع ورقم المبنى' }}"></label>
                             <label><span>{{ $isEnglish ? 'Postal code' : 'الرمز البريدي' }}</span><input name="tabby_zip" maxlength="20" required autocomplete="postal-code" inputmode="numeric"></label>
-                            <small>{{ $isEnglish ? 'Tabby requires a delivery address for this digital booking. Enter your real billing/contact address.' : 'تحتاج تابي إلى عنوان للفوترة لهذا الحجز الرقمي. أدخل عنوانك الحقيقي.' }}</small>
+                            <small>{{ $isEnglish ? 'Tabby requires your billing/contact address for this travel booking.' : 'تحتاج تابي إلى عنوان الفوترة والتواصل الخاص بك لهذا الحجز.' }}</small>
                         </div>
                     @endif
                 </form>
-                @php($tamaraAvailable = $tamaraConfigured && ($booking['kind'] ?? '') === 'flight')
+                @php($tamaraAvailable = $tamaraConfigured)
                 <form class="wijha-installment-option" method="post" action="{{ url('/payment/installment/tamara') }}">
                     <input type="hidden" name="csrf" value="{{ $siteContextService->csrf() }}">
                     <input type="hidden" name="ref" value="{{ $booking['reference_code'] }}">
