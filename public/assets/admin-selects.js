@@ -30,10 +30,54 @@
       'ي'
     ).toLocaleLowerCase();
   }
+  const arabicCityNames = {
+    'cairo': 'القاهرة',
+    'new cairo': 'القاهرة الجديدة',
+    'cairns': 'كيرنز',
+    'cairu': 'كايرو',
+    'new york': 'نيويورك',
+    'abu dhabi': 'أبوظبي',
+    'ad dammam': 'الدمام',
+    'alexandria': 'الإسكندرية',
+    'amman': 'عمّان',
+    'beirut': 'بيروت',
+    'casablanca': 'الدار البيضاء',
+    'doha': 'الدوحة',
+    'dubai': 'دبي',
+    'hurghada': 'الغردقة',
+    'istanbul': 'إسطنبول',
+    'jeddah': 'جدة',
+    'kuwait city': 'الكويت',
+    'london': 'لندن',
+    'manama': 'المنامة',
+    'medina': 'المدينة المنورة',
+    'muscat/seeb': 'مسقط',
+    'paris': 'باريس',
+    'riyadh': 'الرياض',
+    'sharm el sheikh': 'شرم الشيخ',
+    'taif': 'الطائف'
+  };
+  function arabicCityFallback(name) {
+    const key = searchText(name).trim();
+    if (arabicCityNames[key])
+      return arabicCityNames[key];
+    const latin = String(name || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const digraphs = [
+      [/tion/g, 'شن'], [/tch/g, 'تش'], [/sh/g, 'ش'], [/ch/g, 'تش'], [/kh/g, 'خ'], [/th/g, 'ث'],
+      [/dh/g, 'ذ'], [/gh/g, 'غ'], [/ph/g, 'ف'], [/ng/g, 'نج'], [/ck/g, 'ك'], [/ee|ea/g, 'ي'],
+      [/oo/g, 'و'], [/ou|ow/g, 'او'], [/qu/g, 'كو'], [/wh/g, 'و']
+    ];
+    let value = latin;
+    digraphs.forEach(([pattern, replacement]) => value = value.replace(pattern, replacement));
+    const letters = { a: 'ا', b: 'ب', c: 'ك', d: 'د', e: 'ي', f: 'ف', g: 'ج', h: 'ه', i: 'ي', j: 'ج', k: 'ك', l: 'ل', m: 'م', n: 'ن', o: 'و', p: 'ب', q: 'ق', r: 'ر', s: 'س', t: 'ت', u: 'و', v: 'ف', w: 'و', x: 'كس', y: 'ي', z: 'ز' };
+    value = Array.from(value, character => letters[character] || character).join('');
+    return value.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
   function enhance(select) {
     if (!(select instanceof HTMLSelectElement) || select.dataset.adminSelectReady === '1')
       return;
     select.dataset.adminSelectReady = '1';
+    const lazyCities = select.dataset.lazyCities === 'true';
     const wrapper = document.createElement('div');
     wrapper.className = 'admin-select';
     wrapper.dataset.open = 'false';
@@ -73,63 +117,19 @@
     trigger.setAttribute('aria-controls', list.id);
     panel.append(search, list);
     wrapper.append(trigger, panel);
-    const portalPanel = select.dataset.panelPortal === 'true';
-    const hotelSearchSelect = Boolean(select.closest('.hotel-search-controls'));
-    const minPanelWidth = 260;
-    let panelIsPortaled = false;
-    let repositionPanel = null;
-    function positionPortaledPanel() {
-      if (!panelIsPortaled || panel.hidden)
-        return;
-      const rect = trigger.getBoundingClientRect();
-      const edge = 8;
-      const width = Math.min(Math.max(rect.width, minPanelWidth), window.innerWidth - edge * 2);
-      panel.style.setProperty('width', `${width}px`, 'important');
-      panel.style.setProperty('left', `${Math.max(edge, Math.min(rect.left, window.innerWidth - width - edge))}px`, 'important');
-      panel.style.setProperty('right', 'auto', 'important');
-      const height = panel.getBoundingClientRect().height;
-      const below = window.innerHeight - rect.bottom - edge;
-      const above = rect.top - edge;
-      const openAbove = !hotelSearchSelect && below < Math.min(height, 180) && above > below;
-      const available = Math.max(hotelSearchSelect ? 96 : 120, (openAbove ? above : below) - 6);
-      panel.style.setProperty('max-height', `${Math.min(320, available)}px`, 'important');
-      panel.style.setProperty('top', openAbove
-        ? `${Math.max(edge, rect.top - Math.min(height, available) - 6)}px`
-        : `${Math.min(window.innerHeight - edge, rect.bottom + 6)}px`, 'important');
-    }
-    function startPortalPositioning() {
-      const narrowSelect = wrapper.getBoundingClientRect().width > 0
-        && wrapper.getBoundingClientRect().width < minPanelWidth;
-      if ((!portalPanel && !hotelSearchSelect && !narrowSelect) || panelIsPortaled)
-        return;
-      panelIsPortaled = true;
-      panel.classList.add('admin-select-panel-portal');
-      document.body.append(panel);
-      repositionPanel = positionPortaledPanel;
-      window.addEventListener('resize', repositionPanel);
-      window.addEventListener('scroll', repositionPanel, true);
-      requestAnimationFrame(positionPortaledPanel);
-    }
-    function stopPortalPositioning() {
-      if (!panelIsPortaled)
-        return;
-      window.removeEventListener('resize', repositionPanel);
-      window.removeEventListener('scroll', repositionPanel, true);
-      repositionPanel = null;
-      panelIsPortaled = false;
-      panel.classList.remove('admin-select-panel-portal');
-      panel.removeAttribute('style');
-      wrapper.append(panel);
-    }
     select.classList.add('admin-select-native');
     select.insertAdjacentElement('afterend', wrapper);
     const selectedLabel = () => {
       const selected = Array.from(select.selectedOptions).map(optionLabel).filter(Boolean);
       return selected.join(words.separator) || (select.options.length ? optionLabel(select.options[0]) : words.select);
     };
+    let cityCatalog = null,
+      cityCatalogPromise = null,
+      cityMatches = [],
+      cityShown = 0,
+      cityRenderVersion = 0;
     function close() {
       panel.hidden = true;
-      stopPortalPositioning();
       wrapper.classList.remove('is-open');
       wrapper.dataset.open = 'false';
       trigger.setAttribute('aria-expanded', 'false');
@@ -149,7 +149,112 @@
       if (empty)
         empty.hidden = visible !== 0;
     }
+    function appendCityBatch() {
+      const batch = cityMatches.slice(cityShown, cityShown + 40);
+      cityShown += batch.length;
+      batch.forEach(city => {
+        const option = document.createElement('button');
+        option.type = 'button';
+        option.className = 'admin-select-option';
+        option.setAttribute('role', 'option');
+        option.dataset.value = city.value;
+        option.dataset.search = city.search;
+        option.textContent = city.label;
+        option.setAttribute('aria-selected', String(select.value === city.value));
+        option.classList.toggle('is-selected', select.value === city.value);
+        option.addEventListener('click', () => {
+          let nativeOption = Array.from(select.options).find(item => item.value === city.value);
+          if (!nativeOption) {
+            nativeOption = document.createElement('option');
+            nativeOption.value = city.value;
+            nativeOption.textContent = city.label;
+            select.append(nativeOption);
+          }
+          select.value = city.value;
+          select.dispatchEvent(new Event('input', { bubbles: true }));
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          close();
+          trigger.focus();
+        });
+        list.append(option);
+      });
+    }
+    async function renderCityOptions() {
+      const renderVersion = ++cityRenderVersion;
+      list.replaceChildren();
+      const status = document.createElement('div');
+      status.className = 'admin-select-empty';
+      status.textContent = en ? 'Loading cities…' : 'جارٍ تحميل المدن…';
+      list.append(status);
+      try {
+        if (!cityCatalogPromise) {
+          cityCatalogPromise = fetch(select.dataset.cityCatalog || '/assets/airports.json').then(response => {
+            if (!response.ok)
+              throw Error('City catalogue request failed');
+            return response.json();
+          }).then(airports => {
+            const byCity = new Map();
+            airports.forEach(airport => {
+              const english = String(airport.city || '').trim();
+              const arabic = String(airport.ar || '').trim();
+              const key = searchText(english || arabic).trim();
+              if (!key)
+                return;
+              let city = byCity.get(key);
+              if (!city) {
+                city = { english: english || arabic, arabic, searchTerms: new Set() };
+                byCity.set(key, city);
+              } else if (!city.arabic && arabic) {
+                city.arabic = arabic;
+              }
+              if (english)
+                city.searchTerms.add(english);
+              if (arabic)
+                city.searchTerms.add(arabic);
+              if (airport.code)
+                city.searchTerms.add(String(airport.code));
+            });
+            return Array.from(byCity.values()).map(city => {
+              const arabic = city.arabic || arabicCityFallback(city.english);
+              return {
+                value: city.arabic || city.english,
+                label: en ? city.english : arabic,
+                search: searchText(Array.from(city.searchTerms).concat([arabic]).join(' '))
+              };
+            }).sort((a, b) => a.label.localeCompare(b.label, en ? 'en' : 'ar', { sensitivity: 'base' }));
+          });
+        }
+        cityCatalog = await cityCatalogPromise;
+        if (renderVersion !== cityRenderVersion || panel.hidden)
+          return;
+        const term = searchText(search.value.trim());
+        cityMatches = term ? cityCatalog.filter(city => city.search.includes(term)) : cityCatalog;
+        cityShown = 0;
+        list.replaceChildren();
+        if (!cityMatches.length) {
+          const empty = document.createElement('div');
+          empty.className = 'admin-select-empty';
+          empty.textContent = words.empty;
+          list.append(empty);
+          return;
+        }
+        appendCityBatch();
+      } catch {
+        if (renderVersion !== cityRenderVersion || panel.hidden)
+          return;
+        list.replaceChildren();
+        const error = document.createElement('div');
+        error.className = 'admin-select-empty';
+        error.textContent = en ? 'Could not load cities. Please try again.' : 'تعذر تحميل المدن، حاول مرة أخرى.';
+        list.append(error);
+        cityCatalogPromise = null;
+      }
+    }
     function renderOptions() {
+      if (lazyCities) {
+        renderCityOptions();
+        return;
+      }
       list.replaceChildren();
       Array.from(select.children || []).forEach(node => {
         if (node instanceof HTMLOptGroupElement) {
@@ -244,19 +349,12 @@
         // Selects populated by scripts may change after initial page load.
         // Rebuild before opening so search always sees the current options.
         renderOptions();
-        if (hotelSearchSelect) {
-          const spaceBelow = window.innerHeight - trigger.getBoundingClientRect().bottom;
-          if (spaceBelow < 220)
-            trigger.scrollIntoView({ block: 'center', behavior: 'auto' });
-        }
-        startPortalPositioning();
         panel.hidden = false;
         wrapper.classList.add('is-open');
         wrapper.dataset.open = 'true';
         trigger.setAttribute('aria-expanded', 'true');
         search.value = '';
         filterOptions();
-        positionPortaledPanel();
         search.focus();
       } else {
         close();
@@ -269,7 +367,11 @@
           trigger.click();
       }
     });
-    search.addEventListener('input', filterOptions);
+    search.addEventListener('input', () => lazyCities ? renderCityOptions() : filterOptions());
+    list.addEventListener('scroll', () => {
+      if (lazyCities && cityShown < cityMatches.length && list.scrollTop + list.clientHeight >= list.scrollHeight - 40)
+        appendCityBatch();
+    });
     search.addEventListener('keydown', event => {
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -297,12 +399,13 @@
       }
     });
     wrapper.addEventListener('focusout', () => setTimeout(() => {
-      if (!wrapper.contains(document.activeElement) && !panel.contains(document.activeElement))
+      if (!wrapper.contains(document.activeElement))
         close();
     }, 0));
     select.addEventListener('change', sync);
     select.form?.addEventListener('reset', () => setTimeout(sync, 0));
-    renderOptions();
+    if (!lazyCities)
+      renderOptions();
   }
   function enhanceAll(root = document) {
     if (root instanceof HTMLSelectElement)

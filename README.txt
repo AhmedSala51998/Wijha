@@ -1,8 +1,11 @@
-Home page departure city list update
+Home page city picker update
 
-Extract the files in this archive into the Laravel project root and allow the existing file to be overwritten.
+Extract the files in this archive into the Laravel project root and allow the existing files to be overwritten.
 
-Changed file:
-app/Services/SitePagesService.php
+This update:
+- Defers loading the airport catalogue until the home page departure-city list is opened.
+- Renders 40 cities at a time and appends another batch as the list is scrolled.
+- Uses the existing Arabic city names and provides Arabic-script fallback names where the catalogue has no Arabic label. English names remain searchable.
+- Removes thousands of eager-rendered city options from the home page HTML.
 
-The departure city list now includes airport entries whose Arabic label is empty, using the available city name as a fallback. Arabic labels remain preferred when present; English pages use the English city name where available.
+No database migration is required.

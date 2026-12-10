@@ -359,13 +359,9 @@ final class SitePagesService
             ->orderByRaw('city_from, city_to, id')
             ->get()
             ->map(static fn (object $row): array => (array) $row)->all();
-        $plannerOrigins = [];
         $plannerRoutes = [];
         foreach ($plannerOffers as $plannerOffer) {
             $origin = trim((string) $plannerOffer['city_from']);
-            if ($origin !== '') {
-                $plannerOrigins[$origin] = true;
-            }
             $plannerRoutes[] = [
                 'from' => $origin,
                 'to' => (string) $plannerOffer['city_to'],
@@ -373,33 +369,10 @@ final class SitePagesService
                 'offer' => $plannerOffer,
             ];
         }
-        $plannerCityLabels = [];
-        $plannerAirportFile = public_path('assets/airports.json');
-        $plannerAirportData = is_readable($plannerAirportFile) ? json_decode((string) file_get_contents($plannerAirportFile), true) : [];
-        foreach (is_array($plannerAirportData) ? $plannerAirportData : [] as $airport) {
-            $city = trim((string) ($airport['ar'] ?? ''));
-            if ($city === '') {
-                $city = trim((string) ($airport['city'] ?? ''));
-            }
-            if ($city === '') {
-                continue;
-            }
-            $plannerOrigins[$city] = true;
-            $englishCity = trim((string) ($airport['city'] ?? ''));
-            $plannerCityLabels[$city] = $plannerEn && $englishCity !== '' ? $englishCity : $city;
-        }
-        foreach (array_keys($plannerOrigins) as $city) {
-            $plannerCityLabels[$city] ??= $city;
-        }
-        asort($plannerCityLabels, SORT_NATURAL | SORT_FLAG_CASE);
         $pageData['shell-4'] = [
             'plannerEn' => $plannerEn ?? null,
             'siteContextService' => $this->siteContextService,
         ];
-        foreach ($plannerCityLabels as $origin => $originLabel) {
-            $pageData['origin-label-rows8'][] = ['origin' => $origin ?? null, 'originLabel' => $originLabel ??
-                null];
-        }
         $pageData['planner-result-summary'] = ['plannerEn' => $plannerEn ?? null];
         foreach ($plannerRoutes as $route) {
             $pageData['route-rows9'][] = [

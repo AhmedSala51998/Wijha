@@ -20,6 +20,6 @@
         <div class="planner-content">
             <form data-trip-planner class="planner-form">
                 <label>{!! $plannerEn ? 'Departing from' : 'هتسافر منين؟' !!}
-                    <select name="origin">
+                    <select name="origin" data-lazy-cities="true" data-city-catalog="/assets/airports.json">
                         <option value="">{!! $plannerEn ? 'All departure cities' : 'كل مدن المغادرة' !!}
                         </option>
