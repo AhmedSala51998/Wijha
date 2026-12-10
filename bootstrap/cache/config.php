@@ -802,7 +802,7 @@
   array (
     'tabby' => 
     array (
-      'enabled' => false,
+      'enabled' => true,
       'base_url' => 'https://api.tabby.sa',
       'secret_key' => '',
       'merchant_code' => '',
@@ -811,7 +811,7 @@
     ),
     'tamara' => 
     array (
-      'enabled' => false,
+      'enabled' => true,
       'base_url' => 'https://api-sandbox.tamara.co',
       'api_token' => '',
       'notification_token' => '',
