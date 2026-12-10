@@ -182,6 +182,269 @@
     border-color: #cbd5e1;
 }
 
+/* Checkout payment choices: compact brand cards with bounded logo sizing. */
+#payment-form .payment-methods {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    align-items: stretch;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+#payment-form .payment-option {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 20px 72px minmax(0, 1fr);
+    align-items: center;
+    min-width: 0;
+    min-height: 86px;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #dbe6eb;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #fff, #f7fafb);
+    box-shadow: 0 5px 18px #12364a0a;
+    color: #16384a;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+#payment-form .payment-option:hover {
+    transform: translateY(-1px);
+    border-color: #91b6c2;
+    box-shadow: 0 9px 24px #12364a12;
+}
+
+#payment-form .payment-option:has(input:checked) {
+    border-color: #d99b38;
+    background: linear-gradient(145deg, #fffdf8, #fff8e9);
+    box-shadow: 0 0 0 3px #dfa94120, 0 9px 24px #12364a10;
+}
+
+#payment-form .payment-option input {
+    width: 18px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    margin: 0;
+    accent-color: #d99931;
+}
+
+#payment-form .payment-option > span:last-child {
+    min-width: 0;
+}
+
+#payment-form .payment-option strong {
+    color: #15384b;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+#payment-form .payment-option small {
+    color: #6d828d;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+#payment-form .payment-symbol.payment-brand {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 72px !important;
+    min-width: 72px !important;
+    max-width: 72px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 5px !important;
+    overflow: hidden;
+    border: 1px solid #e2e9ed;
+    border-radius: 10px;
+    background: #fff;
+}
+
+#payment-form .payment-brand img {
+    display: block;
+    width: 100% !important;
+    max-width: 62px !important;
+    height: 30px !important;
+    max-height: 30px !important;
+    object-fit: contain;
+}
+
+#payment-form .payment-generic-icon {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 7px;
+    color: #0b607b;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+/* Footer payment row follows the Wijha navy and amber visual identity. */
+.footer-payment-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-block: 0 24px;
+    padding-block: 20px;
+    border-top: 1px solid #ffffff20;
+    border-bottom: 1px solid #ffffff20;
+}
+
+.footer-payment-copy {
+    display: grid;
+    gap: 5px;
+    flex: 0 0 auto;
+}
+
+.footer-payment-copy > span {
+    color: #ffca70;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .12em;
+}
+
+.footer-payment-copy > strong {
+    color: #f5fafc;
+    font-size: 13px;
+}
+
+.footer-payment-brands {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.footer-payment-brand {
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    min-width: 90px;
+    height: 48px;
+    padding: 8px 13px;
+    border: 1px solid #ffffff24;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 5px 16px #06182722;
+}
+
+.footer-payment-brand img {
+    display: block;
+    width: auto !important;
+    max-width: 84px !important;
+    height: 30px !important;
+    max-height: 30px !important;
+    object-fit: contain;
+}
+
+.footer-payment-wordmark {
+    color: #12384b;
+    font-size: 13px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    #payment-form .payment-methods {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #payment-form .payment-option {
+        grid-template-columns: 18px minmax(0, 1fr);
+        gap: 8px 10px;
+        min-height: 96px;
+        padding: 12px;
+    }
+
+    #payment-form .payment-symbol.payment-brand {
+        grid-column: 2;
+        grid-row: 1;
+        width: 72px !important;
+        min-width: 72px !important;
+        height: 38px !important;
+    }
+
+    #payment-form .payment-option > span:last-child {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    #payment-form .payment-option input {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: start;
+        margin-top: 10px;
+    }
+
+    .footer-payment-strip {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .footer-payment-brands {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .footer-payment-brand {
+        min-width: 78px;
+        height: 43px;
+        padding: 6px 10px;
+    }
+}
+
+[data-theme="dark"] #payment-form .payment-option {
+    border-color: #355365;
+    background: linear-gradient(145deg, #102f41, #0c2939);
+    box-shadow: none;
+    color: #eaf4f7;
+}
+
+[data-theme="dark"] #payment-form .payment-option:has(input:checked) {
+    border-color: #e2ad55;
+    background: linear-gradient(145deg, #173d50, #123447);
+    box-shadow: 0 0 0 3px #e0a43c24;
+}
+
+[data-theme="dark"] #payment-form .payment-option strong,
+[data-theme="dark"] #payment-form .payment-option small {
+    color: #f2f7f9;
+}
+
+[data-theme="dark"] #payment-form .payment-symbol.payment-brand {
+    border-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none;
+}
+
+[data-theme="dark"] #payment-form .payment-brand img {
+    filter: brightness(0) invert(1) !important;
+}
+
+[data-theme="dark"] #payment-form .payment-generic-icon {
+    background: transparent;
+    color: #fff;
+}
+
+[data-theme="dark"] .footer-payment-brand {
+    border-color: #ffffff24;
+    background: #ffffff0a;
+    box-shadow: none;
+}
+
+[data-theme="dark"] .footer-payment-brand img {
+    filter: brightness(0) invert(1) !important;
+}
+
+[data-theme="dark"] .footer-payment-wordmark {
+    color: #fff;
+}
+
 .notification-list {
     display: grid;
     gap: 16px;

@@ -117,40 +117,27 @@
             </a>
         </div>
     </div>
-    <section class="shell footer-payments" aria-label="{{ $lang === 'en' ? 'Payment methods' : 'وسائل الدفع' }}">
-        <div class="footer-payments-heading">
-            <div>
-                <span class="footer-payments-kicker">{{ $lang === 'en' ? 'SECURE CHECKOUT' : 'دفع آمن ومرن' }}</span>
-                <h3>{{ $lang === 'en' ? 'Payment methods' : 'طرق الدفع' }}</h3>
+    @php($footerPaymentMethods = app(\App\Services\PaymentMethodCatalogService::class)->enabled())
+    @if(count($footerPaymentMethods))
+        <section class="shell footer-payment-strip" aria-label="{{ $lang === 'en' ? 'Available payment methods' : 'وسائل الدفع المتاحة' }}">
+            <div class="footer-payment-copy">
+                <span>{{ $lang === 'en' ? 'PAYMENT OPTIONS' : 'وسائل الدفع' }}</span>
+                <strong>{{ $lang === 'en' ? 'Choose the way that suits you' : 'طرق دفع تناسبك' }}</strong>
             </div>
-            <p>{{ $lang === 'en' ? 'Choose a bank card or an installment provider at checkout.' : 'اختر البطاقة البنكية أو مزود التقسيط المناسب عند إتمام الحجز.' }}</p>
-        </div>
-        <div class="footer-payment-brands" role="list">
-            <span class="footer-payment-brand footer-payment-card-brand" role="listitem" aria-label="Mada">
-                <img src="{{ asset('assets/payment-logos/mada.svg') }}" alt="Mada">
-            </span>
-            <span class="footer-payment-brand footer-payment-card-brand" role="listitem" aria-label="Visa">
-                <img src="{{ asset('assets/payment-logos/visa.png') }}" alt="Visa">
-            </span>
-            <span class="footer-payment-brand footer-payment-card-brand footer-payment-mastercard" role="listitem" aria-label="Mastercard">
-                <svg viewBox="0 0 56 36" aria-hidden="true"><circle cx="22" cy="18" r="14"/><circle cx="34" cy="18" r="14"/></svg>
-                <span>mastercard</span>
-            </span>
-            <span class="footer-payment-brand footer-payment-bnpl" role="listitem" aria-label="Tabby">
-                <img src="{{ asset('assets/payment-logos/tabby.svg') }}" alt="Tabby">
-            </span>
-            <span class="footer-payment-brand footer-payment-bnpl" role="listitem" aria-label="Tamara">
-                <img src="{{ asset('assets/payment-logos/tamara.svg') }}" alt="Tamara">
-            </span>
-            <span class="footer-payment-brand footer-payment-bnpl footer-payment-wordmark footer-payment-emkan" role="listitem" aria-label="Emkan">
-                <strong>EMKAN</strong><small>إمكان</small>
-            </span>
-            <span class="footer-payment-brand footer-payment-bnpl footer-payment-wordmark footer-payment-quara" role="listitem" aria-label="Quara Finance">
-                <strong>QUARA</strong><small>FINANCE</small>
-            </span>
-        </div>
-        <p class="footer-payment-note">{{ $lang === 'en' ? 'Installment options are subject to provider eligibility and merchant activation.' : 'خيارات التقسيط تخضع لموافقة المزود وتفعيل حساب التاجر.' }}</p>
-    </section>
+            <div class="footer-payment-brands">
+                @foreach($footerPaymentMethods as $footerPaymentMethod)
+                    @php($footerPaymentIcon = match ($footerPaymentMethod['icon'] ?? '') { 'visa' => 'visa.png', 'tabby' => 'tabby.svg', 'tamara' => 'tamara.svg', default => null })
+                    <span class="footer-payment-brand" aria-label="{{ $lang === 'en' ? $footerPaymentMethod['name_en'] : $footerPaymentMethod['name_ar'] }}">
+                        @if($footerPaymentIcon)
+                            <img src="/assets/payment-logos/{{ $footerPaymentIcon }}" alt="{{ $lang === 'en' ? $footerPaymentMethod['name_en'] : $footerPaymentMethod['name_ar'] }}" width="76" height="34" loading="lazy">
+                        @else
+                            <span class="footer-payment-wordmark">{{ $lang === 'en' ? $footerPaymentMethod['name_en'] : $footerPaymentMethod['name_ar'] }}</span>
+                        @endif
+                    </span>
+                @endforeach
+            </div>
+        </section>
+    @endif
     <div class="shell footer-bottom">
         <span>© {!! date('Y') !!} وجهة. جميع الحقوق محفوظة.
         </span>

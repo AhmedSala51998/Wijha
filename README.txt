@@ -1,11 +1,7 @@
-Home page city picker update
+Wijha payment brand design update
 
-Extract the files in this archive into the Laravel project root and allow the existing files to be overwritten.
+Extract the files in this archive into the Laravel project root and allow existing files to be overwritten.
 
-This update:
-- Defers loading the airport catalogue until the home page departure-city list is opened.
-- Renders 40 cities at a time and appends another batch as the list is scrolled.
-- Uses the existing Arabic city names and provides Arabic-script fallback names where the catalogue has no Arabic label. English names remain searchable.
-- Removes thousands of eager-rendered city options from the home page HTML.
+This update adds a compact payment-method strip to the site footer using currently enabled payment methods, and restyles checkout payment choices as responsive brand cards. In dark mode, the logos themselves become white while their cards remain transparent/dark. In light mode, original logo colors remain visible on light cards. It also restores the home departure-city default text and keeps the city list lazy-loaded in batches.
 
 No database migration is required.

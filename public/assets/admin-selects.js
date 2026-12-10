@@ -404,7 +404,9 @@
     }, 0));
     select.addEventListener('change', sync);
     select.form?.addEventListener('reset', () => setTimeout(sync, 0));
-    if (!lazyCities)
+    if (lazyCities)
+      sync();
+    else
       renderOptions();
   }
   function enhanceAll(root = document) {

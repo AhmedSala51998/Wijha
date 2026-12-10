@@ -28,6 +28,6 @@
 @else()
     <script src="/assets/admin-date-picker.js?v=8" defer>
     </script>
-    <script src="/assets/admin-selects.js?v=7&amp;rev=lazy-city-catalog-1" defer>
+    <script src="/assets/admin-selects.js?v=8&amp;rev=lazy-city-catalog-2" defer>
     </script>
 @endif()
