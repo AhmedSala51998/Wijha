@@ -377,12 +377,16 @@ final class SitePagesService
         $plannerAirportFile = public_path('assets/airports.json');
         $plannerAirportData = is_readable($plannerAirportFile) ? json_decode((string) file_get_contents($plannerAirportFile), true) : [];
         foreach (is_array($plannerAirportData) ? $plannerAirportData : [] as $airport) {
-            $city = trim((string) ($airport['ar'] ?? $airport['city'] ?? ''));
+            $city = trim((string) ($airport['ar'] ?? ''));
+            if ($city === '') {
+                $city = trim((string) ($airport['city'] ?? ''));
+            }
             if ($city === '') {
                 continue;
             }
             $plannerOrigins[$city] = true;
-            $plannerCityLabels[$city] = $plannerEn ? (string) ($airport['city'] ?? $city) : $city;
+            $englishCity = trim((string) ($airport['city'] ?? ''));
+            $plannerCityLabels[$city] = $plannerEn && $englishCity !== '' ? $englishCity : $city;
         }
         foreach (array_keys($plannerOrigins) as $city) {
             $plannerCityLabels[$city] ??= $city;

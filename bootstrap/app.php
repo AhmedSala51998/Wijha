@@ -1,5 +1,6 @@
 <?php
 
+use App\Console\Commands\CaptureInstallmentBooking;
 use App\Console\Commands\ImportSettings;
 use App\Console\Commands\DepreciateFixedAssets;
 use Illuminate\Console\Scheduling\Schedule;
@@ -40,7 +41,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->render(static fn (Throwable $error, Request $request) => (new PortalErrorRenderer)($error,
             $request));
     })
-    ->withCommands([TravelWorker::class, ImportSettings::class, DepreciateFixedAssets::class, \App\Console\Commands\TranslateCatalog::class])
+    ->withCommands([TravelWorker::class, ImportSettings::class, DepreciateFixedAssets::class,
+        CaptureInstallmentBooking::class, \App\Console\Commands\TranslateCatalog::class])
     ->withSchedule(static function (Schedule $schedule): void {
         $schedule->command('travel:work')->everyMinute()->withoutOverlapping();
         $schedule->command('accounting:depreciate-assets')->monthlyOn(1, '01:10')->withoutOverlapping();

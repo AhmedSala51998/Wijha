@@ -49,7 +49,7 @@
 
         @if($booking['status'] === 'pending_payment')
             <div class="wijha-payment-method-picker" role="group" aria-label="{{ $isEnglish ? 'Choose a payment method' : 'اختر طريقة الدفع' }}">
-                <button class="wijha-payment-method is-active" type="button" aria-pressed="true">
+                <button class="wijha-payment-method {{ $moyasarConfigured ? 'is-active' : 'is-disabled' }}" type="button" @if(!$moyasarConfigured) disabled aria-disabled="true" @else aria-pressed="true" @endif>
                     <span class="wijha-payment-method-symbol wijha-card-method-logos" aria-label="{{ $isEnglish ? 'Mada, Visa and Mastercard' : 'مدى وفيزا وماستركارد' }}">
                         <img class="wijha-mada-mini" src="{{ asset('assets/payment-logos/mada.svg') }}" alt="Mada">
                         <img src="{{ asset('assets/payment-logos/visa.png') }}" alt="Visa">
@@ -59,24 +59,41 @@
                         <strong>{{ $isEnglish ? 'Bank card' : 'بطاقة بنكية' }}</strong>
                         <small>{{ $isEnglish ? 'Mada · Visa · Mastercard' : 'مدى · Visa · Mastercard' }}</small>
                     </span>
-                    <span class="wijha-payment-method-status">{{ $isEnglish ? 'Available' : 'متاح' }}</span>
+                    <span class="wijha-payment-method-status">{{ $moyasarConfigured ? ($isEnglish ? 'Available' : 'متاح') : ($isEnglish ? 'Unavailable' : 'غير مفعّل') }}</span>
                 </button>
-                <button class="wijha-payment-method is-disabled" type="button" disabled aria-disabled="true">
+                <form class="wijha-installment-option" method="post" action="{{ url('/payment/installment/tabby') }}">
+                    <input type="hidden" name="csrf" value="{{ $siteContextService->csrf() }}">
+                    <input type="hidden" name="ref" value="{{ $booking['reference_code'] }}">
+                    <button class="wijha-payment-method {{ $tabbyConfigured ? '' : 'is-disabled' }}" type="submit" @if(!$tabbyConfigured) disabled aria-disabled="true" @endif>
                     <span class="wijha-payment-method-brand wijha-brand-tabby"><img src="{{ asset('assets/payment-logos/tabby.svg') }}" alt="Tabby"></span>
                     <span class="wijha-payment-method-copy">
                         <strong>{{ $isEnglish ? 'Pay in installments' : 'التقسيط عبر تابي' }}</strong>
                         <small>{{ $isEnglish ? 'Installments at checkout' : 'قسّط دفعتك عند الدفع' }}</small>
                     </span>
-                    <span class="wijha-payment-method-status">{{ $isEnglish ? 'Coming soon' : 'قريبًا' }}</span>
-                </button>
-                <button class="wijha-payment-method is-disabled" type="button" disabled aria-disabled="true">
+                    <span class="wijha-payment-method-status">{{ $tabbyConfigured ? ($isEnglish ? 'Continue' : 'متاح') : ($isEnglish ? 'Not configured' : 'غير مفعّل') }}</span>
+                    </button>
+                    @if($tabbyConfigured)
+                        <div class="wijha-installment-address" dir="{{ $isEnglish ? 'ltr' : 'rtl' }}">
+                            <label><span>{{ $isEnglish ? 'City' : 'المدينة' }}</span><input name="tabby_city" maxlength="100" required autocomplete="address-level2" placeholder="{{ $isEnglish ? 'City' : 'مثال: الرياض' }}"></label>
+                            <label><span>{{ $isEnglish ? 'Street / building address' : 'الشارع / عنوان المبنى' }}</span><input name="tabby_address" maxlength="180" required autocomplete="street-address" placeholder="{{ $isEnglish ? 'Street and building' : 'اسم الشارع ورقم المبنى' }}"></label>
+                            <label><span>{{ $isEnglish ? 'Postal code' : 'الرمز البريدي' }}</span><input name="tabby_zip" maxlength="20" required autocomplete="postal-code" inputmode="numeric"></label>
+                            <small>{{ $isEnglish ? 'Tabby requires a delivery address for this digital booking. Enter your real billing/contact address.' : 'تحتاج تابي إلى عنوان للفوترة لهذا الحجز الرقمي. أدخل عنوانك الحقيقي.' }}</small>
+                        </div>
+                    @endif
+                </form>
+                @php($tamaraAvailable = $tamaraConfigured && ($booking['kind'] ?? '') === 'flight')
+                <form class="wijha-installment-option" method="post" action="{{ url('/payment/installment/tamara') }}">
+                    <input type="hidden" name="csrf" value="{{ $siteContextService->csrf() }}">
+                    <input type="hidden" name="ref" value="{{ $booking['reference_code'] }}">
+                    <button class="wijha-payment-method {{ $tamaraAvailable ? '' : 'is-disabled' }}" type="submit" @if(!$tamaraAvailable) disabled aria-disabled="true" @endif>
                     <span class="wijha-payment-method-brand wijha-brand-tamara"><img src="{{ asset('assets/payment-logos/tamara.svg') }}" alt="Tamara"></span>
                     <span class="wijha-payment-method-copy">
                         <strong>{{ $isEnglish ? 'Pay in installments' : 'التقسيط عبر تمارا' }}</strong>
                         <small>{{ $isEnglish ? 'Split your payment' : 'قسّط دفعتك عند الدفع' }}</small>
                     </span>
-                    <span class="wijha-payment-method-status">{{ $isEnglish ? 'Coming soon' : 'قريبًا' }}</span>
-                </button>
+                    <span class="wijha-payment-method-status">{{ $tamaraAvailable ? ($isEnglish ? 'Continue' : 'متاح') : ($isEnglish ? 'Not configured' : 'غير مفعّل') }}</span>
+                    </button>
+                </form>
             </div>
         @endif
 

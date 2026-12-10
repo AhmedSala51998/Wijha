@@ -20,6 +20,7 @@ final class BookingPaymentService
         private readonly PortalLayoutService $portalLayoutService,
         private readonly SiteContextService $siteContextService,
         private readonly PaymentMethodCatalogService $paymentMethods,
+        private readonly InstallmentPaymentService $installmentPayments,
         private readonly TravelDiscountsService $travelDiscountsService,
         private readonly BookingLifecycleService $bookingLifecycleService,
         private readonly FlightScheduleService $flightScheduleService,
@@ -98,6 +99,8 @@ final class BookingPaymentService
             'language' => $this->siteContextService->currentLanguage(),
             'moyasarConfigured' => $moyasarConfigured,
             'moyasarSetupReason' => $moyasarSetupReason,
+            'tabbyConfigured' => $this->installmentPayments->available('tabby'),
+            'tamaraConfigured' => $this->installmentPayments->available('tamara'),
             'paymentHoldSeconds' => $paymentHoldSeconds,
             'paymentHoldExpiredUrl' => ($b['kind'] ?? '') === 'flight'
                 ? $this->flightSearchUrl($b)

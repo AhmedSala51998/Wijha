@@ -375,6 +375,25 @@
     background: #1e4960
 }
 
+:root[data-theme="dark"] .footer-payment-brand {
+    background: #ffffff08;
+    border-color: #ffffff20;
+    color: #f4f8fa
+}
+
+:root[data-theme="dark"] .footer-payment-brand img {
+    filter: brightness(0) invert(1)
+}
+
+:root[data-theme="dark"] .footer-payment-mastercard svg circle {
+    fill: #fff
+}
+
+:root[data-theme="dark"] .footer-payment-note,
+:root[data-theme="dark"] .footer-payments-heading p {
+    color: #a8bfcc
+}
+
 :root[data-theme="dark"] ::selection {
     background: #ffbf5d;
     color: #102f42

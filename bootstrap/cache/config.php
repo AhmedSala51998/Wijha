@@ -798,6 +798,28 @@
     ),
     'rehash_on_login' => false,
   ),
+  'installment_payments' => 
+  array (
+    'tabby' => 
+    array (
+      'enabled' => false,
+      'base_url' => 'https://api.tabby.sa',
+      'secret_key' => '',
+      'merchant_code' => '',
+      'webhook_header' => 'X-Wijha-Tabby-Webhook',
+      'webhook_secret' => '',
+    ),
+    'tamara' => 
+    array (
+      'enabled' => false,
+      'base_url' => 'https://api-sandbox.tamara.co',
+      'api_token' => '',
+      'notification_token' => '',
+      'payment_type' => '',
+      'instalments' => '',
+      'checkout_expiry_minutes' => 30,
+    ),
+  ),
   'integrations' => 
   array (
     'http' => 

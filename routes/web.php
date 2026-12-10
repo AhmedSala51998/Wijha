@@ -85,6 +85,18 @@ Route::get('/payment/return', [PaymentController::class, 'paymentReturn'])
 Route::post('/webhooks/moyasar', [PaymentController::class, 'moyasarWebhook'])
     ->name('site.webhooks.moyasar');
 
+Route::post('/payment/installment/{provider}', [PaymentController::class, 'startInstallment'])
+    ->where('provider', 'tabby|tamara')->name('site.payment.installment.start');
+
+Route::get('/payment/installment-return/{provider}', [PaymentController::class, 'installmentReturn'])
+    ->where('provider', 'tabby|tamara')->name('site.payment.installment.return');
+
+Route::post('/webhooks/tabby', [PaymentController::class, 'tabbyWebhook'])
+    ->name('site.webhooks.tabby');
+
+Route::post('/webhooks/tamara', [PaymentController::class, 'tamaraWebhook'])
+    ->name('site.webhooks.tamara');
+
 Route::match(['GET', 'POST'], '/confirmation', [DocumentController::class, 'confirmation'])
     ->name('site.confirmation');
 

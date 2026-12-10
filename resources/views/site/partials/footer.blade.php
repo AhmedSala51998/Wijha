@@ -117,6 +117,40 @@
             </a>
         </div>
     </div>
+    <section class="shell footer-payments" aria-label="{{ $lang === 'en' ? 'Payment methods' : 'وسائل الدفع' }}">
+        <div class="footer-payments-heading">
+            <div>
+                <span class="footer-payments-kicker">{{ $lang === 'en' ? 'SECURE CHECKOUT' : 'دفع آمن ومرن' }}</span>
+                <h3>{{ $lang === 'en' ? 'Payment methods' : 'طرق الدفع' }}</h3>
+            </div>
+            <p>{{ $lang === 'en' ? 'Choose a bank card or an installment provider at checkout.' : 'اختر البطاقة البنكية أو مزود التقسيط المناسب عند إتمام الحجز.' }}</p>
+        </div>
+        <div class="footer-payment-brands" role="list">
+            <span class="footer-payment-brand footer-payment-card-brand" role="listitem" aria-label="Mada">
+                <img src="{{ asset('assets/payment-logos/mada.svg') }}" alt="Mada">
+            </span>
+            <span class="footer-payment-brand footer-payment-card-brand" role="listitem" aria-label="Visa">
+                <img src="{{ asset('assets/payment-logos/visa.png') }}" alt="Visa">
+            </span>
+            <span class="footer-payment-brand footer-payment-card-brand footer-payment-mastercard" role="listitem" aria-label="Mastercard">
+                <svg viewBox="0 0 56 36" aria-hidden="true"><circle cx="22" cy="18" r="14"/><circle cx="34" cy="18" r="14"/></svg>
+                <span>mastercard</span>
+            </span>
+            <span class="footer-payment-brand footer-payment-bnpl" role="listitem" aria-label="Tabby">
+                <img src="{{ asset('assets/payment-logos/tabby.svg') }}" alt="Tabby">
+            </span>
+            <span class="footer-payment-brand footer-payment-bnpl" role="listitem" aria-label="Tamara">
+                <img src="{{ asset('assets/payment-logos/tamara.svg') }}" alt="Tamara">
+            </span>
+            <span class="footer-payment-brand footer-payment-bnpl footer-payment-wordmark footer-payment-emkan" role="listitem" aria-label="Emkan">
+                <strong>EMKAN</strong><small>إمكان</small>
+            </span>
+            <span class="footer-payment-brand footer-payment-bnpl footer-payment-wordmark footer-payment-quara" role="listitem" aria-label="Quara Finance">
+                <strong>QUARA</strong><small>FINANCE</small>
+            </span>
+        </div>
+        <p class="footer-payment-note">{{ $lang === 'en' ? 'Installment options are subject to provider eligibility and merchant activation.' : 'خيارات التقسيط تخضع لموافقة المزود وتفعيل حساب التاجر.' }}</p>
+    </section>
     <div class="shell footer-bottom">
         <span>© {!! date('Y') !!} وجهة. جميع الحقوق محفوظة.
         </span>
