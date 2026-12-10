@@ -1,1 +1,0 @@
-<label><input type="checkbox" name="depart_slot" value="<?php echo $slot; ?>"><span><?php echo e($label); ?></span></label><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-search/flights-search/label.blade.php ENDPATH**/ ?>

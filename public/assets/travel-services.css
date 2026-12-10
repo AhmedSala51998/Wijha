@@ -323,9 +323,11 @@
     box-sizing: border-box;
     display: grid;
     place-items: center;
-    min-width: 90px;
-    height: 48px;
-    padding: 8px 13px;
+    flex: 0 0 76px;
+    width: 76px;
+    min-width: 76px;
+    height: 42px;
+    padding: 5px 7px;
     border: 1px solid #ffffff24;
     border-radius: 12px;
     background: #ffffff;
@@ -335,10 +337,25 @@
 .footer-payment-brand img {
     display: block;
     width: auto !important;
-    max-width: 84px !important;
-    height: 30px !important;
-    max-height: 30px !important;
+    max-width: 64px !important;
+    height: 28px !important;
+    max-height: 28px !important;
     object-fit: contain;
+}
+
+.footer-payment-amex {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 28px;
+}
+
+.footer-payment-amex img {
+    display: block;
+}
+
+.footer-payment-amex-dark {
+    display: none !important;
 }
 
 .footer-payment-wordmark {
@@ -392,9 +409,11 @@
     }
 
     .footer-payment-brand {
-        min-width: 78px;
-        height: 43px;
-        padding: 6px 10px;
+        flex-basis: 68px;
+        width: 68px;
+        min-width: 68px;
+        height: 40px;
+        padding: 4px;
     }
 }
 
@@ -437,12 +456,17 @@
     box-shadow: none;
 }
 
-[data-theme="dark"] .footer-payment-brand img {
+[data-theme="dark"] .footer-payment-brand img:not(.footer-payment-amex-dark) {
     filter: brightness(0) invert(1) !important;
 }
 
-[data-theme="dark"] .footer-payment-wordmark {
-    color: #fff;
+[data-theme="dark"] .footer-payment-amex-light {
+    display: none !important;
+}
+
+[data-theme="dark"] .footer-payment-amex-dark {
+    display: block !important;
+    filter: none !important;
 }
 
 .notification-list {

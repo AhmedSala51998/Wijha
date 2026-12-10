@@ -1,1 +1,0 @@
-<details><summary><?php echo e($en ? $item[1] : $item[0]); ?><svg class="home-faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5.5 7.5 4.5 4.5 4.5-4.5"/></svg></summary><p><?php echo e($en ? $item[3] : $item[2]); ?></p></details><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/site-pages/home-discover/home-faq-chevron.blade.php ENDPATH**/ ?>

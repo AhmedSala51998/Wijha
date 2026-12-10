@@ -1,1 +1,0 @@
-</div><h3>الوصول <?php echo $to !== '' ? 'إلى ' . $siteContextService->h($to) : ''; ?></h3><div class="time-filter-grid" data-time-filter="arrival"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-search/flights-search/time-filter-grid.blade.php ENDPATH**/ ?>

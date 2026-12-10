@@ -1,1 +1,0 @@
-<button class="hero-dot<?php echo $i === 0 ? ' is-active' : ''; ?>" type="button"  aria-label="<?php echo $heroEn ? 'Slide ' : 'الشريحة '; ?><?php echo $i + 1; ?>"  aria-current="<?php echo $i === 0 ? 'true' : 'false'; ?>" data-slide="<?php echo $i; ?>"></button><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/site-pages/show-home/hero-dot.blade.php ENDPATH**/ ?>

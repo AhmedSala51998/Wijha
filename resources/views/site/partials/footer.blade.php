@@ -117,27 +117,35 @@
             </a>
         </div>
     </div>
-    @php($footerPaymentMethods = app(\App\Services\PaymentMethodCatalogService::class)->enabled())
-    @if(count($footerPaymentMethods))
-        <section class="shell footer-payment-strip" aria-label="{{ $lang === 'en' ? 'Available payment methods' : 'وسائل الدفع المتاحة' }}">
-            <div class="footer-payment-copy">
-                <span>{{ $lang === 'en' ? 'PAYMENT OPTIONS' : 'وسائل الدفع' }}</span>
-                <strong>{{ $lang === 'en' ? 'Choose the way that suits you' : 'طرق دفع تناسبك' }}</strong>
-            </div>
-            <div class="footer-payment-brands">
-                @foreach($footerPaymentMethods as $footerPaymentMethod)
-                    @php($footerPaymentIcon = match ($footerPaymentMethod['icon'] ?? '') { 'visa' => 'visa.png', 'tabby' => 'tabby.svg', 'tamara' => 'tamara.svg', default => null })
-                    <span class="footer-payment-brand" aria-label="{{ $lang === 'en' ? $footerPaymentMethod['name_en'] : $footerPaymentMethod['name_ar'] }}">
-                        @if($footerPaymentIcon)
-                            <img src="/assets/payment-logos/{{ $footerPaymentIcon }}" alt="{{ $lang === 'en' ? $footerPaymentMethod['name_en'] : $footerPaymentMethod['name_ar'] }}" width="76" height="34" loading="lazy">
-                        @else
-                            <span class="footer-payment-wordmark">{{ $lang === 'en' ? $footerPaymentMethod['name_en'] : $footerPaymentMethod['name_ar'] }}</span>
-                        @endif
-                    </span>
-                @endforeach
-            </div>
-        </section>
-    @endif
+    <section class="shell footer-payment-strip" aria-label="{{ $lang === 'en' ? 'Available payment methods' : 'وسائل الدفع المتاحة' }}">
+        <div class="footer-payment-copy">
+            <span>{{ $lang === 'en' ? 'PAYMENT OPTIONS' : 'وسائل الدفع' }}</span>
+            <strong>{{ $lang === 'en' ? 'Choose the way that suits you' : 'طرق دفع تناسبك' }}</strong>
+        </div>
+        <div class="footer-payment-brands">
+            <span class="footer-payment-brand" aria-label="Visa">
+                <img src="/assets/payment-logos/visa.png" alt="Visa" width="76" height="34" loading="lazy">
+            </span>
+            <span class="footer-payment-brand" aria-label="Tabby">
+                <img src="/assets/payment-logos/tabby.svg" alt="Tabby" width="76" height="34" loading="lazy">
+            </span>
+            <span class="footer-payment-brand" aria-label="Tamara">
+                <img src="/assets/payment-logos/tamara.svg" alt="Tamara" width="76" height="34" loading="lazy">
+            </span>
+            <span class="footer-payment-brand" aria-label="mada">
+                <img src="/assets/payment-logos/mada.svg" alt="mada" width="76" height="26" loading="lazy">
+            </span>
+            <span class="footer-payment-brand" aria-label="Mastercard">
+                <img src="/assets/payment-logos/mastercard.svg" alt="Mastercard" width="64" height="40" loading="lazy">
+            </span>
+            <span class="footer-payment-brand" aria-label="American Express">
+                <picture class="footer-payment-amex">
+                    <img class="footer-payment-amex-light" src="/assets/payment-logos/amex.svg" alt="American Express" width="64" height="52" loading="lazy">
+                    <img class="footer-payment-amex-dark" src="/assets/payment-logos/amex-white.svg" alt="" width="64" height="14" loading="lazy" aria-hidden="true">
+                </picture>
+            </span>
+        </div>
+    </section>
     <div class="shell footer-bottom">
         <span>© {!! date('Y') !!} وجهة. جميع الحقوق محفوظة.
         </span>

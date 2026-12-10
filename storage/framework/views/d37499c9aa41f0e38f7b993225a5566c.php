@@ -1,1 +1,0 @@
-<?php echo $__env->make('shared.flight-meals.meal-checkout.out', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></section><script src="/assets/meals.js" defer></script><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/flight-meals/meal-checkout/script.blade.php ENDPATH**/ ?>

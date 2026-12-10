@@ -1,1 +1,0 @@
-[2026-12-09 13:19:32] production.ERROR: Moyasar intent request failed {"message":"cURL error 60: SSL certificate OpenSSL verify result: unable to get local issuer certificate (20) (see https://curl.se/libcurl/c/libcurl-errors.html) for https://api.moyasar.com/v1/payment_intents"} 

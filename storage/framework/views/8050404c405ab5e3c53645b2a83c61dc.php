@@ -1,1 +1,0 @@
-<?php echo $__env->make('shared.flight-meals.booked-meal-summary.out', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></div><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/flight-meals/booked-meal-summary/content-2.blade.php ENDPATH**/ ?>

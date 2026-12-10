@@ -1,1 +1,0 @@
-<a href="<?php echo e($link); ?>" target="_blank" rel="noopener noreferrer"  aria-label="<?php echo e($label); ?>"><?php echo $travelBookingService->socialIcon($type); ?></a><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/portal-layout/page/content.blade.php ENDPATH**/ ?>

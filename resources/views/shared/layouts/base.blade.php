@@ -16,7 +16,7 @@
         <link rel="stylesheet" href="/assets/style.css?v=20261122-hotel-icon">
         <link rel="stylesheet" href="/assets/dark-mode.css">
         <link rel="stylesheet" href="/assets/journey.css">
-        <link rel="stylesheet" href="/assets/travel-services.css?v=payment-brands-2">
+        <link rel="stylesheet" href="/assets/travel-services.css?v=payment-brands-4">
         <link rel="stylesheet" href="/assets/account.css?v=20261201-booking-carrier-contrast">
         <link rel="stylesheet" href="/assets/flight-connections.css">
         <link rel="stylesheet" href="/assets/public-refresh.css?v=38">
@@ -61,6 +61,8 @@
         @yield('content')
     </main>
     @yield('footer')
+    <script src="/assets/checkout-phone.js?v=20261210-phone-picker-repair-1" defer>
+    </script>
     <script src="/assets/admin-time-picker.js?v=6">
     </script>
     @include('shared.layouts.theme')

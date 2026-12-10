@@ -1,7 +1,7 @@
-Wijha payment brand design update
+Wijha payment footer and picker repair
 
-Extract the files in this archive into the Laravel project root and allow existing files to be overwritten.
+Extract the files in this archive into the Laravel project root and allow the existing files to be overwritten.
 
-This update adds a compact payment-method strip to the site footer using currently enabled payment methods, and restyles checkout payment choices as responsive brand cards. In dark mode, the logos themselves become white while their cards remain transparent/dark. In light mode, original logo colors remain visible on light cards. It also restores the home departure-city default text and keeps the city list lazy-loaded in batches.
+The footer displays all six payment marks as logo image files. Mada, Mastercard, and American Express are SVG assets. The dark-mode American Express wordmark uses a transparent white SVG, while the other marks are rendered monochrome white by CSS. The update also keeps the restored footer markup, home departure-city placeholder, and booking phone country-picker script.
 
 No database migration is required.

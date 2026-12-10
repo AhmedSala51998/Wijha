@@ -1,1 +1,0 @@
-<path d="M14 3v11.8a4.5 4.5 0 1 1-4.5-4.5M14 3c.7 3.3 2.6 5 6 5.4"/><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/travel-booking/social-icon/path-2.blade.php ENDPATH**/ ?>
