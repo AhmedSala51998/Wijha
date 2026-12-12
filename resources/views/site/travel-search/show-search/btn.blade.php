@@ -5,6 +5,7 @@
 <button class="btn">{!! $bookingLifecycleService->text('travel.show_results') !!}
 </button>
 </form>
+<script src="/assets/flight-search-controls.js?v=6" defer></script>
 <script>(()=>{const 
     form=document.getElementById('results-filters'),kind=document.getElementById('filter-kind');function 
     sync(){for(const box of form.querySelectorAll('[data-filter]')){const 

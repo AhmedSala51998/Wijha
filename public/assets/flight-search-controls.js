@@ -144,6 +144,11 @@
   window.wijhaBindAirports = scope => {
     scope.querySelectorAll(("input[name=\"from\"],input[name=\"to\"],input[name=\"leg_from[]\"],"
       + "input[name=\"leg_to[]\"]")).forEach(input => {
+      // The results page also has generic and hotel city filters. Only its
+      // flight departure/arrival controls use the airport catalogue.
+      if (input.closest('#results-filters')
+        && !input.closest('#results-filters [data-filter="flight"]'))
+        return;
       if (input.dataset.airportPicker)
         return;
       input.dataset.airportPicker = '1';

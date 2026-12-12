@@ -9542,6 +9542,62 @@ body.public-site #results-filters [hidden] {
     display: none !important;
 }
 
+body.public-site #results-filters .airport-combobox {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+body.public-site #results-filters .airport-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    inset-inline: 0;
+    z-index: 1000;
+    min-width: min(320px, 100%);
+    max-height: 320px;
+    overflow: auto;
+    padding: 8px;
+    background: var(--public-surface, #fff);
+    color: var(--public-text, #18394a);
+    border: 1px solid var(--public-line, #d2e1e8);
+    border-radius: 12px;
+    box-shadow: 0 14px 32px #061a3030;
+    text-align: start;
+}
+
+body.public-site #results-filters .airport-result {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    text-align: start;
+    font: inherit;
+    cursor: pointer;
+}
+
+body.public-site #results-filters .airport-result strong,
+body.public-site #results-filters .airport-result small {
+    display: block;
+}
+
+body.public-site #results-filters .airport-result strong {
+    font-size: 13px;
+}
+
+body.public-site #results-filters .airport-result small {
+    margin-top: 3px;
+    color: var(--public-muted, #688398);
+    font-size: 11px;
+}
+
+body.public-site #results-filters .airport-result:hover,
+body.public-site #results-filters .airport-result[aria-selected="true"] {
+    background: var(--public-soft, #eff6f9);
+}
+
 @media (max-width: 1100px) {
     body.public-site #results-filters {
         grid-template-columns: minmax(150px, .9fr) minmax(0, 2.1fr) !important;
