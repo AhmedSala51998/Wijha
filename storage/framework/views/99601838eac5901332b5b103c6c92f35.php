@@ -1,0 +1,1 @@
+</div></section><?php echo "\n"; ?><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/site-pages/home-discover/content.blade.php ENDPATH**/ ?>

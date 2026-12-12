@@ -1,0 +1,1 @@
+<label><?php echo e($bookingLifecycleService->serviceText(...$label)); ?><input type="date" name="<?php echo $key; ?>" required min="<?php echo date("Y-m-d"); ?>"  value="<?php echo e($input[$key] ?? ""); ?>"></label><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotels/hotel-search-controls/label.blade.php ENDPATH**/ ?>
