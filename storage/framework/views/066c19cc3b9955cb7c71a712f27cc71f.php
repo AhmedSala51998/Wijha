@@ -1,1 +1,0 @@
-<?php if(isset($sections['admin-login-page'])): ?><?php echo $__env->make('admin.access.login-page.admin-login-page', $sections['admin-login-page'], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php endif; ?><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/access/login-page/page-markup.blade.php ENDPATH**/ ?>

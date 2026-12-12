@@ -1,1 +1,0 @@
-<div class="booked-meals"><p><strong><?php echo $bookingLifecycleService->text('travel.meals'); ?></strong><?php echo e($flightMealPolicy($leg['fare'] ?? [])); ?></p><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/flight-meals/booked-meal-summary/booked-meals.blade.php ENDPATH**/ ?>

@@ -1,1 +1,0 @@
-</div></section><script src="/assets/journey.js" defer></script><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/account-ui/account-shell-close/script.blade.php ENDPATH**/ ?>

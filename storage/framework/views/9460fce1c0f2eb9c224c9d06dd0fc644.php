@@ -1,1 +1,0 @@
-</div><button class="flight-link"  type="button" data-add-leg <?php echo $trip === 'multi' ? '' : 'hidden'; ?>>+ إضافة رحلة</button><?php echo "\n"; ?></div><?php echo "\n"; ?><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/site-pages/flight-search-controls/flight-link.blade.php ENDPATH**/ ?>

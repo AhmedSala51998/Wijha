@@ -1,1 +1,0 @@
-<a href="<?php echo e($siteContextService->url($path, $query)); ?>"<?php echo $number === $current ? '  aria-current="page"' : ''; ?>><?php echo $number; ?></a><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/travel-booking/pagination/content.blade.php ENDPATH**/ ?>

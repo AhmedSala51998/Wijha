@@ -1,1 +1,0 @@
-<div class="seat-meter" role="meter" aria-label="نسبة المقاعد المتاحة" aria-valuemin="0"  aria-valuemax="<?php echo $capacity; ?>" aria-valuenow="<?php echo $left; ?>"><span style="width:<?php echo round($left / $capacity * 100); ?>%"></span></div><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/travel-booking/seat-badge/seat-meter.blade.php ENDPATH**/ ?>

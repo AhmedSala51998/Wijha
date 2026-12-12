@@ -1,1 +1,0 @@
-<p><span><?php echo $label; ?><?php echo $key === "tax" && !empty($quote["tax_included"]) ? " (مشمولة)" : ""; ?></span><strong><?php echo $travelBookingService->money($quote[$key] ?? 0); ?></strong></p><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotel-enhancements/hotel-price-breakdown/span.blade.php ENDPATH**/ ?>

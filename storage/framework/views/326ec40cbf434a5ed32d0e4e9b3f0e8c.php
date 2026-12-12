@@ -1,1 +1,0 @@
-<option  value="<?php echo $n; ?>" <?php echo $n === $searchGuests ? 'selected' : ''; ?>><?php echo $n; ?> <?php echo $bookingLifecycleService->serviceText($n === 1 ? 'ضيف' : 'ضيوف', $n === 1 ? 'guest' : 'guests'); ?></option><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-search/show-search/option.blade.php ENDPATH**/ ?>

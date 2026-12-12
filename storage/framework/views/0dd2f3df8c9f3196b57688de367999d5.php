@@ -1,1 +1,0 @@
-<option  value="<?php echo $v; ?>" <?php echo $bookingStatus === $v ? 'selected' : ''; ?>><?php echo $bookingLifecycleService->serviceText(...$label); ?></option><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/customer-account/account-bookings/option.blade.php ENDPATH**/ ?>

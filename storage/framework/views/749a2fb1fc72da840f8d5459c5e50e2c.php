@@ -1,1 +1,0 @@
-</div><div class="shell hero-controls"><div class="hero-dots" role="group" aria-label="<?php echo $heroEn ? 'Choose slide' : 'اختر الشريحة'; ?>"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/site-pages/show-home/shell.blade.php ENDPATH**/ ?>

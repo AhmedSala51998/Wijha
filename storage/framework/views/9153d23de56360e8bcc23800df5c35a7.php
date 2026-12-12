@@ -1,1 +1,0 @@
-<path d="M4 19V5M4 19h17M8 16v-4m5 4V8m5 8v-6"/><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/tools/admin-icon/path-4.blade.php ENDPATH**/ ?>

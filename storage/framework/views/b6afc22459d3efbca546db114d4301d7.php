@@ -1,1 +1,0 @@
-<?php if($adminToolsService->adminCan($adminToolsService->adminTabPermission($target))): ?><a class="btn secondary"  href="/admin/<?php echo e($target); ?>"><?php echo $adminToolsService->adminIcon($icon); ?><span><?php echo e($label); ?></span></a><?php endif; ?><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/change-status/admin-render/btn.blade.php ENDPATH**/ ?>

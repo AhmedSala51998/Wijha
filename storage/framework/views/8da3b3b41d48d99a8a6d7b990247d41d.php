@@ -1,1 +1,0 @@
-<details class="hotel-nightly"><summary>السعر لكل ليلة</summary><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotel-enhancements/hotel-nightly-details/hotel-nightly.blade.php ENDPATH**/ ?>

@@ -1,1 +1,0 @@
-<nav class="pagination" aria-label="<?php echo $en ? 'Result pages' : 'صفحات النتائج'; ?>"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/travel-booking/pagination/pagination.blade.php ENDPATH**/ ?>

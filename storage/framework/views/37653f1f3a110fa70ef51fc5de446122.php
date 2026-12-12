@@ -1,1 +1,0 @@
-<div class="admin-menu-group"><span class="admin-menu-caption"><?php echo $label; ?></span><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/tools/admin-navigation/admin-menu-group.blade.php ENDPATH**/ ?>

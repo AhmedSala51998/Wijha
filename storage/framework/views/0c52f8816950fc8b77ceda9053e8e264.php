@@ -1,1 +1,0 @@
-<label class="hotel-meal-filter"><?php echo e($bookingLifecycleService->text('travel.meals_094810')); ?><select name="meal_plan"><option value=""><?php echo e($bookingLifecycleService->text('travel.all_meal_plans')); ?></option><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotel-enhancements/hotel-advanced-filters/label.blade.php ENDPATH**/ ?>

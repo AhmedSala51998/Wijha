@@ -1,1 +1,0 @@
-<div data-flight-lazy></div><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-search/flight-result-card/div.blade.php ENDPATH**/ ?>

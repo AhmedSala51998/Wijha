@@ -1,1 +1,0 @@
-<p><?php echo e($hotelMealLabel($d, !empty($room['breakfast']))); ?></p><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotel-enhancements/hotel-room-features/content-4.blade.php ENDPATH**/ ?>

@@ -1,1 +1,0 @@
-<?php echo $__env->make('site.travel-hotels.mixed-hotel-dispatch.page', ['page' => $sections['page']], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-hotels/mixed-hotel-dispatch/html.blade.php ENDPATH**/ ?>

@@ -1,1 +1,0 @@
-<option  value="<?php echo $key; ?>" <?php echo ($input["meal_plan"] ?? "") === $key ? "selected" : ""; ?>><?php echo e($bookingLifecycleService->serviceText(...$label)); ?></option><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotel-enhancements/hotel-advanced-filters/option.blade.php ENDPATH**/ ?>

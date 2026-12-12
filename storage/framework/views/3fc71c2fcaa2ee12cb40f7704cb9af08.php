@@ -1,1 +1,0 @@
-</div></section><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/change-status/admin-render/content-2.blade.php ENDPATH**/ ?>

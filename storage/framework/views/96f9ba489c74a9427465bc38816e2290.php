@@ -1,1 +1,0 @@
-<option value="<?php echo $qty; ?>" <?php echo ($selected[$i][$field] ?? 0) === $qty ? "selected" : ""; ?>><?php echo $qty; ?></option><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/baggage-checkout/baggage-checkout/option.blade.php ENDPATH**/ ?>

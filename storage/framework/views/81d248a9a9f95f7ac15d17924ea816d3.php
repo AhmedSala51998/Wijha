@@ -1,1 +1,0 @@
-<div class="list"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-search/show-search/list.blade.php ENDPATH**/ ?>

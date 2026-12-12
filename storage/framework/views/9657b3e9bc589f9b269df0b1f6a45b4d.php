@@ -1,1 +1,0 @@
-</div></section><?php echo "\n"; ?><script src="/assets/home-planner.js" defer></script><?php echo "\n"; ?><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/site-pages/home-planner/script.blade.php ENDPATH**/ ?>
