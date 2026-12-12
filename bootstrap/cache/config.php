@@ -992,6 +992,16 @@
     'currency' => 'SAR',
     'enabled' => true,
   ),
+  'passport_ocr' => 
+  array (
+    'provider' => 'open_source',
+    'local' => 
+    array (
+      'url' => 'http://127.0.0.1:8098/ocr',
+      'token' => '',
+      'timeout' => 150,
+    ),
+  ),
   'permission' => 
   array (
     'models' => 

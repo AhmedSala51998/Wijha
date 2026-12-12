@@ -256,6 +256,7 @@ final class BookingCheckoutService
             'selectedDate' => $selectedDate ?? null,
             'selectedEnd' => $selectedEnd ?? null,
             'selectedGuests' => $selectedGuests ?? 1,
+            'flightBookingPlan' => $flightBookingPlan ?? [],
             'flightTravelers' => $flightBookingPlan['travelers'] ?? [],
         ];
         if ($o['kind'] === 'hotel') {
@@ -270,6 +271,7 @@ final class BookingCheckoutService
         }
         $pageData['muted'] = [
             'o' => $o ?? null,
+            'isEnglish' => app()->getLocale() === 'en',
             'baggageCheckoutService' => $this->baggageCheckoutService,
             'flightBookingPlan' => $flightBookingPlan ?? null,
             'flightMealsService' => $this->flightMealsService,
@@ -434,11 +436,15 @@ final class BookingCheckoutService
                     break;
                 }
                 if (! is_string($issuer)
-                    || ! in_array($issuer, ['OTHER', 'USA', 'CHN'], true)) {
+                    || (! in_array($issuer, ['OTHER', 'USA', 'CHN'], true)
+                        && ! preg_match('/^[A-Z]{3}$/D', $issuer))) {
                     $errs[] = 'اختر جهة إصدار الجواز للمسافر '.($i + 1);
                     break;
                 }
-                $passportError = is_string($passport) ? $this->travelBookingService->passportFormatError($passport, $issuer) : 'رقم الجواز غير مكتمل.';
+                $formatIssuer = in_array($issuer, ['USA', 'CHN'], true) ? $issuer : 'OTHER';
+                $passportError = is_string($passport)
+                    ? $this->travelBookingService->passportFormatError($passport, $formatIssuer)
+                    : 'رقم الجواز غير مكتمل.';
                 if ($passportError !== null) {
                     $errs[] = 'المسافر '.($i + 1).': '.$passportError;
                     break;

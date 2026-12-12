@@ -18,7 +18,7 @@
     صيغة رقم الجواز والتواريخ فقط، ولا يمكن التأكد من أن الجواز حقيقي أو ' . 'مقبول للسفر. لا تدخل بيانات 
     حقيقية في نسخة تجريبية عامة.' !!}
 </p>
-<div id="passengers">
+<div id="passengers" data-passport-language="{{ $isEnglish ? 'en' : 'ar' }}">
 </div>
 @if($o['kind'] === 'flight'){!! $baggageCheckoutService->baggageCheckout($flightBookingPlan) !!}{!! 
     $flightMealsService->mealCheckout($flightBookingPlan) !!}

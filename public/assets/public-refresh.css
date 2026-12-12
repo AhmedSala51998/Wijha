@@ -6465,6 +6465,237 @@ body.public-site .result-end .btn {
     }
 }
 
+/* Passport upload and local MRZ reading in traveler checkout cards. */
+body.public-site .passport-upload-card {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--public-line);
+    border-radius: 16px;
+    background: var(--public-soft);
+}
+
+body.public-site .passport-upload-trigger {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    gap: 13px;
+    min-height: 74px;
+    padding: 13px 15px;
+    border: 1px dashed #6b9aad;
+    border-radius: 13px;
+    background: var(--public-surface);
+    color: var(--public-ink);
+    cursor: pointer;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+body.public-site .passport-upload-trigger:hover {
+    border-color: #1186a2;
+    box-shadow: 0 8px 22px #0b617018;
+    transform: translateY(-1px);
+}
+
+body.public-site .passport-upload-trigger:focus-within {
+    outline: 3px solid #1596b533;
+    outline-offset: 2px;
+}
+
+body.public-site .passport-upload-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 12px;
+    background: #e5f3f7;
+    color: #087b98;
+}
+
+body.public-site .passport-upload-icon svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+}
+
+body.public-site .passport-upload-copy {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+}
+
+body.public-site .passport-upload-copy strong {
+    color: var(--public-ink);
+    font-size: 14px;
+}
+
+body.public-site .passport-upload-copy small,
+body.public-site .passport-upload-privacy {
+    color: var(--public-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+body.public-site .passport-upload-action {
+    flex: 0 0 auto;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: #0d7894;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+body.public-site .flight-checkout-form .passport-upload-trigger input[type=file] {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+body.public-site .passport-upload-privacy {
+    margin: 9px 2px 0;
+}
+
+body.public-site .passport-cloud-consent {
+    display: flex !important;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 12px 2px 0;
+    color: var(--public-ink);
+    font-size: 12px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+body.public-site .passport-cloud-consent input {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    margin: 1px 0 0;
+    accent-color: #0d7894;
+}
+
+body.public-site .passport-upload-preview {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 12px;
+    padding: 11px;
+    border: 1px solid var(--public-line);
+    border-radius: 12px;
+    background: var(--public-surface);
+}
+
+body.public-site .passport-upload-preview[hidden] {
+    display: none;
+}
+
+body.public-site .passport-upload-preview img {
+    display: block;
+    width: 112px;
+    height: 78px;
+    flex: 0 0 112px;
+    border: 1px solid var(--public-line);
+    border-radius: 8px;
+    background: var(--public-soft);
+    object-fit: contain;
+}
+
+body.public-site .passport-upload-preview iframe[data-passport-preview] {
+    display: block;
+    width: min(100%, 520px);
+    height: 340px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff;
+}
+
+body.public-site .passport-upload-result {
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+    min-width: 0;
+}
+
+body.public-site .passport-upload-result [data-passport-status] {
+    color: var(--public-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+body.public-site .passport-upload-result [data-passport-status].is-success {
+    color: #137649;
+}
+
+body.public-site .passport-upload-result [data-passport-status].is-error {
+    color: #b3453f;
+}
+
+body.public-site .passport-upload-clear {
+    padding: 6px 10px;
+    border: 1px solid var(--public-line);
+    border-radius: 9px;
+    background: var(--public-soft);
+    color: var(--public-ink);
+    font: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+:root[data-theme=dark] body.public-site .passport-upload-card,
+:root[data-theme=dark] body.public-site .passport-upload-preview {
+    border-color: var(--public-line);
+    background: #102f40;
+}
+
+:root[data-theme=dark] body.public-site .passport-upload-trigger,
+:root[data-theme=dark] body.public-site .passport-upload-preview img {
+    border-color: #436274;
+    background: #17394a;
+}
+
+:root[data-theme=dark] body.public-site .passport-upload-preview iframe[data-passport-preview] {
+    background: #182a35;
+}
+
+:root[data-theme=dark] body.public-site .passport-upload-icon {
+    background: #1e4a5b;
+    color: #92d5e5;
+}
+
+:root[data-theme=dark] body.public-site .passport-upload-result [data-passport-status].is-success {
+    color: #8ad9ad;
+}
+
+:root[data-theme=dark] body.public-site .passport-upload-result [data-passport-status].is-error {
+    color: #ffaaa3;
+}
+
+@media(max-width:560px) {
+    body.public-site .passport-upload-card {
+        padding: 10px;
+    }
+    body.public-site .passport-upload-trigger {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    body.public-site .passport-upload-action {
+        margin-inline-start: 52px;
+    }
+    body.public-site .passport-upload-preview img {
+        width: 86px;
+        height: 66px;
+        flex-basis: 86px;
+    }
+}
+
 /* Account sign-out is a deliberate secondary action, not a plain text link. */
 body.public-site .account-sidebar .account-signout {
     display: flex;
@@ -9032,5 +9263,215 @@ body.public-site .flight-checkout-summary .seat-availability.sold .seat-meter sp
     body.public-site .flight-checkout-summary .seat-aircraft {
         white-space: normal;
         text-align: center;
+    }
+}
+
+/* Full-screen passport preview with zoom and drag controls. */
+body.public-site .passport-upload-preview img[data-passport-preview] {
+    cursor: zoom-in;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+body.public-site .passport-upload-preview img[data-passport-preview]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px #07354a22;
+}
+body.public-site .passport-upload-result {
+    flex: 1 1 auto;
+}
+body.public-site .passport-upload-open,
+body.public-site .passport-upload-clear {
+    min-height: 36px;
+    padding: 7px 11px;
+    border: 1px solid var(--public-line);
+    border-radius: 10px;
+    background: var(--public-soft);
+    color: var(--public-ink);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+body.public-site .passport-upload-open {
+    border-color: #137f99;
+    background: #e8f5f8;
+    color: #096980;
+}
+body.public-site .passport-upload-open:hover,
+body.public-site .passport-upload-clear:hover {
+    transform: translateY(-1px);
+    border-color: #137f99;
+}
+body.public-site dialog.passport-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: transparent;
+    color: var(--public-ink);
+}
+body.public-site dialog.passport-lightbox::backdrop {
+    background: rgb(3 15 23 / 84%);
+    backdrop-filter: blur(5px);
+}
+body.public-site .passport-lightbox-shell {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    padding: clamp(12px, 2vw, 24px);
+    background: #f6fafc;
+}
+body.public-site .passport-lightbox-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 54px;
+    padding: 9px 12px 9px 18px;
+    border: 1px solid var(--public-line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px #0a35430d;
+}
+body.public-site .passport-lightbox-toolbar > strong {
+    color: #123e52;
+    font-size: 15px;
+}
+body.public-site .passport-lightbox-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+body.public-site .passport-lightbox-actions button {
+    min-width: 38px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #d4e2e9;
+    border-radius: 10px;
+    background: #f5f9fb;
+    color: #173e52;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+}
+body.public-site .passport-lightbox-actions button:hover {
+    border-color: #14819b;
+    background: #eaf6f8;
+}
+body.public-site .passport-lightbox-actions output {
+    min-width: 48px;
+    color: #466779;
+    font-size: 12px;
+    text-align: center;
+}
+body.public-site .passport-lightbox-actions .passport-lightbox-close {
+    min-width: 40px;
+    margin-inline-start: 5px;
+    background: #fff4f1;
+    color: #a43d34;
+    font-size: 23px;
+}
+body.public-site .passport-lightbox-stage {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #d7e4ea;
+    border-radius: 18px;
+    background: #eaf1f5;
+    cursor: grab;
+    touch-action: none;
+}
+body.public-site .passport-lightbox-stage:active {
+    cursor: grabbing;
+}
+body.public-site .passport-lightbox-stage [data-lightbox-media] {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    transform-origin: center center;
+    user-select: none;
+}
+body.public-site .passport-lightbox-stage img[data-lightbox-media] {
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+body.public-site .passport-lightbox-stage iframe[data-lightbox-media] {
+    width: min(96%, 1400px);
+    height: min(96%, 1200px);
+    border: 0;
+    border-radius: 10px;
+    background: #fff;
+}
+body.public-site .passport-lightbox-hint {
+    margin: 0;
+    color: var(--public-muted);
+    font-size: 12px;
+    text-align: center;
+}
+:root[data-theme=dark] body.public-site .passport-upload-open {
+    border-color: #34798a;
+    background: #173d4b;
+    color: #b6e8f1;
+}
+:root[data-theme=dark] body.public-site dialog.passport-lightbox .passport-lightbox-shell {
+    background: #091c28;
+}
+:root[data-theme=dark] body.public-site .passport-lightbox-toolbar {
+    border-color: #294656;
+    background: #102a39;
+}
+:root[data-theme=dark] body.public-site .passport-lightbox-toolbar > strong,
+:root[data-theme=dark] body.public-site .passport-lightbox-actions button {
+    color: #e3f0f5;
+}
+:root[data-theme=dark] body.public-site .passport-lightbox-actions button {
+    border-color: #345566;
+    background: #173645;
+}
+:root[data-theme=dark] body.public-site .passport-lightbox-actions output {
+    color: #a6c0cb;
+}
+:root[data-theme=dark] body.public-site .passport-lightbox-stage {
+    border-color: #294656;
+    background: #06141e;
+}
+@media(max-width:600px) {
+    body.public-site .passport-lightbox-shell {
+        gap: 8px;
+        padding: 8px;
+    }
+    body.public-site .passport-lightbox-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+    }
+    body.public-site .passport-lightbox-actions {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 5px;
+    }
+    body.public-site .passport-lightbox-actions button {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 8px;
+    }
+    body.public-site .passport-lightbox-actions .passport-lightbox-close {
+        margin-inline-start: auto;
+    }
+    body.public-site .passport-upload-preview {
+        align-items: flex-start;
     }
 }

@@ -1,0 +1,1 @@
+<?php if(!$latest): ?><p class="admin-dashboard-empty">لا توجد حجوزات بعد.</p><?php endif; ?></div></section><div class="admin-dashboard-shortcuts"><span>اختصارات سريعة</span><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/change-status/admin-render/admin-dashboard-empty.blade.php ENDPATH**/ ?>

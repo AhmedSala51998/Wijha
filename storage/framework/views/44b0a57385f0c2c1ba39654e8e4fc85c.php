@@ -1,0 +1,1 @@
+<path d="m3 11 18-8-8 18-2-8zM11 13l-5 5"/><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/tools/admin-icon/path-10.blade.php ENDPATH**/ ?>

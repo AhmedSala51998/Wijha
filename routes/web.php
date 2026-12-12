@@ -43,6 +43,7 @@ Route::match(['GET', 'POST'], '/cancel-booking', [BookingController::class, 'can
 Route::match(['GET', 'POST'], '/checkout', [BookingController::class, 'checkout'])
     ->name('site.checkout');
 
+
 Route::match(['GET', 'POST'], '/create', [BookingController::class, 'create'])
     ->name('site.create');
 

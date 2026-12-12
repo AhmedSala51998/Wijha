@@ -58,15 +58,28 @@
                     </small>
                     <script type="application/json" data-phone-countries>@json($phoneCountries)</script>
                 </div>
-                <label>{!! $o['kind'] === 'hotel' ? 'تاريخ الوصول' : 'تاريخ السفر' !!}
-                    <input required type="date" name="travel_date" min="{!! date('Y-m-d') !!}" 
-                        value="{{ $old['travel_date'] ?? $selectedDate }}" {!! $o['kind'] === 'flight' ? 
-                        'readonly' : '' !!}>
+                <label>{{ $o['kind'] === 'hotel'
+                    ? ($isEnglish ? 'Check-in date' : 'تاريخ الوصول')
+                    : ($isEnglish ? 'Travel date' : 'تاريخ السفر') }}
+                    <input required type="date" name="travel_date" min="{!! date('Y-m-d') !!}"
+                        value="{{ $old['travel_date'] ?? $selectedDate }}"
+                        @if($o['kind'] === 'flight')
+                            data-flight-date-search
+                            data-search-url="{{ $siteContextService->url('/search') }}"
+                            data-routes="{{ json_encode($flightBookingPlan['routes'] ?? [], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) }}"
+                            data-trip="{{ $flightBookingPlan['trip'] ?? 'oneway' }}"
+                            data-adults="{{ $flightTravelers['adults'] ?? 1 }}"
+                            data-children="{{ $flightTravelers['children'] ?? 0 }}"
+                            data-infants="{{ $flightTravelers['infants'] ?? 0 }}"
+                            data-cabin="{{ $flightTravelers['cabin'] ?? 'economy' }}"
+                            data-direct="{{ !empty($flightBookingPlan['direct']) ? '1' : '0' }}"
+                            data-baggage="{{ !empty($flightBookingPlan['baggage']) ? '1' : '0' }}"
+                        @endif>
                     @if($o['kind'] === 'flight')
                         <small class="checkout-guest-change-hint">
                             {{ $isEnglish
-                                ? 'To change the flight date, go back to search and select an available flight for the new date.'
-                                : 'لتغيير تاريخ الرحلة، ارجع للبحث واختر رحلة متاحة في التاريخ الجديد.' }}
+                                ? 'Choose another date to search this route again. Your traveler selection will be kept.'
+                                : 'اختر تاريخًا آخر لإعادة البحث عن الرحلات على نفس المسار وبنفس عدد المسافرين.' }}
                         </small>
                     @endif()
                 </label>

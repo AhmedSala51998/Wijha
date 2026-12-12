@@ -1,0 +1,1 @@
+<label class="flight-option airport-option"><input type="checkbox" name="depart_airport" value="<?php echo e($code); ?>"><span><?php echo e($name); ?></span><small><?php echo e($code); ?></small></label><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-search/flights-search/flight-option-2.blade.php ENDPATH**/ ?>

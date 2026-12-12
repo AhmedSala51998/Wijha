@@ -19,7 +19,7 @@
         <link rel="stylesheet" href="/assets/travel-services.css?v=payment-brands-4">
         <link rel="stylesheet" href="/assets/account.css?v=20261201-booking-carrier-contrast">
         <link rel="stylesheet" href="/assets/flight-connections.css">
-        <link rel="stylesheet" href="/assets/public-refresh.css?v=38">
+        <link rel="stylesheet" href="/assets/public-refresh.css?v=43">
         <link rel="stylesheet" href="/assets/admin-time-picker.css?v=4">
         <style>html,body{overflow-x:hidden!important;max-width:100%!important}
             html::-webkit-scrollbar:horizontal,body::-webkit-scrollbar:horizontal{display:none!important;

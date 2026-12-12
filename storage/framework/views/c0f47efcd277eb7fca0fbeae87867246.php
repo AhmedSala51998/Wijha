@@ -1,0 +1,1 @@
+<p class="muted">المبالغ تجريبية ولا تمثل تحصيلًا فعليًا.</p><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/change-status/admin-render/muted.blade.php ENDPATH**/ ?>
