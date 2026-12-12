@@ -9505,6 +9505,11 @@ body.public-site #results-filters .filter-fields[data-filter="hotel"] {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
 }
 
+/* The all-offers state has one destination field; let it use the full track. */
+body.public-site #results-filters .filter-fields[data-filter="all"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
 body.public-site #results-filters .filter-fields > label {
     min-width: 0;
 }
