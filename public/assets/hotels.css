@@ -525,6 +525,44 @@ html[dir="ltr"] .hotel-extra-filters select, html[dir="ltr"] .hotel-search-contr
     color: var(--wijha-text);
 }
 
+.hotel-photo-viewer .hotel-photo-close {
+    position: absolute;
+    inset-inline-end: 14px;
+    top: 14px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #ffffff80;
+    border-radius: 50%;
+    background: #0b3049e8;
+    color: #fff;
+    box-shadow: 0 5px 18px #0005;
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    transition: transform .18s ease, background .18s ease, color .18s ease;
+}
+
+.hotel-photo-viewer .hotel-photo-close svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+.hotel-photo-viewer .hotel-photo-close:hover {
+    transform: rotate(90deg);
+    border-color: var(--wijha-gold);
+    background: var(--wijha-gold);
+    color: var(--wijha-navy);
+}
+
+.hotel-photo-viewer .hotel-photo-close:focus-visible {
+    outline: 3px solid var(--wijha-gold);
+    outline-offset: 3px;
+}
+
 .hotel-map-link {
     display: inline-block;
     margin: 16px 0;

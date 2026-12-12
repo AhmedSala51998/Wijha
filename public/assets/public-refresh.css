@@ -9638,3 +9638,397 @@ body.public-site #results-filters .airport-result[aria-selected="true"] {
         grid-template-columns: minmax(0, 1fr) !important;
     }
 }
+
+/* Hotel search cards: image, stay information, and total price form one clear decision card. */
+body.public-site .hotel-search-page .hotel-card {
+    display: grid;
+    grid-template-columns: minmax(250px, 31%) minmax(0, 1fr) minmax(220px, 24%);
+    min-height: 244px;
+    margin-block: 16px;
+    overflow: hidden;
+    border: 1px solid var(--public-line);
+    border-radius: 22px;
+    background: var(--public-surface);
+    box-shadow: 0 12px 32px #0825380c;
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+body.public-site .hotel-search-page .hotel-card:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--public-accent) 42%, var(--public-line));
+    box-shadow: 0 18px 40px #08253818;
+}
+
+body.public-site .hotel-search-page .hotel-card-media {
+    position: relative;
+    display: block;
+    min-width: 0;
+    min-height: 244px;
+    overflow: hidden;
+    background: var(--public-soft);
+}
+
+body.public-site .hotel-search-page .hotel-card-media::after {
+    position: absolute;
+    inset: 45% 0 0;
+    content: "";
+    background: linear-gradient(180deg, transparent, #071b27a8);
+    opacity: .35;
+    pointer-events: none;
+}
+
+body.public-site .hotel-search-page .hotel-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 244px;
+    max-height: 330px;
+    object-fit: cover;
+    transition: transform .4s ease;
+}
+
+body.public-site .hotel-search-page .hotel-card:hover .hotel-card-media img {
+    transform: scale(1.04);
+}
+
+body.public-site .hotel-search-page .hotel-card-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 22px clamp(20px, 2.4vw, 30px);
+}
+
+body.public-site .hotel-search-page .hotel-card-topline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 28px;
+}
+
+body.public-site .hotel-search-page .hotel-demo-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 4px 11px;
+    border: 1px solid #f0dfc1;
+    border-radius: 999px;
+    background: #fff6e7;
+    color: #805717;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+body.public-site .hotel-search-page .hotel-stars {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #fff5df;
+    color: #a86d0d;
+    font-size: 13px;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+body.public-site .hotel-search-page .hotel-card h2 {
+    max-width: 100%;
+    margin: 0;
+    color: var(--public-ink);
+    font-size: clamp(21px, 1.8vw, 27px);
+    font-weight: 900;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+body.public-site .hotel-search-page .hotel-card-location {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: var(--public-accent);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+body.public-site .hotel-search-page .hotel-card-location svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+}
+
+body.public-site .hotel-search-page .hotel-card-description {
+    display: -webkit-box;
+    max-width: 62ch;
+    margin: 0;
+    overflow: hidden;
+    color: var(--public-muted);
+    font-size: 13px;
+    line-height: 1.75;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+body.public-site .hotel-search-page .hotel-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: auto 0 0;
+    padding-top: 3px;
+}
+
+body.public-site .hotel-search-page .hotel-tags span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 5px 10px;
+    border: 1px solid var(--public-line);
+    border-radius: 999px;
+    background: var(--public-soft);
+    color: var(--public-muted);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+body.public-site .hotel-search-page .hotel-card-price {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 22px;
+    border-inline-start: 1px solid var(--public-line);
+    background: var(--public-soft);
+}
+
+body.public-site .hotel-search-page .hotel-price-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--public-muted);
+}
+
+body.public-site .hotel-search-page .hotel-price-heading small {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+body.public-site .hotel-search-page .hotel-price-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    border: 1px solid var(--public-line);
+    border-radius: 10px;
+    background: var(--public-surface);
+    color: var(--public-accent);
+    font-size: 11px;
+    font-weight: 900;
+}
+
+body.public-site .hotel-search-page .hotel-price-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+body.public-site .hotel-search-page .hotel-price-total strong {
+    color: var(--public-ink);
+    font-size: clamp(24px, 2vw, 30px);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+body.public-site .hotel-search-page .hotel-price-total small {
+    color: var(--public-muted);
+    font-size: 11px;
+}
+
+body.public-site .hotel-search-page .hotel-card-price .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 2px;
+    padding-inline: 13px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--public-gold);
+    color: var(--public-navy);
+    font-size: 14px;
+    font-weight: 900;
+    box-shadow: 0 8px 18px #c8872426;
+    transition: transform .18s ease, filter .18s ease;
+}
+
+body.public-site .hotel-search-page .hotel-card-price .btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(.98);
+}
+
+body.public-site .hotel-search-page .hotel-card-price .btn span {
+    font-size: 18px;
+    line-height: 1;
+}
+
+:root[data-theme=dark] body.public-site .hotel-search-page .hotel-card {
+    border-color: var(--public-line);
+    background: var(--public-surface);
+    box-shadow: 0 16px 36px #0003;
+}
+
+:root[data-theme=dark] body.public-site .hotel-search-page .hotel-card-price {
+    border-color: var(--public-line);
+    background: #17384a;
+}
+
+:root[data-theme=dark] body.public-site .hotel-search-page .hotel-demo-badge,
+:root[data-theme=dark] body.public-site .hotel-search-page .hotel-stars {
+    border-color: #735b35;
+    background: #473a26;
+    color: #ffe0a9;
+}
+
+:root[data-theme=dark] body.public-site .hotel-search-page .hotel-tags span {
+    border-color: var(--public-line);
+    background: #1b4053;
+    color: var(--public-ink);
+}
+
+:root[data-theme=dark] body.public-site .hotel-search-page .hotel-price-icon {
+    border-color: var(--public-line);
+    background: #102d40;
+    color: #8de0eb;
+}
+
+@media (max-width: 900px) {
+    body.public-site .hotel-search-page .hotel-card {
+        grid-template-columns: minmax(190px, 35%) minmax(0, 1fr);
+    }
+
+    body.public-site .hotel-search-page .hotel-card-media {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    body.public-site .hotel-search-page .hotel-card-body {
+        grid-column: 2;
+        grid-row: 1;
+        padding: 19px;
+    }
+
+    body.public-site .hotel-search-page .hotel-card-price {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(160px, .8fr);
+        align-items: center;
+        padding: 15px 19px;
+        border-inline-start: 0;
+        border-top: 1px solid var(--public-line);
+    }
+}
+
+@media (max-width: 560px) {
+    body.public-site .hotel-search-page .hotel-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.public-site .hotel-search-page .hotel-card-media {
+        grid-column: 1;
+        grid-row: 1;
+        height: 205px;
+        min-height: 205px;
+    }
+
+    body.public-site .hotel-search-page .hotel-card-media img {
+        min-height: 0;
+        max-height: none;
+    }
+
+    body.public-site .hotel-search-page .hotel-card-body {
+        grid-column: 1;
+        grid-row: 2;
+        padding: 18px;
+    }
+
+    body.public-site .hotel-search-page .hotel-card-price {
+        grid-column: 1;
+        grid-row: 3;
+        display: flex;
+        padding: 16px 18px;
+        border-top: 1px solid var(--public-line);
+    }
+}
+
+/* Keep the flight price slider refinement while leaving flight result cards untouched. */
+body.public-site .flight-search-page input.flight-range[type="range"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 100%;
+    height: 22px;
+    padding: 0;
+    border: 0 !important;
+    outline: 0;
+    box-shadow: none !important;
+    background: transparent !important;
+    accent-color: var(--public-gold);
+    cursor: pointer;
+}
+
+body.public-site .flight-search-page input.flight-range[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--public-gold);
+    box-shadow: none;
+}
+
+body.public-site .flight-search-page input.flight-range[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -5px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--public-gold);
+    box-shadow: 0 0 0 3px var(--public-surface);
+}
+
+body.public-site .flight-search-page input.flight-range[type="range"]::-moz-range-track {
+    height: 8px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--public-gold);
+    box-shadow: none;
+}
+
+body.public-site .flight-search-page input.flight-range[type="range"]::-moz-range-progress {
+    height: 8px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--public-gold);
+}
+
+body.public-site .flight-search-page input.flight-range[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--public-gold);
+    box-shadow: 0 0 0 3px var(--public-surface);
+}
+
+body.public-site .flight-search-page input.flight-range[type="range"]:focus-visible {
+    outline: 2px solid var(--public-accent);
+    outline-offset: 4px;
+    border-radius: 999px;
+}

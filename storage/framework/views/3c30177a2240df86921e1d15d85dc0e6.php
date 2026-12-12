@@ -1,0 +1,1 @@
+<?php if(!$available): ?><div class="empty">لا توجد غرف متاحة تناسب اختياراتك.</div><?php endif; ?></div></section><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/hotels-pages/hotel-detail-page/empty.blade.php ENDPATH**/ ?>

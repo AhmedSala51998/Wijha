@@ -1,6 +1,6 @@
 {{-- @preserve-markup --}}
 @inject('catalog', 'App\Services\CatalogTranslations')
-<link rel="stylesheet" href="/assets/hotels.css">
+<link rel="stylesheet" href="/assets/hotels.css?v=hotel-photo-close-1">
 <section class="shell section hotel-detail-page">
     <div class="hotel-detail-heading">
         <a class="hotel-back-link" href="/search?kind=hotel">← عودة للفنادق

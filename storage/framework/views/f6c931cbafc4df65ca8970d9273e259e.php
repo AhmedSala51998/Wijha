@@ -1,0 +1,1 @@
+<p><?php echo e($night["date"]); ?> · <?php echo $travelBookingService->money($night["price"]); ?> × <?php echo $rooms; ?> غرفة</p><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotel-enhancements/hotel-nightly-details/content.blade.php ENDPATH**/ ?>

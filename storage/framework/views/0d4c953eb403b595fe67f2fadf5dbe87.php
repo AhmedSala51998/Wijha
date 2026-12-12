@@ -1,0 +1,1 @@
+<div class="hotel-room-features"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotel-enhancements/hotel-room-features/hotel-room-features.blade.php ENDPATH**/ ?>

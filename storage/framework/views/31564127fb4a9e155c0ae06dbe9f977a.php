@@ -1,0 +1,1 @@
+<p><?php echo $bookingLifecycleService->text('travel.no_published_guest_reviews_yet'); ?></p><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/travel-hotels/hotel-review-summary/content.blade.php ENDPATH**/ ?>

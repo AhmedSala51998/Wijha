@@ -1,0 +1,1 @@
+<div data-notification data-type="<?php echo e($pendingNoticeType ?? 'success'); ?>" role="<?php echo e(($pendingNoticeType ?? 'success') === 'error' ? 'alert' : 'status'); ?>"><?php echo e($pendingNotice); ?></div><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/portal-layout/page/div.blade.php ENDPATH**/ ?>
