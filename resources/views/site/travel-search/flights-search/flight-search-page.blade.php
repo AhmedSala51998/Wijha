@@ -1,5 +1,5 @@
 {{-- @preserve-markup --}}
-<link rel="stylesheet" href="/assets/flights.css?v=4">{!! "\n" !!}
+<link rel="stylesheet" href="/assets/flights.css?v=9">{!! "\n" !!}
 <section class="flight-search-page" data-plan="{{ $planToken }}" data-step="{!! $step !!}"
     data-results-url="{{ route('site.flight_results') }}" 
     data-refresh-url="{{ route('site.search', array_merge($input->query(), ['kind' => 'flight', 'refresh_flights' => 1])) }}"

@@ -812,9 +812,9 @@
     'tamara' => 
     array (
       'enabled' => true,
-      'base_url' => 'https://api-sandbox.tamara.co',
-      'api_token' => '',
-      'notification_token' => '',
+      'base_url' => 'https://api.tamara.co',
+      'api_token' => 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhY2NvdW50SWQiOiIxYzkwNDQ5Yi02YTFjLTRhMDgtYjY1Mi0zOTZmYzdkYWJkM2YiLCJ0eXBlIjoibWVyY2hhbnQiLCJzYWx0IjoiYzY3NzgxYmItNzg3OC00MTEyLTgwYjMtNTZhMjY5NWMyYzBmIiwicm9sZXMiOlsiUk9MRV9NRVJDSEFOVCJdLCJpc010bHMiOmZhbHNlLCJpYXQiOjE3OTcwOTk2ODcsImlzcyI6IlRhbWFyYSBQUCJ9.NL98VBoGUSMpKnmyGm_fcEWKfC7BBuxdlk4UWPIfCxLIpOSa0__WXnGcXpf2K8FqPUbmwKYUrflLXQUbdPF7Hxvq1c3WDd93RN6cXc_-5DM0nOf-5G3Q9SKEOeT0fpqPgTcXs6UAd6h0xVLhCUXScY2RtA-W5aB4J57Fx0UFYajsyw8tgZ0GVFflXJcpzHbRx_tuVO82ls4bpIUM1XHox9fheZtMndNDsOHjuMYO0C692_v8cpSsOMC0kvuvC0g4_w9IemQ5SsSLxBgUH9USWhhmQukitnjZadOKh4WMKV4DfFlGvaNrOfCBimz9ShGSf0rOoePLCPFooAgu5TZoWw',
+      'notification_token' => 'a3c9465c-0d8a-48cc-8968-1d7b8174c215',
       'payment_type' => '',
       'instalments' => '',
       'checkout_expiry_minutes' => 30,

@@ -1,0 +1,1 @@
+<div class="connection-preview"><strong><?php echo $en ? "Your connecting route" : "مسار رحلتك بالتوقفات"; ?></strong><div class="connection-preview-rail"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/flight-connections/flight-connection-preview/connection-preview.blade.php ENDPATH**/ ?>

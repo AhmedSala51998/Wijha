@@ -37,5 +37,5 @@
                 </svg> الفنادق
             </label>
         </div>
-        <link rel="stylesheet" href="/assets/flights.css">
+        <link rel="stylesheet" href="/assets/flights.css?v=9">
         <fieldset class="search-fields" data-search="flight">

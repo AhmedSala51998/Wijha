@@ -29,6 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
         Route::group([], base_path('routes/resources.php'));
     })
     ->withMiddleware(static function (Middleware $middleware) {
+        $middleware->validateCsrfTokens(except: ['webhooks/tamara']);
         $middleware->append([
             PortalSession::class,
         ]);

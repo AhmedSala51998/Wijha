@@ -1,0 +1,1 @@
+<div class="flight-segments"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/flight-connections/flight-segments-html/flight-segments.blade.php ENDPATH**/ ?>

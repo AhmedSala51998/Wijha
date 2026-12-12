@@ -1,5 +1,5 @@
 {{-- @preserve-markup --}}
-<link rel="stylesheet" href="/assets/flights.css?v=4">
+<link rel="stylesheet" href="/assets/flights.css?v=9">
 <section class="search-error-page" aria-labelledby="search-error-title">
     <article class="search-error-card" role="alert">
         <span class="search-error-icon" aria-hidden="true">

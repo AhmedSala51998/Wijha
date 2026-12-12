@@ -1,0 +1,1 @@
+<div class="box account-stat"><strong><?php echo (int) $stats[$key]; ?></strong><span><?php echo $bookingLifecycleService->serviceText(...$label); ?></span></div><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/customer-account/account-overview/box.blade.php ENDPATH**/ ?>
