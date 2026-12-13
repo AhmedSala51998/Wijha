@@ -16,5 +16,6 @@
         <form class="box hotel-checkout-form" method="post" 
             action="/create">{!! $adminHotelToken() !!}
             <input type="hidden" name="hotel_token" value="{{ $token }}">
+            <input type="hidden" name="booking_kind" value="hotel">
             <input type="hidden" name="offer_id" value="{!! (int) $o["id"] !!}">
             <input type="hidden" name="room_id" value="{!! (int) $room["id"] !!}">

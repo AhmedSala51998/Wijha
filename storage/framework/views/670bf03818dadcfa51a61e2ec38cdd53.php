@@ -1,0 +1,1 @@
+<details class="hotel-price-breakdown"><summary>تفصيل السعر</summary><div class="hotel-price-lines"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotel-enhancements/hotel-price-breakdown/hotel-price-breakdown.blade.php ENDPATH**/ ?>

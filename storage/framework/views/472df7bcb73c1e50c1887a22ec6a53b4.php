@@ -1,0 +1,1 @@
+<input type="hidden" name="csrf" value="<?php echo e($siteContextService->csrf()); ?>"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/admin/hotels-pages/admin-hotel-token/input.blade.php ENDPATH**/ ?>

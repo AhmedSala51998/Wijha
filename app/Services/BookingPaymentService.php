@@ -70,15 +70,17 @@ final class BookingPaymentService
                 ->selectRaw('GREATEST(COALESCE(TIMESTAMPDIFF(SECOND, NOW(), hold_expires_at), 0), 0) AS seconds_left')
                 ->value('seconds_left'));
 
-            if (($b['kind'] ?? '') === 'flight' && $paymentHoldSeconds <= 0) {
+            if ($paymentHoldSeconds <= 0) {
                 $this->bookingLifecycleService->expireBookingHolds();
                 $this->siteContextService->flash(
                     $this->siteContextService->currentLanguage() === 'en'
-                        ? 'The payment time expired. Choose the flight again.'
-                        : 'انتهت مهلة الدفع. اختر الرحلة من جديد.',
+                        ? 'The payment time expired. Choose your offer again.'
+                        : 'انتهت مهلة الدفع. اختر العرض من جديد.',
                     'error'
                 );
-                $this->travelBookingService->redirect($this->flightSearchUrl($b));
+                $this->travelBookingService->redirect(($b['kind'] ?? '') === 'flight'
+                    ? $this->flightSearchUrl($b)
+                    : $this->siteContextService->url('/search', ['kind' => 'hotel']));
             }
         }
         $moyasarEnabled = (bool) config('moyasar.enabled');
@@ -104,7 +106,7 @@ final class BookingPaymentService
             'paymentHoldSeconds' => $paymentHoldSeconds,
             'paymentHoldExpiredUrl' => ($b['kind'] ?? '') === 'flight'
                 ? $this->flightSearchUrl($b)
-                : $this->siteContextService->url('/search'),
+                : $this->siteContextService->url('/search', ['kind' => 'hotel']),
         ]);
 
         return $this->portalLayoutService->page('الدفع', $form);

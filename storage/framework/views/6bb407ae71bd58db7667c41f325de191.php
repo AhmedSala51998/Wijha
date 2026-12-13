@@ -1,0 +1,1 @@
+<option  value="<?php echo $n; ?>" <?php echo $n === $stars ? "selected" : ""; ?>><?php echo $n; ?> <?php echo e($bookingLifecycleService->text('travel.stars')); ?></option><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/hotels-pages/hotel-search-page/option.blade.php ENDPATH**/ ?>

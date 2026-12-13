@@ -25,6 +25,7 @@ final class HotelsPagesService
         private readonly SiteContextService $siteContextService,
         private readonly TravelAccountService $travelAccountService,
         private readonly TravelHotelsService $travelHotelsService,
+        private readonly PhoneNumberService $phoneNumberService,
         private readonly BookingLifecycleService $bookingLifecycleService,
         private readonly Request $request,
         private readonly Factory $views,
@@ -181,6 +182,7 @@ final class HotelsPagesService
             'token' => $token ?? null,
             'o' => $o ?? null,
             'room' => $room ?? null,
+            'phoneCountries' => $this->phoneNumberService->countries(),
         ];
         foreach ($this->hotelsService->hotelQueryStay($stay) as $key => $value) {
             $valueViewIndex1 = ($valueViewIndex1 ?? -1) + 1;
@@ -204,6 +206,8 @@ final class HotelsPagesService
         ] as $key => $label) {
             $pageData['label-rows3'][] = [
                 'bookingLifecycleService' => $this->bookingLifecycleService,
+                'isEnglish' => $this->siteContextService->currentLanguage() === 'en',
+                'phoneCountries' => $this->phoneNumberService->countries(),
                 'label' => $label ?? null,
                 'key' => $key ?? null,
                 'travelBookingService' => $this->travelBookingService,
@@ -250,12 +254,14 @@ final class HotelsPagesService
         }
         $name = trim((string) ($this->request->post('contact_name') ?? ''));
         $email = trim((string) ($this->request->post('contact_email') ?? ''));
-        $phone = trim((string) ($this->request->post('contact_phone') ?? ''));
+        $phoneCountry = strtoupper(trim((string) ($this->request->post('contact_phone_country') ?? 'SA')));
+        $phoneLocal = trim((string) ($this->request->post('contact_phone_local') ?? ''));
+        $phone = $this->phoneNumberService->normalize($phoneCountry, $phoneLocal);
         $names = $this->request->post('passenger_name') ?? [];
         if (mb_strlen($name) < 2 || mb_strlen($name) > 150
             || ! filter_var($email, FILTER_VALIDATE_EMAIL)
             || strlen($email) > 190
-            || ! preg_match('/^[0-9+() -]{8,32}$/', $phone)
+            || $phone === null
             || ! is_array($names)
             || count($names) !== $stay['adults'] + $stay['children']
             || empty($this->request->post('accept_policy'))) {

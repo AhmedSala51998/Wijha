@@ -1,0 +1,1 @@
+<?php echo $__env->make('shared.hotels.booked-hotel-summary.html', ['sections' => $bodySections], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotels/booked-hotel-summary/strong.blade.php ENDPATH**/ ?>

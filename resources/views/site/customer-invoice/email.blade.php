@@ -26,8 +26,14 @@
                         · {{ $en ? $invoice['service_title_en'] : $invoice['service_title'] }}
                         @if(trim((string) ($invoice['supplier_name'] ?? '')) !== '')<br><span style="color:#55717e">{{ $en ? ($invoice['service_kind'] === 'hotel' ? 'Hotel provider' : 'Airline') : ($invoice['service_kind'] === 'hotel' ? 'مزود الفندق' : 'شركة الطيران') }}:</span> <b>{{ $invoice['supplier_name'] }}</b>@endif()
                         @if($invoice['route_or_location'] !== '')<br><span>{{ $en ? $invoice['route_or_location_en'] : $invoice['route_or_location'] }}</span>@endif()
-                        <br><span style="color:#55717e">{{ $en ? 'Travel date' : 'تاريخ السفر' }}:</span> <b dir="ltr">{{ $invoice['travel_date'] }}{{ $invoice['end_date'] !== '' ? ' – '.$invoice['end_date'] : '' }}</b>
-                        <br><span style="color:#55717e">{{ $en ? 'Travelers / guests' : 'المسافرون / الضيوف' }}:</span> <b>{{ $invoice['guests'] }}</b>
+                        @if($invoice['service_kind'] === 'hotel')
+                            <br><span style="color:#55717e">{{ $en ? 'Check-in' : 'تاريخ الوصول' }}:</span> <b dir="ltr">{{ $invoice['travel_date'] }}</b>
+                            <br><span style="color:#55717e">{{ $en ? 'Check-out' : 'تاريخ المغادرة' }}:</span> <b dir="ltr">{{ $invoice['end_date'] !== '' ? $invoice['end_date'] : '—' }}</b>
+                            <br><span style="color:#55717e">{{ $en ? 'Guests' : 'الضيوف' }}:</span> <b>{{ $invoice['guests'] }}</b>
+                        @else
+                            <br><span style="color:#55717e">{{ $en ? 'Travel date' : 'تاريخ السفر' }}:</span> <b dir="ltr">{{ $invoice['travel_date'] }}{{ $invoice['end_date'] !== '' ? ' – '.$invoice['end_date'] : '' }}</b>
+                            <br><span style="color:#55717e">{{ $en ? 'Travelers' : 'المسافرون' }}:</span> <b>{{ $invoice['guests'] }}</b>
+                        @endif
                         <br><span style="color:#55717e">{{ $en ? 'Booking reference' : 'مرجع الحجز' }}:</span> <b dir="ltr">{{ $invoice['reference_code'] }}</b>
                     </td></tr>
                 </table>

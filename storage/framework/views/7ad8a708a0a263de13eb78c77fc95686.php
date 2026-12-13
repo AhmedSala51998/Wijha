@@ -1,0 +1,1 @@
+<?php echo $__env->make('shared.travel-booking.pagination.out', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></nav><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/travel-booking/pagination/content-2.blade.php ENDPATH**/ ?>

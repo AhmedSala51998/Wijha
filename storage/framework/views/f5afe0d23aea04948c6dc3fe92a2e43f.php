@@ -1,0 +1,1 @@
+<?php if(isset($input[$key]) && !is_array($input[$key])): ?><input type="hidden" name="<?php echo e($key); ?>" value="<?php echo e($input[$key]); ?>"><?php endif; ?><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/hotels-pages/hotel-search-page/input.blade.php ENDPATH**/ ?>

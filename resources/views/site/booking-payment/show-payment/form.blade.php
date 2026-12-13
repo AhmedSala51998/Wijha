@@ -13,7 +13,7 @@
                 <h1>{{ $isEnglish ? 'Pay for your booking' : 'ادفع قيمة حجزك' }}</h1>
                 <p>{{ $isEnglish ? 'Review the booking and enter your card details to continue.' : 'راجع تفاصيل الحجز وأدخل بيانات البطاقة للمتابعة.' }}</p>
             </div>
-            @if(($booking['kind'] ?? '') === 'flight' && $booking['status'] === 'pending_payment' && isset($paymentHoldSeconds))
+            @if(in_array(($booking['kind'] ?? ''), ['flight', 'hotel'], true) && $booking['status'] === 'pending_payment' && isset($paymentHoldSeconds))
                 <div class="wijha-payment-hold-timer" data-payment-hold-timer
                      data-seconds="{{ (int) $paymentHoldSeconds }}"
                      data-expired-url="{{ $paymentHoldExpiredUrl }}"
@@ -201,6 +201,9 @@
     </div>
 </section>
 
+@if($booking['status'] === 'pending_payment')
+    <script src="{{ asset('assets/payment-hold-timer.js') }}?v=1" defer></script>
+@endif
 @if($cardCheckoutActive)
     <script src="{{ asset('assets/wijha-payment-card.js') }}?v=20261209-late-refund-1" defer></script>
 @endif

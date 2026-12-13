@@ -1,0 +1,1 @@
+</select></label><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotels/hotel-search-controls/content.blade.php ENDPATH**/ ?>

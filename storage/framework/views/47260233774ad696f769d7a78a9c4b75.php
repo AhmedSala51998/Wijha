@@ -1,0 +1,1 @@
+<option value="<?php echo $n; ?>" <?php echo (int) ($input[$key] ?? $default) === $n ? "selected" : ""; ?>><?php echo $n; ?></option><?php /**PATH C:\xampp\htdocs\wijha\resources\views/shared/hotels/hotel-search-controls/option.blade.php ENDPATH**/ ?>

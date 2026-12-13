@@ -12,6 +12,7 @@
     </div>
     <div class="checkout-grid">
         <form class="box flight-checkout-form" method="post" action="/create">
+            <input type="hidden" name="booking_kind" value="flight">
             <input type="hidden" name="csrf" value="{{ $siteContextService->csrf() }}">
             <input type="hidden" name="offer_id" value="{!! $o['id'] !!}">
             <input type="hidden" name="fare" value="{{ $selectedFare }}">

@@ -1,0 +1,1 @@
+<?php echo $__env->make('site.hotels-pages.hotel-location-panel.html', ['sections' => $bodySections], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?></div></section><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/hotels-pages/hotel-location-panel/content.blade.php ENDPATH**/ ?>

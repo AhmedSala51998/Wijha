@@ -102,6 +102,33 @@
                 .booked-flight-baggage-note{margin:10px 0 0;padding:9px 11px;border:1px solid #d5dce0;border-radius:9px;background:#f4f7f8;color:#546d78;font-size:8pt;line-height:1.5}
                 .booked-flight-leg-card,.booked-flight-leg-facts{page-break-inside:auto}
                 .booked-flight-facts{page-break-inside:avoid}
+                @if(!$flight)
+                .hotel-stay-summary-card{margin:15px 0;padding:0;border:1px solid #d5dce0;border-radius:14px;background:#fff;color:#173b4c;page-break-inside:avoid}
+                .hotel-stay-summary-head{display:block;padding:15px 17px 13px;border-bottom:1px solid #d5dce0;background:#f3f8fa;color:#15384c}
+                .hotel-stay-summary-kicker{color:#087f98;font-size:8pt;font-weight:bold;letter-spacing:1px}
+                .hotel-stay-summary-title h2{margin:4px 0;color:#123247;font-size:14pt}
+                .hotel-stay-summary-title p{margin:0;color:#546d78;font-size:9pt}
+                .hotel-stay-summary-status{display:inline-block;margin-top:7px;padding:4px 8px;border:1px solid #d5dce0;border-radius:12px;background:#f4f7f8;color:#087f98;font-size:8pt}
+                .hotel-stay-summary-facts{display:block;padding:10px 13px}
+                .hotel-stay-summary-fact{display:inline-block;width:48%;min-height:48px;margin:0 0 5px;padding:6px;border:1px solid #d5dce0;border-radius:8px;background:#f4f7f8;vertical-align:top}
+                .hotel-stay-fact-icon{display:inline-block;width:20px;color:#087f98;vertical-align:middle}
+                .hotel-stay-fact-icon svg{width:16px;height:16px;stroke:#087f98;stroke-width:1.7}
+                .hotel-stay-summary-fact small{display:block;color:#546d78;font-size:7pt;font-weight:bold}
+                .hotel-stay-summary-fact strong{display:block;margin-top:3px;color:#123247;font-size:8pt}
+                .hotel-stay-summary-tags{padding:0 13px 9px}
+                .hotel-stay-summary-tags span,.hotel-stay-room-allocation span{display:inline-block;margin:2px;padding:4px 6px;border:1px solid #d5dce0;border-radius:8px;color:#546d78;font-size:7pt}
+                .hotel-stay-summary-address,.hotel-stay-room-allocation,.hotel-stay-nightly-details,.hotel-stay-price-section{margin:8px 13px;color:#546d78;font-size:8pt}
+                .hotel-stay-room-allocation,.hotel-stay-nightly-details,.hotel-stay-price-section .hotel-price-breakdown{padding:8px;border:1px solid #d5dce0;border-radius:8px;background:#f4f7f8}
+                .hotel-stay-room-allocation h3{margin:0 0 5px;color:#123247;font-size:9pt}
+                .hotel-stay-nightly-details>summary,.hotel-stay-price-section .hotel-price-breakdown>summary{color:#123247;font-weight:bold}
+                .hotel-stay-nightly-list>div,.hotel-stay-price-section .hotel-price-lines p{margin:0;padding:5px 0;border-top:1px solid #d5dce0;color:#546d78;font-size:8pt}
+                .hotel-stay-nightly-list strong,.hotel-stay-price-section .hotel-price-lines strong{color:#123247}
+                .hotel-stay-price-section .hotel-grand-total{display:none}
+                .hotel-stay-summary-total{display:block;margin:10px 13px;padding:10px 12px;border:1px solid #e8c778;border-radius:9px;background:#fff8e9;color:#543b14;font-size:10pt;font-weight:bold;line-height:1.8}
+                .hotel-stay-summary-total b{float:left;margin-left:18px;color:#123247;font-size:12pt}
+                .hotel-stay-summary-policy{margin:7px 13px;padding:0 0 22px;color:#546d78;font-size:8pt;line-height:1.5}
+                .hotel-stay-summary-policy strong{display:block;color:#123247}
+                @endif
             </style>
         @else
         <script>try{
@@ -109,14 +136,14 @@
             t"}catch(e){document.documentElement.dataset.theme="light"}
         </script>
         <link rel="stylesheet" href="{{ $siteContextService->basePath() }}/assets/flight-connections.css">
-        <link rel="stylesheet" href="{{ $siteContextService->basePath() }}/assets/travel-document.css?v=2">
+        <link rel="stylesheet" href="{{ $siteContextService->basePath() }}/assets/travel-document.css?v=5">
         <script src="{{ $siteContextService->basePath() }}/assets/theme.js" defer>
         </script>
         <script src="{{ $siteContextService->basePath() }}/assets/i18n.js" defer>
         </script>
         @endif
     </head>
-    <body>{!! "\n" !!}
+    <body class="{{ !$flight ? 'hotel-travel-document' : '' }}">{!! "\n" !!}
         <div class="toolbar">
             <span>لحفظ الملف PDF: اضغط الزر ثم اختر «حفظ بتنسيق PDF» من الطابعة.
             </span>

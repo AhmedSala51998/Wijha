@@ -1,0 +1,1 @@
+<input type="hidden" name="<?php echo $key; ?>" value="<?php echo e($value); ?>"><?php /**PATH C:\xampp\htdocs\wijha\resources\views/site/hotels-pages/hotel-checkout-page/input-2.blade.php ENDPATH**/ ?>

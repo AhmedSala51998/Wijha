@@ -21,12 +21,36 @@ final class PortalErrorRenderer
 
         if ($request->routeIs('site.*') && ($error instanceof \DomainException || $error instanceof QueryException)) {
             $selectionError = $error instanceof \DomainException;
+            $isHotelSelection = $request->input('booking_kind') === 'hotel';
+            if (! $request->filled('booking_kind') && ! ($error instanceof QueryException)) {
+                $offerId = (int) $request->input('offer_id', 0);
+                if ($offerId > 0) {
+                    try {
+                        $isHotelSelection = app(\Illuminate\Database\ConnectionInterface::class)
+                            ->table('offers')->where('id', $offerId)->value('kind') === 'hotel';
+                    } catch (\Throwable) {
+                        // Keep the flight fallback if storage is unavailable while rendering the error.
+                    }
+                }
+            }
+            $isEnglish = ($request->hasSession()
+                ? $request->session()->get('portal.lang', 'ar')
+                : 'ar') === 'en';
+            $selectionTitle = $isHotelSelection
+                ? ($isEnglish ? 'Review your hotel selection' : 'راجع اختيار الفندق')
+                : ($isEnglish ? 'Review your flight selection' : 'راجع اختيار الرحلة');
             $response = app(\Illuminate\Http\Response::class);
             $response->setStatusCode($selectionError ? 422 : 500);
             app(PortalLayoutService::class)->page(
-                $selectionError ? 'راجع اختيار الرحلة' : 'خطأ في الاتصال',
+                $selectionError ? $selectionTitle : ($isEnglish ? 'Connection error' : 'خطأ في الاتصال'),
                 $selectionError
-                    ? view('site.customer-response.respond.shell', ['e' => $error])
+                    ? view('site.customer-response.respond.shell', [
+                        'e' => $error,
+                        'isHotel' => $isHotelSelection,
+                        'isEnglish' => $isEnglish,
+                        'selectionTitle' => $selectionTitle,
+                        'searchUrl' => $isHotelSelection ? '/search?kind=hotel' : '/search?kind=flight',
+                    ])
                     : view('site.customer-response.respond.shell-2', [
                         'en' => ($request->hasSession()
                             ? $request->session()->get('portal.lang', 'ar')

@@ -1,6 +1,6 @@
 {{-- @preserve-markup --}}
 @inject('catalog', 'App\Services\CatalogTranslations')
-<section class="shell section booking-page">{!! "\n " !!}
+<section class="shell section booking-page {{ !$flight ? 'hotel-booking-confirmation' : '' }}">{!! "\n " !!}
     <a class="back" href="/my">← العودة إلى طلباتي
     </a>{!! "\n " !!}
     <div class="booking-top">

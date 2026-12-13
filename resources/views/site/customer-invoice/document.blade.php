@@ -47,8 +47,14 @@
             <div><small>{{ $en ? 'Service' : 'الخدمة' }}</small><strong>{{ $en ? ($invoice['service_kind'] === 'hotel' ? 'Hotel stay' : 'Flight') : ($invoice['service_kind'] === 'hotel' ? 'إقامة فندقية' : 'رحلة طيران') }} · {{ $en ? $invoice['service_title_en'] : $invoice['service_title'] }}</strong></div>
             @if(trim((string) ($invoice['supplier_name'] ?? '')) !== '')<div><small>{{ $en ? ($invoice['service_kind'] === 'hotel' ? 'Hotel provider' : 'Airline') : ($invoice['service_kind'] === 'hotel' ? 'مزود الفندق' : 'شركة الطيران') }}</small><strong>{{ $invoice['supplier_name'] }}</strong></div>@endif()
             @if($invoice['route_or_location'] !== '')<div><small>{{ $en ? 'Destination / route' : 'الوجهة / المسار' }}</small><strong>{{ $en ? $invoice['route_or_location_en'] : $invoice['route_or_location'] }}</strong></div>@endif()
-            <div><small>{{ $en ? 'Travel date' : 'تاريخ السفر' }}</small><strong dir="ltr">{{ $invoice['travel_date'] }}{{ $invoice['end_date'] !== '' ? ' – '.$invoice['end_date'] : '' }}</strong></div>
-            <div><small>{{ $en ? 'Travelers / guests' : 'المسافرون / الضيوف' }}</small><strong>{{ $invoice['guests'] }}</strong></div>
+            @if($invoice['service_kind'] === 'hotel')
+                <div><small>{{ $en ? 'Check-in' : 'تاريخ الوصول' }}</small><strong dir="ltr">{{ $invoice['travel_date'] }}</strong></div>
+                <div><small>{{ $en ? 'Check-out' : 'تاريخ المغادرة' }}</small><strong dir="ltr">{{ $invoice['end_date'] !== '' ? $invoice['end_date'] : '—' }}</strong></div>
+                <div><small>{{ $en ? 'Guests' : 'الضيوف' }}</small><strong>{{ $invoice['guests'] }}</strong></div>
+            @else
+                <div><small>{{ $en ? 'Travel date' : 'تاريخ السفر' }}</small><strong dir="ltr">{{ $invoice['travel_date'] }}{{ $invoice['end_date'] !== '' ? ' – '.$invoice['end_date'] : '' }}</strong></div>
+                <div><small>{{ $en ? 'Travelers' : 'المسافرون' }}</small><strong>{{ $invoice['guests'] }}</strong></div>
+            @endif
         </div>
         @if(!empty($invoice['flight_legs']))
             <div class="customer-tax-flight-legs">
